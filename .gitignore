@@ -1,0 +1,11 @@
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.pem
+*.wav
+.env
+__pycache__/
+.DS_Store

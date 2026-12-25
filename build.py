@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Build the offline, single-file web app using only Python's standard library."""
+from pathlib import Path
+import base64
+import html
+import json
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding='utf-8')
+
+
+def data(name):
+    return json.loads(read(name + '.json'))
+
+
+def payload():
+    db = {**data("dictionary"), **data("listening"), **data("references"),
+          "proverbs": data("proverbs"), "ui": data("locales")}
+    assert len(db["ui"]) == 12
+    for loc in db["ui"].values():
+        assert set(loc) == set(db["ui"]["en"]) and all(loc.values())
+        assert len(loc["topics"]) == 10 and len(loc["tabs"]) == 7
+    ids = {t['id'] for t in db['terms']}
+    assert len(ids) == len(db['terms'])
+    for term in db["terms"]:
+        assert term["forms"] and term["category"] in db['ui']['ar']['topics']
+        for form in term["forms"]:
+            assert form["concept"] == term["id"]
+            assert form["language"] in db["languages"]
+            assert db['sources'][form['source']]['rights'] == db['meta']['license']
+    audio = {m["id"]: m for m in db["media"] if m["kind"] == "WAV"}
+    for c in db['cues']:
+        assert c["concept"] is None or c["concept"] in ids
+        assert 0 <= c['start_s'] < c['end_s'] <= audio[c['media']]['duration']
+    assert all(x["url"].startswith("https://") for x in [*db['sources'].values(), *db['media']])
+    return db
+
+
+def build():
+    db = payload()
+    page = read('template.html')
+    logo = base64.b64encode((ROOT/'logo.png').read_bytes()).decode()
+    blocks = {
+        "__LOGO__": "data:image/png;base64," + logo,
+        "<!--STYLE-->": "<style>" + read('style.css') + "</style>",
+        "<!--DEDICATION-->": html.escape(read("DEDICATION.txt").strip()),
+        "<!--SCRIPTS-->": "<script>" + read("app.js") + "</script>",
+        "__DATA__": json.dumps(db, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    }
+    for marker, value in blocks.items():
+        assert marker in page, marker
+        page = page.replace(marker, value)
+    (ROOT/'build').mkdir(exist_ok=True)
+    (ROOT/'build/index.html').write_text(page, encoding='utf-8')
+    print("Sankh", len(db['terms']), "concepts,", sum(len(t['forms']) for t in db['terms']), "attestations")
+
+
+if __name__ == "__main__":
+    build()

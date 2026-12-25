@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "d": {
+      "id": "d",
+      "title": "ASJP · Armbruster 1965",
+      "credit": "Matthew S. Dryer · DONGOLESE_NUBIAN",
+      "url": "https://asjp.clld.org/languages/DONGOLESE_NUBIAN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "d2": {
+      "id": "d2",
+      "title": "ASJP · Bender 1971",
+      "credit": "André Müller · NUBIAN_OF_DONGOLA",
+      "url": "https://asjp.clld.org/languages/NUBIAN_OF_DONGOLA",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "n": {
+      "id": "n",
+      "title": "ASJP · Werner 1987",
+      "credit": "Zarina Molochieva · NOBIIN",
+      "url": "https://asjp.clld.org/languages/NOBIIN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "k": {
+      "id": "k",
+      "title": "ASJP · Abdel-Hafiz 1988",
+      "credit": "Matthew S. Dryer · KUNUZ_NUBIAN",
+      "url": "https://asjp.clld.org/languages/KUNUZ_NUBIAN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "k2": {
+      "id": "k2",
+      "title": "ASJP · Thelwall 1978",
+      "credit": "Julia Bischoffberger · KENZI",
+      "url": "https://asjp.clld.org/languages/KENZI",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "nobi1240-1": {
+      "id": "nobi1240-1",
+      "title": "Numeralbank · nobi1240-1",
+      "credit": "Hans-Christian Knöppler · 2010",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "nobi1240-2": {
+      "id": "nobi1240-2",
+      "title": "Numeralbank · nobi1240-2",
+      "credit": "Roland Werner · 1994",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dong1288-1": {
+      "id": "dong1288-1",
+      "title": "Numeralbank · dong1288-1",
+      "credit": "Claude Rilly · El Shafie El Guzuuli",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "alma": {
+      "id": "alma",
+      "title": "جلسات توثيق النوبين",
+      "credit": "ALMA · Georgetown University · 2018",
+      "url": "https://africanlanguagematerials.org/african-languages-in-academia",
+      "rights": "link_only"
+    },
+    "pdf": {
+      "id": "pdf",
+      "title": "تفريغ الجلسات المرقّم",
+      "credit": "ALMA · Nobiin Passages",
+      "url": "https://alma.nyc3.cdn.digitaloceanspaces.com/assets/uploads/2018/12/NobiinPassages.pdf",
+      "rights": "link_only"
+    },
+    "book": {
+      "id": "book",
+      "title": "أمثال الفاديجا والمحس · فهرس مستقل",
+      "credit": "Maher Habbob · Dotawo / punctum books · 2022 · doi:10.53288/0346.1.00",
+      "url": "https://punctumbooks.com/catalog/10.53288/0346.1.00",
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "bookPDF": {
+      "id": "bookPDF",
+      "title": "صفحات الكتاب · فهرس مستقل",
+      "credit": "Maher Habbob · نسخة على موقع فن النوبة",
+      "url": "https://artofnubia.com/artofnubia_en/language/proverbs/media/Maher%20Habboub%20-%20Dictionary%20of%20Nubian%20Proverbs.pdf",
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "ext": {
+      "id": "ext",
+      "title": "فهرس خمسة مراجع",
+      "credit": "escalay / nubian · 405326f3 · فهرس إحالات فقط",
+      "url": "https://github.com/escalay/nubian",
+      "rights": "index_only"
+    },
+    "contact": {
+      "id": "contact",
+      "title": "طلب إذن استخدام الصوت",
+      "credit": "ALMA",
+      "url": "https://africanlanguagematerials.org/contactalma",
+      "rights": "contact"
+    },
+    "jaeger": {
+      "id": "jaeger",
+      "title": "دراسة لأمثال الكنزية والدنقلاوية",
+      "credit": "Marcus Jaeger · Universität zu Köln",
+      "url": "https://kups.ub.uni-koeln.de/74842/",
+      "rights": "reference_only"
+    },
+    "mei": {
+      "id": "mei",
+      "title": "ASJP · Midob · Thelwall 1983",
+      "credit": "Søren Wichmann · MEIDOB_NUBIAN",
+      "url": "https://asjp.clld.org/languages/MEIDOB_NUBIAN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dil": {
+      "id": "dil",
+      "title": "ASJP · Dilling · Kauczor 1920",
+      "credit": "Julia Bischoffberger · DILLING",
+      "url": "https://asjp.clld.org/languages/DILLING",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ghl": {
+      "id": "ghl",
+      "title": "ASJP · Ghulfan · Williams n.d.",
+      "credit": "Søren Wichmann · UNCUNWEE",
+      "url": "https://asjp.clld.org/languages/UNCUNWEE",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "kdu": {
+      "id": "kdu",
+      "title": "ASJP · Kadaru · Thelwall 1978",
+      "credit": "Julia Bischoffberger · KADARU",
+      "url": "https://asjp.clld.org/languages/KADARU",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "kko": {
+      "id": "kko",
+      "title": "ASJP · Karko · Krell 2012",
+      "credit": "Tessa de Mol-van Valen · KARKO",
+      "url": "https://asjp.clld.org/languages/KARKO",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "wll": {
+      "id": "wll",
+      "title": "ASJP · Wali · Krell 2012",
+      "credit": "Tessa de Mol-van Valen · WALI_SUDAN",
+      "url": "https://asjp.clld.org/languages/WALI_SUDAN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "drb": {
+      "id": "drb",
+      "title": "ASJP · Dair · Junker and Czermak 1913",
+      "credit": "Julia Bischoffberger · DAIR",
+      "url": "https://asjp.clld.org/languages/DAIR",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "brk": {
+      "id": "brk",
+      "title": "ASJP · Birgid · Thelwall 1977",
+      "credit": "Julia Bischoffberger · BIRKED",
+      "url": "https://asjp.clld.org/languages/BIRKED",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "onw": {
+      "id": "onw",
+      "title": "ASJP · Old Nubian · Browne 2002",
+      "credit": "Darja Appelganz · OLD_NUBIAN",
+      "url": "https://asjp.clld.org/languages/OLD_NUBIAN",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dill1242-1": {
+      "id": "dill1242-1",
+      "title": "Numeralbank · dill1242-1",
+      "credit": "Khalifa Jabreldar & Russell Norton · 2008",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ghul1238-1": {
+      "id": "ghul1238-1",
+      "title": "Numeralbank · ghul1238-1",
+      "credit": "Robert Williams · 2007–2008",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "kada1282-1": {
+      "id": "kada1282-1",
+      "title": "Numeralbank · kada1282-1",
+      "credit": "Thomas Kuku Alki Tombore · 2012",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "mido1240-1": {
+      "id": "mido1240-1",
+      "title": "Numeralbank · mido1240-1",
+      "credit": "Roland Werner · 1994",
+      "url": "https://github.com/numeralbank/numerals",
+      "rights": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "books": {
+    "murray": "Murray · 1923",
+    "sambaj": "Youssef Sambaj",
+    "satzinger": "Satzinger · 2018",
+    "armbruster": "Armbruster · 1965",
+    "proverbs": "Habbob · 2022"
+  },
+  "meta": {
+    "asjp": "Søren Wichmann, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer & Qibin Ran (eds.), The ASJP Database v21 (2025).",
+    "chan": "Eugene Chan (ed.), Numeral Systems of the World’s Languages (curated), 2019. Numeralbank / numerals, CLDF metadata a8001124. Original source snapshot DOI 10.5281/zenodo.3475912.",
+    "proverbs": "Maher Habbob, Nubian Proverbs (Fadijja/Mahas), Dotawo / punctum books, 2022. DOI 10.53288/0346.1.00. CC BY-NC-SA 4.0. Arabic topic index added, not translations.",
+    "date": "2026-12-26",
+    "corpus": "https://raw.githubusercontent.com/escalay/nubian/405326f3fd56b7cb504137e64a78a13f3baad4bc/output/corpus/unified_corpus.json",
+    "corpus_sha256": "e3d7dc2cce675a23aee24e71fd75db9e9a6d2288ebbec9963d6493e22e60db9c",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "bookLicense": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+}

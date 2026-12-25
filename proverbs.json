@@ -1,0 +1,3002 @@
+[
+  {
+    "number": 1,
+    "pdf_page": 25,
+    "printed_page": 23,
+    "tags": "حصان · أرض"
+  },
+  {
+    "number": 2,
+    "pdf_page": 25,
+    "printed_page": 23,
+    "tags": "نهر"
+  },
+  {
+    "number": 3,
+    "pdf_page": 25,
+    "printed_page": 23,
+    "tags": "عقرب"
+  },
+  {
+    "number": 4,
+    "pdf_page": 26,
+    "printed_page": 24,
+    "tags": "ماء"
+  },
+  {
+    "number": 5,
+    "pdf_page": 26,
+    "printed_page": 24,
+    "tags": "ماء"
+  },
+  {
+    "number": 6,
+    "pdf_page": 26,
+    "printed_page": 24,
+    "tags": "غنم"
+  },
+  {
+    "number": 7,
+    "pdf_page": 26,
+    "printed_page": 24,
+    "tags": "ساقية"
+  },
+  {
+    "number": 8,
+    "pdf_page": 27,
+    "printed_page": 25,
+    "tags": "عقرب"
+  },
+  {
+    "number": 9,
+    "pdf_page": 27,
+    "printed_page": 25,
+    "tags": "غنم"
+  },
+  {
+    "number": 10,
+    "pdf_page": 27,
+    "printed_page": 25,
+    "tags": "شوك · قدم"
+  },
+  {
+    "number": 11,
+    "pdf_page": 27,
+    "printed_page": 25,
+    "tags": "نخيل تمر · ثعبان · عقرب · طعام · شوك · خوف"
+  },
+  {
+    "number": 12,
+    "pdf_page": 28,
+    "printed_page": 26,
+    "tags": "قارب · رياح · قوة"
+  },
+  {
+    "number": 13,
+    "pdf_page": 28,
+    "printed_page": 26,
+    "tags": "العين والمكانة"
+  },
+  {
+    "number": 14,
+    "pdf_page": 28,
+    "printed_page": 26,
+    "tags": "ماء · بطن"
+  },
+  {
+    "number": 15,
+    "pdf_page": 28,
+    "printed_page": 26,
+    "tags": "امرأة"
+  },
+  {
+    "number": 16,
+    "pdf_page": 29,
+    "printed_page": 27,
+    "tags": "ثعبان · حصان"
+  },
+  {
+    "number": 17,
+    "pdf_page": 29,
+    "printed_page": 27,
+    "tags": "الطاقية والمقاس"
+  },
+  {
+    "number": 18,
+    "pdf_page": 29,
+    "printed_page": 27,
+    "tags": "جبل · دم"
+  },
+  {
+    "number": 19,
+    "pdf_page": 29,
+    "printed_page": 27,
+    "tags": "دجاج"
+  },
+  {
+    "number": 20,
+    "pdf_page": 29,
+    "printed_page": 27,
+    "tags": "دجاج"
+  },
+  {
+    "number": 21,
+    "pdf_page": 30,
+    "printed_page": 28,
+    "tags": "الحمل والتمريض"
+  },
+  {
+    "number": 22,
+    "pdf_page": 30,
+    "printed_page": 28,
+    "tags": "بقر · حبل"
+  },
+  {
+    "number": 23,
+    "pdf_page": 30,
+    "printed_page": 28,
+    "tags": "تعليم"
+  },
+  {
+    "number": 24,
+    "pdf_page": 30,
+    "printed_page": 28,
+    "tags": "وقت · عمل"
+  },
+  {
+    "number": 25,
+    "pdf_page": 31,
+    "printed_page": 29,
+    "tags": "عبور المياه"
+  },
+  {
+    "number": 26,
+    "pdf_page": 31,
+    "printed_page": 29,
+    "tags": "امرأة · أذن"
+  },
+  {
+    "number": 27,
+    "pdf_page": 31,
+    "printed_page": 29,
+    "tags": "امرأة · تعليم"
+  },
+  {
+    "number": 28,
+    "pdf_page": 31,
+    "printed_page": 29,
+    "tags": "القراءة والتعليم"
+  },
+  {
+    "number": 29,
+    "pdf_page": 31,
+    "printed_page": 29,
+    "tags": "رأس"
+  },
+  {
+    "number": 30,
+    "pdf_page": 32,
+    "printed_page": 30,
+    "tags": "العتبة وتكرار الخطأ"
+  },
+  {
+    "number": 31,
+    "pdf_page": 32,
+    "printed_page": 30,
+    "tags": "إبرة"
+  },
+  {
+    "number": 32,
+    "pdf_page": 32,
+    "printed_page": 30,
+    "tags": "المقص والأصابع"
+  },
+  {
+    "number": 33,
+    "pdf_page": 32,
+    "printed_page": 30,
+    "tags": "يد"
+  },
+  {
+    "number": 34,
+    "pdf_page": 33,
+    "printed_page": 31,
+    "tags": "ماء · طعام"
+  },
+  {
+    "number": 35,
+    "pdf_page": 33,
+    "printed_page": 31,
+    "tags": "النمل والحلب"
+  },
+  {
+    "number": 36,
+    "pdf_page": 33,
+    "printed_page": 31,
+    "tags": "حمار · حصان"
+  },
+  {
+    "number": 37,
+    "pdf_page": 33,
+    "printed_page": 31,
+    "tags": "لسان"
+  },
+  {
+    "number": 38,
+    "pdf_page": 34,
+    "printed_page": 32,
+    "tags": "حمار"
+  },
+  {
+    "number": 39,
+    "pdf_page": 34,
+    "printed_page": 32,
+    "tags": "خبز"
+  },
+  {
+    "number": 40,
+    "pdf_page": 34,
+    "printed_page": 32,
+    "tags": "ماء"
+  },
+  {
+    "number": 41,
+    "pdf_page": 34,
+    "printed_page": 32,
+    "tags": "موت · مشاعر · عائلة"
+  },
+  {
+    "number": 42,
+    "pdf_page": 35,
+    "printed_page": 33,
+    "tags": "طعام · بطن"
+  },
+  {
+    "number": 43,
+    "pdf_page": 35,
+    "printed_page": 33,
+    "tags": "الرضا والأصابع"
+  },
+  {
+    "number": 44,
+    "pdf_page": 35,
+    "printed_page": 33,
+    "tags": "المرق"
+  },
+  {
+    "number": 45,
+    "pdf_page": 35,
+    "printed_page": 33,
+    "tags": "ملح"
+  },
+  {
+    "number": 46,
+    "pdf_page": 36,
+    "printed_page": 34,
+    "tags": "الحمامة والصياد"
+  },
+  {
+    "number": 47,
+    "pdf_page": 36,
+    "printed_page": 34,
+    "tags": "كلب · العمر"
+  },
+  {
+    "number": 48,
+    "pdf_page": 36,
+    "printed_page": 34,
+    "tags": "طفل · منزل · يد · قلب · عمل"
+  },
+  {
+    "number": 49,
+    "pdf_page": 36,
+    "printed_page": 34,
+    "tags": "البصل والرائحة"
+  },
+  {
+    "number": 50,
+    "pdf_page": 37,
+    "printed_page": 35,
+    "tags": "الرؤية"
+  },
+  {
+    "number": 51,
+    "pdf_page": 37,
+    "printed_page": 35,
+    "tags": "ثبات الطبع"
+  },
+  {
+    "number": 52,
+    "pdf_page": 37,
+    "printed_page": 35,
+    "tags": "نخيل تمر"
+  },
+  {
+    "number": 53,
+    "pdf_page": 37,
+    "printed_page": 35,
+    "tags": "ماء · رماد"
+  },
+  {
+    "number": 54,
+    "pdf_page": 38,
+    "printed_page": 36,
+    "tags": "الفأس والإصلاح"
+  },
+  {
+    "number": 55,
+    "pdf_page": 38,
+    "printed_page": 36,
+    "tags": "شر"
+  },
+  {
+    "number": 56,
+    "pdf_page": 38,
+    "printed_page": 36,
+    "tags": "الذباب والرحيل"
+  },
+  {
+    "number": 57,
+    "pdf_page": 38,
+    "printed_page": 36,
+    "tags": "رجل · مشاعر"
+  },
+  {
+    "number": 58,
+    "pdf_page": 39,
+    "printed_page": 37,
+    "tags": "نهر · تمساح"
+  },
+  {
+    "number": 59,
+    "pdf_page": 39,
+    "printed_page": 37,
+    "tags": "ماء"
+  },
+  {
+    "number": 60,
+    "pdf_page": 39,
+    "printed_page": 37,
+    "tags": "خير"
+  },
+  {
+    "number": 61,
+    "pdf_page": 39,
+    "printed_page": 37,
+    "tags": "صدق"
+  },
+  {
+    "number": 62,
+    "pdf_page": 40,
+    "printed_page": 38,
+    "tags": "ماء"
+  },
+  {
+    "number": 63,
+    "pdf_page": 40,
+    "printed_page": 38,
+    "tags": "عين"
+  },
+  {
+    "number": 64,
+    "pdf_page": 40,
+    "printed_page": 38,
+    "tags": "الحرارة والتوقيت"
+  },
+  {
+    "number": 65,
+    "pdf_page": 40,
+    "printed_page": 38,
+    "tags": "الأنف والذباب"
+  },
+  {
+    "number": 66,
+    "pdf_page": 41,
+    "printed_page": 39,
+    "tags": "خبز · رجل · فقر"
+  },
+  {
+    "number": 67,
+    "pdf_page": 41,
+    "printed_page": 39,
+    "tags": "القِدر والشراكة"
+  },
+  {
+    "number": 68,
+    "pdf_page": 41,
+    "printed_page": 39,
+    "tags": "ماء"
+  },
+  {
+    "number": 69,
+    "pdf_page": 41,
+    "printed_page": 39,
+    "tags": "خبز · حبوب · نار"
+  },
+  {
+    "number": 70,
+    "pdf_page": 42,
+    "printed_page": 40,
+    "tags": "حفرة"
+  },
+  {
+    "number": 71,
+    "pdf_page": 42,
+    "printed_page": 40,
+    "tags": "ثمار · مذاق"
+  },
+  {
+    "number": 72,
+    "pdf_page": 42,
+    "printed_page": 40,
+    "tags": "الميلاد والموت"
+  },
+  {
+    "number": 73,
+    "pdf_page": 42,
+    "printed_page": 40,
+    "tags": "منزل · ضيف · فقر"
+  },
+  {
+    "number": 74,
+    "pdf_page": 43,
+    "printed_page": 41,
+    "tags": "الجلوس والملابس"
+  },
+  {
+    "number": 75,
+    "pdf_page": 43,
+    "printed_page": 41,
+    "tags": "مكان الميلاد"
+  },
+  {
+    "number": 76,
+    "pdf_page": 43,
+    "printed_page": 41,
+    "tags": "طفل"
+  },
+  {
+    "number": 77,
+    "pdf_page": 43,
+    "printed_page": 41,
+    "tags": "غنم"
+  },
+  {
+    "number": 78,
+    "pdf_page": 44,
+    "printed_page": 42,
+    "tags": "حفرة"
+  },
+  {
+    "number": 79,
+    "pdf_page": 44,
+    "printed_page": 42,
+    "tags": "تمساح"
+  },
+  {
+    "number": 80,
+    "pdf_page": 44,
+    "printed_page": 42,
+    "tags": "كلب"
+  },
+  {
+    "number": 81,
+    "pdf_page": 44,
+    "printed_page": 42,
+    "tags": "رجل"
+  },
+  {
+    "number": 82,
+    "pdf_page": 45,
+    "printed_page": 43,
+    "tags": "طعام · يد"
+  },
+  {
+    "number": 83,
+    "pdf_page": 45,
+    "printed_page": 43,
+    "tags": "دم"
+  },
+  {
+    "number": 84,
+    "pdf_page": 45,
+    "printed_page": 43,
+    "tags": "موت"
+  },
+  {
+    "number": 85,
+    "pdf_page": 45,
+    "printed_page": 43,
+    "tags": "موت"
+  },
+  {
+    "number": 86,
+    "pdf_page": 46,
+    "printed_page": 44,
+    "tags": "يد"
+  },
+  {
+    "number": 87,
+    "pdf_page": 46,
+    "printed_page": 44,
+    "tags": "شمس"
+  },
+  {
+    "number": 88,
+    "pdf_page": 46,
+    "printed_page": 44,
+    "tags": "شمس · يد"
+  },
+  {
+    "number": 89,
+    "pdf_page": 46,
+    "printed_page": 44,
+    "tags": "صدق"
+  },
+  {
+    "number": 90,
+    "pdf_page": 47,
+    "printed_page": 45,
+    "tags": "تعليم"
+  },
+  {
+    "number": 91,
+    "pdf_page": 47,
+    "printed_page": 45,
+    "tags": "الزراعة والخدمة"
+  },
+  {
+    "number": 92,
+    "pdf_page": 47,
+    "printed_page": 45,
+    "tags": "سلة"
+  },
+  {
+    "number": 93,
+    "pdf_page": 47,
+    "printed_page": 45,
+    "tags": "امرأة"
+  },
+  {
+    "number": 94,
+    "pdf_page": 48,
+    "printed_page": 46,
+    "tags": "خبز"
+  },
+  {
+    "number": 95,
+    "pdf_page": 48,
+    "printed_page": 46,
+    "tags": "طير"
+  },
+  {
+    "number": 96,
+    "pdf_page": 48,
+    "printed_page": 46,
+    "tags": "منزل · خير · شر"
+  },
+  {
+    "number": 97,
+    "pdf_page": 48,
+    "printed_page": 46,
+    "tags": "نخيل تمر"
+  },
+  {
+    "number": 98,
+    "pdf_page": 49,
+    "printed_page": 47,
+    "tags": "قلب · حبّ"
+  },
+  {
+    "number": 99,
+    "pdf_page": 49,
+    "printed_page": 47,
+    "tags": "الخال والقرابة"
+  },
+  {
+    "number": 100,
+    "pdf_page": 49,
+    "printed_page": 47,
+    "tags": "حفرة"
+  },
+  {
+    "number": 101,
+    "pdf_page": 49,
+    "printed_page": 47,
+    "tags": "نهر · يد"
+  },
+  {
+    "number": 102,
+    "pdf_page": 49,
+    "printed_page": 47,
+    "tags": "طعام · شجر"
+  },
+  {
+    "number": 103,
+    "pdf_page": 50,
+    "printed_page": 48,
+    "tags": "أب"
+  },
+  {
+    "number": 104,
+    "pdf_page": 50,
+    "printed_page": 48,
+    "tags": "الألوان"
+  },
+  {
+    "number": 105,
+    "pdf_page": 50,
+    "printed_page": 48,
+    "tags": "شجر"
+  },
+  {
+    "number": 106,
+    "pdf_page": 50,
+    "printed_page": 48,
+    "tags": "قلب"
+  },
+  {
+    "number": 107,
+    "pdf_page": 51,
+    "printed_page": 49,
+    "tags": "طفل · عائلة"
+  },
+  {
+    "number": 108,
+    "pdf_page": 51,
+    "printed_page": 49,
+    "tags": "المحبة والحصى"
+  },
+  {
+    "number": 109,
+    "pdf_page": 51,
+    "printed_page": 49,
+    "tags": "خير · إيمان"
+  },
+  {
+    "number": 110,
+    "pdf_page": 51,
+    "printed_page": 49,
+    "tags": "شجر · شوك"
+  },
+  {
+    "number": 111,
+    "pdf_page": 52,
+    "printed_page": 50,
+    "tags": "أذن · خير · شر"
+  },
+  {
+    "number": 112,
+    "pdf_page": 52,
+    "printed_page": 50,
+    "tags": "امرأة · شر"
+  },
+  {
+    "number": 113,
+    "pdf_page": 52,
+    "printed_page": 50,
+    "tags": "قدم"
+  },
+  {
+    "number": 114,
+    "pdf_page": 52,
+    "printed_page": 50,
+    "tags": "تعليم · عائلة"
+  },
+  {
+    "number": 115,
+    "pdf_page": 53,
+    "printed_page": 51,
+    "tags": "جمل"
+  },
+  {
+    "number": 116,
+    "pdf_page": 53,
+    "printed_page": 51,
+    "tags": "أم · رضيع · مشاعر · جوع · تعليم"
+  },
+  {
+    "number": 117,
+    "pdf_page": 53,
+    "printed_page": 51,
+    "tags": "سمك"
+  },
+  {
+    "number": 118,
+    "pdf_page": 53,
+    "printed_page": 51,
+    "tags": "أذن"
+  },
+  {
+    "number": 119,
+    "pdf_page": 54,
+    "printed_page": 52,
+    "tags": "حجر"
+  },
+  {
+    "number": 120,
+    "pdf_page": 54,
+    "printed_page": 52,
+    "tags": "القرد والرقص"
+  },
+  {
+    "number": 121,
+    "pdf_page": 54,
+    "printed_page": 52,
+    "tags": "سمك"
+  },
+  {
+    "number": 122,
+    "pdf_page": 54,
+    "printed_page": 52,
+    "tags": "زوجان"
+  },
+  {
+    "number": 123,
+    "pdf_page": 55,
+    "printed_page": 53,
+    "tags": "المشي والاتساخ"
+  },
+  {
+    "number": 124,
+    "pdf_page": 55,
+    "printed_page": 53,
+    "tags": "غنم"
+  },
+  {
+    "number": 125,
+    "pdf_page": 55,
+    "printed_page": 53,
+    "tags": "الجندي"
+  },
+  {
+    "number": 126,
+    "pdf_page": 55,
+    "printed_page": 53,
+    "tags": "دجاج"
+  },
+  {
+    "number": 127,
+    "pdf_page": 55,
+    "printed_page": 53,
+    "tags": "حياة"
+  },
+  {
+    "number": 128,
+    "pdf_page": 56,
+    "printed_page": 54,
+    "tags": "السرقة ومخزن الحبوب"
+  },
+  {
+    "number": 129,
+    "pdf_page": 56,
+    "printed_page": 54,
+    "tags": "سرّ"
+  },
+  {
+    "number": 130,
+    "pdf_page": 56,
+    "printed_page": 54,
+    "tags": "الظهر والرؤية"
+  },
+  {
+    "number": 131,
+    "pdf_page": 56,
+    "printed_page": 54,
+    "tags": "عقرب"
+  },
+  {
+    "number": 132,
+    "pdf_page": 57,
+    "printed_page": 55,
+    "tags": "رأس"
+  },
+  {
+    "number": 133,
+    "pdf_page": 57,
+    "printed_page": 55,
+    "tags": "حبوب · طعام"
+  },
+  {
+    "number": 134,
+    "pdf_page": 57,
+    "printed_page": 55,
+    "tags": "حبوب · أرض"
+  },
+  {
+    "number": 135,
+    "pdf_page": 57,
+    "printed_page": 55,
+    "tags": "مال"
+  },
+  {
+    "number": 136,
+    "pdf_page": 58,
+    "printed_page": 56,
+    "tags": "معادن"
+  },
+  {
+    "number": 137,
+    "pdf_page": 58,
+    "printed_page": 56,
+    "tags": "كلام"
+  },
+  {
+    "number": 138,
+    "pdf_page": 58,
+    "printed_page": 56,
+    "tags": "منزل · خوف"
+  },
+  {
+    "number": 139,
+    "pdf_page": 58,
+    "printed_page": 56,
+    "tags": "ثمار · مذاق"
+  },
+  {
+    "number": 140,
+    "pdf_page": 59,
+    "printed_page": 57,
+    "tags": "ثياب"
+  },
+  {
+    "number": 141,
+    "pdf_page": 59,
+    "printed_page": 57,
+    "tags": "قدم"
+  },
+  {
+    "number": 142,
+    "pdf_page": 59,
+    "printed_page": 57,
+    "tags": "رمل · شر"
+  },
+  {
+    "number": 143,
+    "pdf_page": 59,
+    "printed_page": 57,
+    "tags": "بقر"
+  },
+  {
+    "number": 144,
+    "pdf_page": 60,
+    "printed_page": 58,
+    "tags": "كلب · أب"
+  },
+  {
+    "number": 145,
+    "pdf_page": 60,
+    "printed_page": 58,
+    "tags": "قارب"
+  },
+  {
+    "number": 146,
+    "pdf_page": 60,
+    "printed_page": 58,
+    "tags": "الشعير والحمل"
+  },
+  {
+    "number": 147,
+    "pdf_page": 60,
+    "printed_page": 58,
+    "tags": "موت"
+  },
+  {
+    "number": 148,
+    "pdf_page": 61,
+    "printed_page": 59,
+    "tags": "دجاج"
+  },
+  {
+    "number": 149,
+    "pdf_page": 61,
+    "printed_page": 59,
+    "tags": "جمل"
+  },
+  {
+    "number": 150,
+    "pdf_page": 61,
+    "printed_page": 59,
+    "tags": "إبرة"
+  },
+  {
+    "number": 151,
+    "pdf_page": 61,
+    "printed_page": 59,
+    "tags": "امرأة"
+  },
+  {
+    "number": 152,
+    "pdf_page": 61,
+    "printed_page": 59,
+    "tags": "منزل"
+  },
+  {
+    "number": 153,
+    "pdf_page": 62,
+    "printed_page": 60,
+    "tags": "عين · خوف · عمل"
+  },
+  {
+    "number": 154,
+    "pdf_page": 62,
+    "printed_page": 60,
+    "tags": "جمل · العمر"
+  },
+  {
+    "number": 155,
+    "pdf_page": 62,
+    "printed_page": 60,
+    "tags": "ابن · ثياب"
+  },
+  {
+    "number": 156,
+    "pdf_page": 62,
+    "printed_page": 60,
+    "tags": "حبوب · حصاد وزراعة · ثياب"
+  },
+  {
+    "number": 157,
+    "pdf_page": 63,
+    "printed_page": 61,
+    "tags": "الاغتسال والقناة"
+  },
+  {
+    "number": 158,
+    "pdf_page": 63,
+    "printed_page": 61,
+    "tags": "ماء"
+  },
+  {
+    "number": 159,
+    "pdf_page": 63,
+    "printed_page": 61,
+    "tags": "طعام · يد"
+  },
+  {
+    "number": 160,
+    "pdf_page": 63,
+    "printed_page": 61,
+    "tags": "قدم · حبّ"
+  },
+  {
+    "number": 161,
+    "pdf_page": 64,
+    "printed_page": 62,
+    "tags": "قط · طعام"
+  },
+  {
+    "number": 162,
+    "pdf_page": 64,
+    "printed_page": 62,
+    "tags": "قط · طعام"
+  },
+  {
+    "number": 163,
+    "pdf_page": 64,
+    "printed_page": 62,
+    "tags": "خوف"
+  },
+  {
+    "number": 164,
+    "pdf_page": 64,
+    "printed_page": 62,
+    "tags": "رمل"
+  },
+  {
+    "number": 165,
+    "pdf_page": 65,
+    "printed_page": 63,
+    "tags": "الخوف"
+  },
+  {
+    "number": 166,
+    "pdf_page": 65,
+    "printed_page": 63,
+    "tags": "صداقة · فم · عداوة"
+  },
+  {
+    "number": 167,
+    "pdf_page": 65,
+    "printed_page": 63,
+    "tags": "حبوب"
+  },
+  {
+    "number": 168,
+    "pdf_page": 65,
+    "printed_page": 63,
+    "tags": "اللحية والرقص"
+  },
+  {
+    "number": 169,
+    "pdf_page": 66,
+    "printed_page": 64,
+    "tags": "شوك · إيمان"
+  },
+  {
+    "number": 170,
+    "pdf_page": 66,
+    "printed_page": 64,
+    "tags": "حمار · كلب · موت"
+  },
+  {
+    "number": 171,
+    "pdf_page": 66,
+    "printed_page": 64,
+    "tags": "كلب · ثياب"
+  },
+  {
+    "number": 172,
+    "pdf_page": 66,
+    "printed_page": 64,
+    "tags": "كلام"
+  },
+  {
+    "number": 173,
+    "pdf_page": 67,
+    "printed_page": 65,
+    "tags": "حبوب · بذور"
+  },
+  {
+    "number": 174,
+    "pdf_page": 67,
+    "printed_page": 65,
+    "tags": "سلة"
+  },
+  {
+    "number": 175,
+    "pdf_page": 67,
+    "printed_page": 65,
+    "tags": "الرائحة"
+  },
+  {
+    "number": 176,
+    "pdf_page": 67,
+    "printed_page": 65,
+    "tags": "جمل · العمر · جلد"
+  },
+  {
+    "number": 177,
+    "pdf_page": 68,
+    "printed_page": 66,
+    "tags": "منزل · شر · إيمان"
+  },
+  {
+    "number": 178,
+    "pdf_page": 68,
+    "printed_page": 66,
+    "tags": "حمار · قدم"
+  },
+  {
+    "number": 179,
+    "pdf_page": 68,
+    "printed_page": 66,
+    "tags": "بقر"
+  },
+  {
+    "number": 180,
+    "pdf_page": 68,
+    "printed_page": 66,
+    "tags": "حمار · موت"
+  },
+  {
+    "number": 181,
+    "pdf_page": 68,
+    "printed_page": 66,
+    "tags": "حمار · رماد"
+  },
+  {
+    "number": 182,
+    "pdf_page": 69,
+    "printed_page": 67,
+    "tags": "منزل"
+  },
+  {
+    "number": 183,
+    "pdf_page": 69,
+    "printed_page": 67,
+    "tags": "أم · ابنة · زواج"
+  },
+  {
+    "number": 184,
+    "pdf_page": 69,
+    "printed_page": 67,
+    "tags": "حفرة"
+  },
+  {
+    "number": 185,
+    "pdf_page": 69,
+    "printed_page": 67,
+    "tags": "تعليم"
+  },
+  {
+    "number": 186,
+    "pdf_page": 70,
+    "printed_page": 68,
+    "tags": "الملابس والوقوف"
+  },
+  {
+    "number": 187,
+    "pdf_page": 70,
+    "printed_page": 68,
+    "tags": "جمل"
+  },
+  {
+    "number": 188,
+    "pdf_page": 70,
+    "printed_page": 68,
+    "tags": "قارب"
+  },
+  {
+    "number": 189,
+    "pdf_page": 70,
+    "printed_page": 68,
+    "tags": "الهدية والحسد"
+  },
+  {
+    "number": 190,
+    "pdf_page": 71,
+    "printed_page": 69,
+    "tags": "الأصابع"
+  },
+  {
+    "number": 191,
+    "pdf_page": 71,
+    "printed_page": 69,
+    "tags": "الديون"
+  },
+  {
+    "number": 192,
+    "pdf_page": 71,
+    "printed_page": 69,
+    "tags": "الجيرة والنباح"
+  },
+  {
+    "number": 193,
+    "pdf_page": 71,
+    "printed_page": 69,
+    "tags": "يد · عين"
+  },
+  {
+    "number": 194,
+    "pdf_page": 72,
+    "printed_page": 70,
+    "tags": "طعام · يد"
+  },
+  {
+    "number": 195,
+    "pdf_page": 72,
+    "printed_page": 70,
+    "tags": "دم"
+  },
+  {
+    "number": 196,
+    "pdf_page": 72,
+    "printed_page": 70,
+    "tags": "اللحية"
+  },
+  {
+    "number": 197,
+    "pdf_page": 72,
+    "printed_page": 70,
+    "tags": "اللحية"
+  },
+  {
+    "number": 198,
+    "pdf_page": 73,
+    "printed_page": 71,
+    "tags": "موت"
+  },
+  {
+    "number": 199,
+    "pdf_page": 73,
+    "printed_page": 71,
+    "tags": "عمل"
+  },
+  {
+    "number": 200,
+    "pdf_page": 73,
+    "printed_page": 71,
+    "tags": "يد"
+  },
+  {
+    "number": 201,
+    "pdf_page": 73,
+    "printed_page": 71,
+    "tags": "زوجان · امرأة · نار · جسد · تعليم"
+  },
+  {
+    "number": 202,
+    "pdf_page": 74,
+    "printed_page": 72,
+    "tags": "شر"
+  },
+  {
+    "number": 203,
+    "pdf_page": 74,
+    "printed_page": 72,
+    "tags": "القرود والصحبة"
+  },
+  {
+    "number": 204,
+    "pdf_page": 74,
+    "printed_page": 72,
+    "tags": "ابنة"
+  },
+  {
+    "number": 205,
+    "pdf_page": 74,
+    "printed_page": 72,
+    "tags": "الحج والوكالة"
+  },
+  {
+    "number": 206,
+    "pdf_page": 75,
+    "printed_page": 73,
+    "tags": "بقر"
+  },
+  {
+    "number": 207,
+    "pdf_page": 75,
+    "printed_page": 73,
+    "tags": "قارب"
+  },
+  {
+    "number": 208,
+    "pdf_page": 75,
+    "printed_page": 73,
+    "tags": "شوك · شر"
+  },
+  {
+    "number": 209,
+    "pdf_page": 75,
+    "printed_page": 73,
+    "tags": "بقر · حليب · قوة"
+  },
+  {
+    "number": 210,
+    "pdf_page": 76,
+    "printed_page": 74,
+    "tags": "الثيران"
+  },
+  {
+    "number": 211,
+    "pdf_page": 76,
+    "printed_page": 74,
+    "tags": "قارب"
+  },
+  {
+    "number": 212,
+    "pdf_page": 76,
+    "printed_page": 74,
+    "tags": "نوم"
+  },
+  {
+    "number": 213,
+    "pdf_page": 76,
+    "printed_page": 74,
+    "tags": "قِدر الطبخ"
+  },
+  {
+    "number": 214,
+    "pdf_page": 77,
+    "printed_page": 75,
+    "tags": "رياح"
+  },
+  {
+    "number": 215,
+    "pdf_page": 77,
+    "printed_page": 75,
+    "tags": "أب · عمل"
+  },
+  {
+    "number": 216,
+    "pdf_page": 77,
+    "printed_page": 75,
+    "tags": "حمار"
+  },
+  {
+    "number": 217,
+    "pdf_page": 77,
+    "printed_page": 75,
+    "tags": "عقرب · زواج · أرض · عمل"
+  },
+  {
+    "number": 218,
+    "pdf_page": 78,
+    "printed_page": 76,
+    "tags": "ثعبان · كلام · خير · حفرة"
+  },
+  {
+    "number": 219,
+    "pdf_page": 78,
+    "printed_page": 76,
+    "tags": "الثعلب والكيس"
+  },
+  {
+    "number": 220,
+    "pdf_page": 78,
+    "printed_page": 76,
+    "tags": "الغرق"
+  },
+  {
+    "number": 221,
+    "pdf_page": 78,
+    "printed_page": 76,
+    "tags": "السرج والسقوط"
+  },
+  {
+    "number": 222,
+    "pdf_page": 79,
+    "printed_page": 77,
+    "tags": "رياح"
+  },
+  {
+    "number": 223,
+    "pdf_page": 79,
+    "printed_page": 77,
+    "tags": "التسرع والجراء"
+  },
+  {
+    "number": 224,
+    "pdf_page": 79,
+    "printed_page": 77,
+    "tags": "البوم والخراب"
+  },
+  {
+    "number": 225,
+    "pdf_page": 79,
+    "printed_page": 77,
+    "tags": "نخيل تمر · حبل"
+  },
+  {
+    "number": 226,
+    "pdf_page": 80,
+    "printed_page": 78,
+    "tags": "الطائر والمرق"
+  },
+  {
+    "number": 227,
+    "pdf_page": 80,
+    "printed_page": 78,
+    "tags": "لسان · فم"
+  },
+  {
+    "number": 228,
+    "pdf_page": 80,
+    "printed_page": 78,
+    "tags": "طريق"
+  },
+  {
+    "number": 229,
+    "pdf_page": 80,
+    "printed_page": 78,
+    "tags": "امرأة"
+  },
+  {
+    "number": 230,
+    "pdf_page": 81,
+    "printed_page": 79,
+    "tags": "شوك · ثمار"
+  },
+  {
+    "number": 231,
+    "pdf_page": 81,
+    "printed_page": 79,
+    "tags": "نهر · تمساح · كلام"
+  },
+  {
+    "number": 232,
+    "pdf_page": 81,
+    "printed_page": 79,
+    "tags": "عمل · مشاعر · ساقية"
+  },
+  {
+    "number": 233,
+    "pdf_page": 81,
+    "printed_page": 79,
+    "tags": "رجل · امرأة · ثمار · وقت · عمل · مذاق"
+  },
+  {
+    "number": 234,
+    "pdf_page": 82,
+    "printed_page": 80,
+    "tags": "نار"
+  },
+  {
+    "number": 235,
+    "pdf_page": 82,
+    "printed_page": 80,
+    "tags": "زواج · امرأة"
+  },
+  {
+    "number": 236,
+    "pdf_page": 82,
+    "printed_page": 80,
+    "tags": "غنم"
+  },
+  {
+    "number": 237,
+    "pdf_page": 82,
+    "printed_page": 80,
+    "tags": "نخيل تمر · ضيف"
+  },
+  {
+    "number": 238,
+    "pdf_page": 83,
+    "printed_page": 81,
+    "tags": "إبرة"
+  },
+  {
+    "number": 239,
+    "pdf_page": 83,
+    "printed_page": 81,
+    "tags": "حبل"
+  },
+  {
+    "number": 240,
+    "pdf_page": 83,
+    "printed_page": 81,
+    "tags": "يد"
+  },
+  {
+    "number": 241,
+    "pdf_page": 83,
+    "printed_page": 81,
+    "tags": "خير · شر · إبرة"
+  },
+  {
+    "number": 242,
+    "pdf_page": 84,
+    "printed_page": 82,
+    "tags": "طعام"
+  },
+  {
+    "number": 243,
+    "pdf_page": 84,
+    "printed_page": 82,
+    "tags": "يد"
+  },
+  {
+    "number": 244,
+    "pdf_page": 84,
+    "printed_page": 82,
+    "tags": "بقر · ثمار"
+  },
+  {
+    "number": 245,
+    "pdf_page": 84,
+    "printed_page": 82,
+    "tags": "أرض · يد · قدم · حاكم"
+  },
+  {
+    "number": 246,
+    "pdf_page": 85,
+    "printed_page": 83,
+    "tags": "فم"
+  },
+  {
+    "number": 247,
+    "pdf_page": 85,
+    "printed_page": 83,
+    "tags": "شوك · وجه"
+  },
+  {
+    "number": 248,
+    "pdf_page": 85,
+    "printed_page": 83,
+    "tags": "وجه · إبرة"
+  },
+  {
+    "number": 249,
+    "pdf_page": 85,
+    "printed_page": 83,
+    "tags": "قارب · رياح"
+  },
+  {
+    "number": 250,
+    "pdf_page": 86,
+    "printed_page": 84,
+    "tags": "طفل · يد · قلب · عمل"
+  },
+  {
+    "number": 251,
+    "pdf_page": 86,
+    "printed_page": 84,
+    "tags": "نخيل تمر · نار"
+  },
+  {
+    "number": 252,
+    "pdf_page": 86,
+    "printed_page": 84,
+    "tags": "إناء الفخار"
+  },
+  {
+    "number": 253,
+    "pdf_page": 86,
+    "printed_page": 84,
+    "tags": "نخيل تمر · ضيف"
+  },
+  {
+    "number": 254,
+    "pdf_page": 87,
+    "printed_page": 85,
+    "tags": "أم · حصاد وزراعة · موت · مشاعر"
+  },
+  {
+    "number": 255,
+    "pdf_page": 87,
+    "printed_page": 85,
+    "tags": "حصاد وزراعة · يد · مساعدة"
+  },
+  {
+    "number": 256,
+    "pdf_page": 87,
+    "printed_page": 85,
+    "tags": "مخزن الحبوب"
+  },
+  {
+    "number": 257,
+    "pdf_page": 87,
+    "printed_page": 85,
+    "tags": "خير · شر"
+  },
+  {
+    "number": 258,
+    "pdf_page": 88,
+    "printed_page": 86,
+    "tags": "رياح"
+  },
+  {
+    "number": 259,
+    "pdf_page": 88,
+    "printed_page": 86,
+    "tags": "بقر"
+  },
+  {
+    "number": 260,
+    "pdf_page": 88,
+    "printed_page": 86,
+    "tags": "شعر"
+  },
+  {
+    "number": 261,
+    "pdf_page": 88,
+    "printed_page": 86,
+    "tags": "أم · نوم · جوع"
+  },
+  {
+    "number": 262,
+    "pdf_page": 89,
+    "printed_page": 87,
+    "tags": "العجل"
+  },
+  {
+    "number": 263,
+    "pdf_page": 89,
+    "printed_page": 87,
+    "tags": "نخيل تمر · شجر"
+  },
+  {
+    "number": 264,
+    "pdf_page": 89,
+    "printed_page": 87,
+    "tags": "العجين والخميرة"
+  },
+  {
+    "number": 265,
+    "pdf_page": 89,
+    "printed_page": 87,
+    "tags": "منزل"
+  },
+  {
+    "number": 266,
+    "pdf_page": 90,
+    "printed_page": 88,
+    "tags": "جمل"
+  },
+  {
+    "number": 267,
+    "pdf_page": 90,
+    "printed_page": 88,
+    "tags": "الترمس والطين"
+  },
+  {
+    "number": 268,
+    "pdf_page": 90,
+    "printed_page": 88,
+    "tags": "القطران والعادة"
+  },
+  {
+    "number": 269,
+    "pdf_page": 90,
+    "printed_page": 88,
+    "tags": "الجار والصفعة"
+  },
+  {
+    "number": 270,
+    "pdf_page": 91,
+    "printed_page": 89,
+    "tags": "الجار والصفعة"
+  },
+  {
+    "number": 271,
+    "pdf_page": 91,
+    "printed_page": 89,
+    "tags": "القِدر والانسكاب"
+  },
+  {
+    "number": 272,
+    "pdf_page": 91,
+    "printed_page": 89,
+    "tags": "أم · ابن"
+  },
+  {
+    "number": 273,
+    "pdf_page": 91,
+    "printed_page": 89,
+    "tags": "إخوة · رياح"
+  },
+  {
+    "number": 274,
+    "pdf_page": 92,
+    "printed_page": 90,
+    "tags": "نار"
+  },
+  {
+    "number": 275,
+    "pdf_page": 92,
+    "printed_page": 90,
+    "tags": "أم · ابنة · زوجان"
+  },
+  {
+    "number": 276,
+    "pdf_page": 92,
+    "printed_page": 90,
+    "tags": "يد"
+  },
+  {
+    "number": 277,
+    "pdf_page": 92,
+    "printed_page": 90,
+    "tags": "زوجان"
+  },
+  {
+    "number": 278,
+    "pdf_page": 93,
+    "printed_page": 91,
+    "tags": "ماء · أذن"
+  },
+  {
+    "number": 279,
+    "pdf_page": 93,
+    "printed_page": 91,
+    "tags": "نار"
+  },
+  {
+    "number": 280,
+    "pdf_page": 93,
+    "printed_page": 91,
+    "tags": "منزل"
+  },
+  {
+    "number": 281,
+    "pdf_page": 93,
+    "printed_page": 91,
+    "tags": "الفئران"
+  },
+  {
+    "number": 282,
+    "pdf_page": 94,
+    "printed_page": 92,
+    "tags": "رياح · رأس"
+  },
+  {
+    "number": 283,
+    "pdf_page": 94,
+    "printed_page": 92,
+    "tags": "حبوب"
+  },
+  {
+    "number": 284,
+    "pdf_page": 94,
+    "printed_page": 92,
+    "tags": "نهر"
+  },
+  {
+    "number": 285,
+    "pdf_page": 94,
+    "printed_page": 92,
+    "tags": "ماء · العمر · منزل · عمل"
+  },
+  {
+    "number": 286,
+    "pdf_page": 95,
+    "printed_page": 93,
+    "tags": "عمل"
+  },
+  {
+    "number": 287,
+    "pdf_page": 95,
+    "printed_page": 93,
+    "tags": "حمار · العمر"
+  },
+  {
+    "number": 288,
+    "pdf_page": 95,
+    "printed_page": 93,
+    "tags": "الغراب والرسالة"
+  },
+  {
+    "number": 289,
+    "pdf_page": 95,
+    "printed_page": 93,
+    "tags": "رجل · امرأة · شجر · شوك · إيمان"
+  },
+  {
+    "number": 290,
+    "pdf_page": 96,
+    "printed_page": 94,
+    "tags": "وجه"
+  },
+  {
+    "number": 291,
+    "pdf_page": 96,
+    "printed_page": 94,
+    "tags": "رأس"
+  },
+  {
+    "number": 292,
+    "pdf_page": 96,
+    "printed_page": 94,
+    "tags": "طفل · بطن"
+  },
+  {
+    "number": 293,
+    "pdf_page": 96,
+    "printed_page": 94,
+    "tags": "ماء"
+  },
+  {
+    "number": 294,
+    "pdf_page": 97,
+    "printed_page": 95,
+    "tags": "شجر"
+  },
+  {
+    "number": 295,
+    "pdf_page": 97,
+    "printed_page": 95,
+    "tags": "طعام · خوف · عمل"
+  },
+  {
+    "number": 296,
+    "pdf_page": 97,
+    "printed_page": 95,
+    "tags": "أم · موت"
+  },
+  {
+    "number": 297,
+    "pdf_page": 97,
+    "printed_page": 95,
+    "tags": "أم · ابن · إخوة"
+  },
+  {
+    "number": 298,
+    "pdf_page": 98,
+    "printed_page": 96,
+    "tags": "نار"
+  },
+  {
+    "number": 299,
+    "pdf_page": 98,
+    "printed_page": 96,
+    "tags": "الفتاة والسن"
+  },
+  {
+    "number": 300,
+    "pdf_page": 98,
+    "printed_page": 96,
+    "tags": "بقر · وقت"
+  },
+  {
+    "number": 301,
+    "pdf_page": 98,
+    "printed_page": 96,
+    "tags": "الماعز والحظيرة"
+  },
+  {
+    "number": 302,
+    "pdf_page": 99,
+    "printed_page": 97,
+    "tags": "العجين"
+  },
+  {
+    "number": 303,
+    "pdf_page": 99,
+    "printed_page": 97,
+    "tags": "الطحان والطباخ"
+  },
+  {
+    "number": 304,
+    "pdf_page": 99,
+    "printed_page": 97,
+    "tags": "طعام"
+  },
+  {
+    "number": 305,
+    "pdf_page": 99,
+    "printed_page": 97,
+    "tags": "طعام · ضيف"
+  },
+  {
+    "number": 306,
+    "pdf_page": 100,
+    "printed_page": 98,
+    "tags": "ثمار · مذاق"
+  },
+  {
+    "number": 307,
+    "pdf_page": 100,
+    "printed_page": 98,
+    "tags": "نار · رماد"
+  },
+  {
+    "number": 308,
+    "pdf_page": 100,
+    "printed_page": 98,
+    "tags": "الخيمة والعمود"
+  },
+  {
+    "number": 309,
+    "pdf_page": 100,
+    "printed_page": 98,
+    "tags": "البصر والولادة"
+  },
+  {
+    "number": 310,
+    "pdf_page": 100,
+    "printed_page": 98,
+    "tags": "بقر"
+  },
+  {
+    "number": 311,
+    "pdf_page": 101,
+    "printed_page": 99,
+    "tags": "امرأة · وجه"
+  },
+  {
+    "number": 312,
+    "pdf_page": 101,
+    "printed_page": 99,
+    "tags": "وجه"
+  },
+  {
+    "number": 313,
+    "pdf_page": 101,
+    "printed_page": 99,
+    "tags": "طعام"
+  },
+  {
+    "number": 314,
+    "pdf_page": 101,
+    "printed_page": 99,
+    "tags": "لسان · بطن"
+  },
+  {
+    "number": 315,
+    "pdf_page": 101,
+    "printed_page": 99,
+    "tags": "غنم · طعام · شجر · ثمار · جلد"
+  },
+  {
+    "number": 316,
+    "pdf_page": 102,
+    "printed_page": 100,
+    "tags": "معادن"
+  },
+  {
+    "number": 317,
+    "pdf_page": 102,
+    "printed_page": 100,
+    "tags": "جبل"
+  },
+  {
+    "number": 318,
+    "pdf_page": 102,
+    "printed_page": 100,
+    "tags": "جمل"
+  },
+  {
+    "number": 319,
+    "pdf_page": 102,
+    "printed_page": 100,
+    "tags": "طعام"
+  },
+  {
+    "number": 320,
+    "pdf_page": 103,
+    "printed_page": 101,
+    "tags": "أم · منزل · ضيف"
+  },
+  {
+    "number": 321,
+    "pdf_page": 103,
+    "printed_page": 101,
+    "tags": "قط"
+  },
+  {
+    "number": 322,
+    "pdf_page": 103,
+    "printed_page": 101,
+    "tags": "حليب"
+  },
+  {
+    "number": 323,
+    "pdf_page": 103,
+    "printed_page": 101,
+    "tags": "قوة · حبل"
+  },
+  {
+    "number": 324,
+    "pdf_page": 104,
+    "printed_page": 102,
+    "tags": "العمر · ثياب · حبل"
+  },
+  {
+    "number": 325,
+    "pdf_page": 104,
+    "printed_page": 102,
+    "tags": "حصاد وزراعة · ثمار"
+  },
+  {
+    "number": 326,
+    "pdf_page": 104,
+    "printed_page": 102,
+    "tags": "خير"
+  },
+  {
+    "number": 327,
+    "pdf_page": 104,
+    "printed_page": 102,
+    "tags": "السقف والدعامة"
+  },
+  {
+    "number": 328,
+    "pdf_page": 105,
+    "printed_page": 103,
+    "tags": "ماء"
+  },
+  {
+    "number": 329,
+    "pdf_page": 105,
+    "printed_page": 103,
+    "tags": "ماء"
+  },
+  {
+    "number": 330,
+    "pdf_page": 105,
+    "printed_page": 103,
+    "tags": "جمل · طعام"
+  },
+  {
+    "number": 331,
+    "pdf_page": 105,
+    "printed_page": 103,
+    "tags": "شوك"
+  },
+  {
+    "number": 332,
+    "pdf_page": 106,
+    "printed_page": 104,
+    "tags": "الجار"
+  },
+  {
+    "number": 333,
+    "pdf_page": 106,
+    "printed_page": 104,
+    "tags": "الذرة والحصاد"
+  },
+  {
+    "number": 334,
+    "pdf_page": 106,
+    "printed_page": 104,
+    "tags": "ثمار · موت"
+  },
+  {
+    "number": 335,
+    "pdf_page": 106,
+    "printed_page": 104,
+    "tags": "موت"
+  },
+  {
+    "number": 336,
+    "pdf_page": 107,
+    "printed_page": 105,
+    "tags": "وقت"
+  },
+  {
+    "number": 337,
+    "pdf_page": 107,
+    "printed_page": 105,
+    "tags": "قدم · وجه"
+  },
+  {
+    "number": 338,
+    "pdf_page": 107,
+    "printed_page": 105,
+    "tags": "شجر · إيمان"
+  },
+  {
+    "number": 339,
+    "pdf_page": 107,
+    "printed_page": 105,
+    "tags": "زوجان · نار"
+  },
+  {
+    "number": 340,
+    "pdf_page": 108,
+    "printed_page": 106,
+    "tags": "عقرب · يد · حفرة"
+  },
+  {
+    "number": 341,
+    "pdf_page": 108,
+    "printed_page": 106,
+    "tags": "المتاع"
+  },
+  {
+    "number": 342,
+    "pdf_page": 108,
+    "printed_page": 106,
+    "tags": "لسان · قلب"
+  },
+  {
+    "number": 343,
+    "pdf_page": 108,
+    "printed_page": 106,
+    "tags": "نخيل تمر · حمار · شجر · كلام"
+  },
+  {
+    "number": 344,
+    "pdf_page": 108,
+    "printed_page": 106,
+    "tags": "مشاعر · حبّ"
+  },
+  {
+    "number": 345,
+    "pdf_page": 109,
+    "printed_page": 107,
+    "tags": "رماد"
+  },
+  {
+    "number": 346,
+    "pdf_page": 109,
+    "printed_page": 107,
+    "tags": "البصر"
+  },
+  {
+    "number": 347,
+    "pdf_page": 109,
+    "printed_page": 107,
+    "tags": "امرأة"
+  },
+  {
+    "number": 348,
+    "pdf_page": 109,
+    "printed_page": 107,
+    "tags": "رماد"
+  },
+  {
+    "number": 349,
+    "pdf_page": 110,
+    "printed_page": 108,
+    "tags": "رجل · خوف"
+  },
+  {
+    "number": 350,
+    "pdf_page": 110,
+    "printed_page": 108,
+    "tags": "لسان · شعر"
+  },
+  {
+    "number": 351,
+    "pdf_page": 110,
+    "printed_page": 108,
+    "tags": "طعام · بطن"
+  },
+  {
+    "number": 352,
+    "pdf_page": 110,
+    "printed_page": 108,
+    "tags": "معادن"
+  },
+  {
+    "number": 353,
+    "pdf_page": 111,
+    "printed_page": 109,
+    "tags": "الاستماع"
+  },
+  {
+    "number": 354,
+    "pdf_page": 111,
+    "printed_page": 109,
+    "tags": "نخيل تمر · شجر · فم"
+  },
+  {
+    "number": 355,
+    "pdf_page": 111,
+    "printed_page": 109,
+    "tags": "حصان"
+  },
+  {
+    "number": 356,
+    "pdf_page": 111,
+    "printed_page": 109,
+    "tags": "نخيل تمر · شجر · ثمار"
+  },
+  {
+    "number": 357,
+    "pdf_page": 112,
+    "printed_page": 110,
+    "tags": "الأعداد والقيمة"
+  },
+  {
+    "number": 358,
+    "pdf_page": 112,
+    "printed_page": 110,
+    "tags": "النبات والمحور"
+  },
+  {
+    "number": 359,
+    "pdf_page": 112,
+    "printed_page": 110,
+    "tags": "يد"
+  },
+  {
+    "number": 360,
+    "pdf_page": 112,
+    "printed_page": 110,
+    "tags": "ماء · العمر · قوة"
+  },
+  {
+    "number": 361,
+    "pdf_page": 113,
+    "printed_page": 111,
+    "tags": "حمار · تعليم"
+  },
+  {
+    "number": 362,
+    "pdf_page": 113,
+    "printed_page": 111,
+    "tags": "ماء · وقت"
+  },
+  {
+    "number": 363,
+    "pdf_page": 113,
+    "printed_page": 111,
+    "tags": "الأسماء والتبديل"
+  },
+  {
+    "number": 364,
+    "pdf_page": 113,
+    "printed_page": 111,
+    "tags": "بقر · حليب · ثمار · مذاق"
+  },
+  {
+    "number": 365,
+    "pdf_page": 114,
+    "printed_page": 112,
+    "tags": "نخيل تمر · نار"
+  },
+  {
+    "number": 366,
+    "pdf_page": 114,
+    "printed_page": 112,
+    "tags": "الأهل"
+  },
+  {
+    "number": 367,
+    "pdf_page": 114,
+    "printed_page": 112,
+    "tags": "كلام · خوف · إيمان"
+  },
+  {
+    "number": 368,
+    "pdf_page": 114,
+    "printed_page": 112,
+    "tags": "نخيل تمر · نار · عين"
+  },
+  {
+    "number": 369,
+    "pdf_page": 115,
+    "printed_page": 113,
+    "tags": "نخيل تمر · حمار · شجر"
+  },
+  {
+    "number": 370,
+    "pdf_page": 115,
+    "printed_page": 113,
+    "tags": "الغرق"
+  },
+  {
+    "number": 371,
+    "pdf_page": 115,
+    "printed_page": 113,
+    "tags": "العظام والعزاء"
+  },
+  {
+    "number": 372,
+    "pdf_page": 115,
+    "printed_page": 113,
+    "tags": "الندم"
+  },
+  {
+    "number": 373,
+    "pdf_page": 116,
+    "printed_page": 114,
+    "tags": "فم"
+  },
+  {
+    "number": 374,
+    "pdf_page": 116,
+    "printed_page": 114,
+    "tags": "كلام · صدق"
+  },
+  {
+    "number": 375,
+    "pdf_page": 116,
+    "printed_page": 114,
+    "tags": "وقت"
+  },
+  {
+    "number": 376,
+    "pdf_page": 116,
+    "printed_page": 114,
+    "tags": "ابن"
+  },
+  {
+    "number": 377,
+    "pdf_page": 117,
+    "printed_page": 115,
+    "tags": "أم · منزل · حصاد وزراعة · خير"
+  },
+  {
+    "number": 378,
+    "pdf_page": 117,
+    "printed_page": 115,
+    "tags": "ماء"
+  },
+  {
+    "number": 379,
+    "pdf_page": 117,
+    "printed_page": 115,
+    "tags": "ماء"
+  },
+  {
+    "number": 380,
+    "pdf_page": 117,
+    "printed_page": 115,
+    "tags": "نخيل تمر · شجر · ثمار"
+  },
+  {
+    "number": 381,
+    "pdf_page": 118,
+    "printed_page": 116,
+    "tags": "شمس"
+  },
+  {
+    "number": 382,
+    "pdf_page": 118,
+    "printed_page": 116,
+    "tags": "إخوة · خير · شر"
+  },
+  {
+    "number": 383,
+    "pdf_page": 118,
+    "printed_page": 116,
+    "tags": "المكان"
+  },
+  {
+    "number": 384,
+    "pdf_page": 118,
+    "printed_page": 116,
+    "tags": "قارب · تعليم"
+  },
+  {
+    "number": 385,
+    "pdf_page": 119,
+    "printed_page": 117,
+    "tags": "اللحم والعظم"
+  },
+  {
+    "number": 386,
+    "pdf_page": 119,
+    "printed_page": 117,
+    "tags": "طعام"
+  },
+  {
+    "number": 387,
+    "pdf_page": 119,
+    "printed_page": 117,
+    "tags": "الحصى"
+  },
+  {
+    "number": 388,
+    "pdf_page": 119,
+    "printed_page": 117,
+    "tags": "حبوب · ملح · طفل"
+  },
+  {
+    "number": 389,
+    "pdf_page": 120,
+    "printed_page": 118,
+    "tags": "جمل · طفل"
+  },
+  {
+    "number": 390,
+    "pdf_page": 120,
+    "printed_page": 118,
+    "tags": "طفل"
+  },
+  {
+    "number": 391,
+    "pdf_page": 120,
+    "printed_page": 118,
+    "tags": "طفل · نار"
+  },
+  {
+    "number": 392,
+    "pdf_page": 120,
+    "printed_page": 118,
+    "tags": "طفل · مشاعر"
+  },
+  {
+    "number": 393,
+    "pdf_page": 121,
+    "printed_page": 119,
+    "tags": "طعام · طفل"
+  },
+  {
+    "number": 394,
+    "pdf_page": 121,
+    "printed_page": 119,
+    "tags": "ماء · سمك"
+  },
+  {
+    "number": 395,
+    "pdf_page": 121,
+    "printed_page": 119,
+    "tags": "كلام · تعليم"
+  },
+  {
+    "number": 396,
+    "pdf_page": 121,
+    "printed_page": 119,
+    "tags": "قدم · كلام"
+  },
+  {
+    "number": 397,
+    "pdf_page": 121,
+    "printed_page": 119,
+    "tags": "كلام · خوف"
+  },
+  {
+    "number": 398,
+    "pdf_page": 122,
+    "printed_page": 120,
+    "tags": "أرض · رياح · كلام"
+  },
+  {
+    "number": 399,
+    "pdf_page": 122,
+    "printed_page": 120,
+    "tags": "أرض · كلام"
+  },
+  {
+    "number": 400,
+    "pdf_page": 122,
+    "printed_page": 120,
+    "tags": "كلام"
+  },
+  {
+    "number": 401,
+    "pdf_page": 122,
+    "printed_page": 120,
+    "tags": "قرية · وقت"
+  },
+  {
+    "number": 402,
+    "pdf_page": 123,
+    "printed_page": 121,
+    "tags": "تمساح · فم"
+  },
+  {
+    "number": 403,
+    "pdf_page": 123,
+    "printed_page": 121,
+    "tags": "ملح"
+  },
+  {
+    "number": 404,
+    "pdf_page": 123,
+    "printed_page": 121,
+    "tags": "ثمار"
+  },
+  {
+    "number": 405,
+    "pdf_page": 123,
+    "printed_page": 121,
+    "tags": "الشياطين"
+  },
+  {
+    "number": 406,
+    "pdf_page": 124,
+    "printed_page": 122,
+    "tags": "ثياب"
+  },
+  {
+    "number": 407,
+    "pdf_page": 124,
+    "printed_page": 122,
+    "tags": "مال · عائلة"
+  },
+  {
+    "number": 408,
+    "pdf_page": 124,
+    "printed_page": 122,
+    "tags": "حمار"
+  },
+  {
+    "number": 409,
+    "pdf_page": 124,
+    "printed_page": 122,
+    "tags": "شجر"
+  },
+  {
+    "number": 410,
+    "pdf_page": 125,
+    "printed_page": 123,
+    "tags": "الرمح والدم"
+  },
+  {
+    "number": 411,
+    "pdf_page": 125,
+    "printed_page": 123,
+    "tags": "سلة"
+  },
+  {
+    "number": 412,
+    "pdf_page": 125,
+    "printed_page": 123,
+    "tags": "سلة · حفرة"
+  },
+  {
+    "number": 413,
+    "pdf_page": 125,
+    "printed_page": 123,
+    "tags": "سلة"
+  },
+  {
+    "number": 414,
+    "pdf_page": 126,
+    "printed_page": 124,
+    "tags": "وقت"
+  },
+  {
+    "number": 415,
+    "pdf_page": 126,
+    "printed_page": 124,
+    "tags": "السكينة"
+  },
+  {
+    "number": 416,
+    "pdf_page": 126,
+    "printed_page": 124,
+    "tags": "مال"
+  },
+  {
+    "number": 417,
+    "pdf_page": 126,
+    "printed_page": 124,
+    "tags": "الظل والوقت"
+  },
+  {
+    "number": 418,
+    "pdf_page": 127,
+    "printed_page": 125,
+    "tags": "حياة"
+  },
+  {
+    "number": 419,
+    "pdf_page": 127,
+    "printed_page": 125,
+    "tags": "امرأة · شمس"
+  },
+  {
+    "number": 420,
+    "pdf_page": 127,
+    "printed_page": 125,
+    "tags": "الفقد"
+  },
+  {
+    "number": 421,
+    "pdf_page": 127,
+    "printed_page": 125,
+    "tags": "وقت"
+  },
+  {
+    "number": 422,
+    "pdf_page": 128,
+    "printed_page": 126,
+    "tags": "رجل · طريق"
+  },
+  {
+    "number": 423,
+    "pdf_page": 128,
+    "printed_page": 126,
+    "tags": "الندم والإنكار"
+  },
+  {
+    "number": 424,
+    "pdf_page": 128,
+    "printed_page": 126,
+    "tags": "موت"
+  },
+  {
+    "number": 425,
+    "pdf_page": 128,
+    "printed_page": 126,
+    "tags": "ليل"
+  },
+  {
+    "number": 426,
+    "pdf_page": 128,
+    "printed_page": 126,
+    "tags": "الديك والبيض"
+  },
+  {
+    "number": 427,
+    "pdf_page": 129,
+    "printed_page": 127,
+    "tags": "الفهم والكلام"
+  },
+  {
+    "number": 428,
+    "pdf_page": 129,
+    "printed_page": 127,
+    "tags": "نوم"
+  },
+  {
+    "number": 429,
+    "pdf_page": 129,
+    "printed_page": 127,
+    "tags": "مال"
+  },
+  {
+    "number": 430,
+    "pdf_page": 129,
+    "printed_page": 127,
+    "tags": "إيمان"
+  },
+  {
+    "number": 431,
+    "pdf_page": 130,
+    "printed_page": 128,
+    "tags": "القدرة والحل"
+  },
+  {
+    "number": 432,
+    "pdf_page": 130,
+    "printed_page": 128,
+    "tags": "طعام · يد"
+  },
+  {
+    "number": 433,
+    "pdf_page": 130,
+    "printed_page": 128,
+    "tags": "ليل"
+  },
+  {
+    "number": 434,
+    "pdf_page": 130,
+    "printed_page": 128,
+    "tags": "المهارة"
+  },
+  {
+    "number": 435,
+    "pdf_page": 130,
+    "printed_page": 128,
+    "tags": "يد"
+  },
+  {
+    "number": 436,
+    "pdf_page": 131,
+    "printed_page": 129,
+    "tags": "غنم"
+  },
+  {
+    "number": 437,
+    "pdf_page": 131,
+    "printed_page": 129,
+    "tags": "غنم"
+  },
+  {
+    "number": 438,
+    "pdf_page": 131,
+    "printed_page": 129,
+    "tags": "الثوب والكُم"
+  },
+  {
+    "number": 439,
+    "pdf_page": 131,
+    "printed_page": 129,
+    "tags": "دجاج · وقت"
+  },
+  {
+    "number": 440,
+    "pdf_page": 132,
+    "printed_page": 130,
+    "tags": "الولائم والشبع"
+  },
+  {
+    "number": 441,
+    "pdf_page": 132,
+    "printed_page": 130,
+    "tags": "القبطان والكسل"
+  },
+  {
+    "number": 442,
+    "pdf_page": 132,
+    "printed_page": 130,
+    "tags": "يد"
+  },
+  {
+    "number": 443,
+    "pdf_page": 132,
+    "printed_page": 130,
+    "tags": "ماء · سلة · عين"
+  },
+  {
+    "number": 444,
+    "pdf_page": 133,
+    "printed_page": 131,
+    "tags": "حبوب · وقت"
+  },
+  {
+    "number": 445,
+    "pdf_page": 133,
+    "printed_page": 131,
+    "tags": "التسول"
+  },
+  {
+    "number": 446,
+    "pdf_page": 133,
+    "printed_page": 131,
+    "tags": "الحمامة والصيد"
+  },
+  {
+    "number": 447,
+    "pdf_page": 133,
+    "printed_page": 131,
+    "tags": "نخيل تمر · شجر · قدم"
+  },
+  {
+    "number": 448,
+    "pdf_page": 134,
+    "printed_page": 132,
+    "tags": "طعام · بطن"
+  },
+  {
+    "number": 449,
+    "pdf_page": 134,
+    "printed_page": 132,
+    "tags": "رماد"
+  },
+  {
+    "number": 450,
+    "pdf_page": 134,
+    "printed_page": 132,
+    "tags": "نار"
+  },
+  {
+    "number": 451,
+    "pdf_page": 134,
+    "printed_page": 132,
+    "tags": "العظم"
+  },
+  {
+    "number": 452,
+    "pdf_page": 135,
+    "printed_page": 133,
+    "tags": "جمل"
+  },
+  {
+    "number": 453,
+    "pdf_page": 135,
+    "printed_page": 133,
+    "tags": "البناء والهدم"
+  },
+  {
+    "number": 454,
+    "pdf_page": 135,
+    "printed_page": 133,
+    "tags": "الهدف"
+  },
+  {
+    "number": 455,
+    "pdf_page": 135,
+    "printed_page": 133,
+    "tags": "القرابة والسكين"
+  },
+  {
+    "number": 456,
+    "pdf_page": 136,
+    "printed_page": 134,
+    "tags": "ابن · ابنة · زواج"
+  },
+  {
+    "number": 457,
+    "pdf_page": 136,
+    "printed_page": 134,
+    "tags": "امرأة"
+  },
+  {
+    "number": 458,
+    "pdf_page": 136,
+    "printed_page": 134,
+    "tags": "طعام · زوجان"
+  },
+  {
+    "number": 459,
+    "pdf_page": 136,
+    "printed_page": 134,
+    "tags": "زوجان"
+  },
+  {
+    "number": 460,
+    "pdf_page": 137,
+    "printed_page": 135,
+    "tags": "حجر"
+  },
+  {
+    "number": 461,
+    "pdf_page": 137,
+    "printed_page": 135,
+    "tags": "تعليم"
+  },
+  {
+    "number": 462,
+    "pdf_page": 137,
+    "printed_page": 135,
+    "tags": "وقت"
+  },
+  {
+    "number": 463,
+    "pdf_page": 137,
+    "printed_page": 135,
+    "tags": "عين"
+  },
+  {
+    "number": 464,
+    "pdf_page": 138,
+    "printed_page": 136,
+    "tags": "رأس"
+  },
+  {
+    "number": 465,
+    "pdf_page": 138,
+    "printed_page": 136,
+    "tags": "الأثر والكراهية"
+  },
+  {
+    "number": 466,
+    "pdf_page": 138,
+    "printed_page": 136,
+    "tags": "السقوط والشماتة"
+  },
+  {
+    "number": 467,
+    "pdf_page": 138,
+    "printed_page": 136,
+    "tags": "قرية"
+  },
+  {
+    "number": 468,
+    "pdf_page": 139,
+    "printed_page": 137,
+    "tags": "السلوك والمكان"
+  },
+  {
+    "number": 469,
+    "pdf_page": 139,
+    "printed_page": 137,
+    "tags": "أم"
+  },
+  {
+    "number": 470,
+    "pdf_page": 139,
+    "printed_page": 137,
+    "tags": "الأكل"
+  },
+  {
+    "number": 471,
+    "pdf_page": 139,
+    "printed_page": 137,
+    "tags": "القرابة والعداوة"
+  },
+  {
+    "number": 472,
+    "pdf_page": 140,
+    "printed_page": 138,
+    "tags": "الكتابة والإخفاء"
+  },
+  {
+    "number": 473,
+    "pdf_page": 140,
+    "printed_page": 138,
+    "tags": "الكلام"
+  },
+  {
+    "number": 474,
+    "pdf_page": 140,
+    "printed_page": 138,
+    "tags": "البرية"
+  },
+  {
+    "number": 475,
+    "pdf_page": 140,
+    "printed_page": 138,
+    "tags": "جمل"
+  },
+  {
+    "number": 476,
+    "pdf_page": 141,
+    "printed_page": 139,
+    "tags": "تمساح"
+  },
+  {
+    "number": 477,
+    "pdf_page": 141,
+    "printed_page": 139,
+    "tags": "شر"
+  },
+  {
+    "number": 478,
+    "pdf_page": 141,
+    "printed_page": 139,
+    "tags": "عداوة"
+  },
+  {
+    "number": 479,
+    "pdf_page": 141,
+    "printed_page": 139,
+    "tags": "عمل"
+  },
+  {
+    "number": 480,
+    "pdf_page": 142,
+    "printed_page": 140,
+    "tags": "حفرة"
+  },
+  {
+    "number": 481,
+    "pdf_page": 142,
+    "printed_page": 140,
+    "tags": "الجري"
+  },
+  {
+    "number": 482,
+    "pdf_page": 142,
+    "printed_page": 140,
+    "tags": "طعام · لسان"
+  },
+  {
+    "number": 483,
+    "pdf_page": 142,
+    "printed_page": 140,
+    "tags": "حمار · قدم"
+  },
+  {
+    "number": 484,
+    "pdf_page": 143,
+    "printed_page": 141,
+    "tags": "أم"
+  },
+  {
+    "number": 485,
+    "pdf_page": 143,
+    "printed_page": 141,
+    "tags": "رأس · حجر"
+  },
+  {
+    "number": 486,
+    "pdf_page": 143,
+    "printed_page": 141,
+    "tags": "عقرب · حجر"
+  },
+  {
+    "number": 487,
+    "pdf_page": 143,
+    "printed_page": 141,
+    "tags": "الأهل والغربة"
+  },
+  {
+    "number": 488,
+    "pdf_page": 143,
+    "printed_page": 141,
+    "tags": "التدخل"
+  },
+  {
+    "number": 489,
+    "pdf_page": 144,
+    "printed_page": 142,
+    "tags": "وقت"
+  },
+  {
+    "number": 490,
+    "pdf_page": 144,
+    "printed_page": 142,
+    "tags": "غنم · طفل · العمر"
+  },
+  {
+    "number": 491,
+    "pdf_page": 144,
+    "printed_page": 142,
+    "tags": "الشكوى والألم"
+  },
+  {
+    "number": 492,
+    "pdf_page": 144,
+    "printed_page": 142,
+    "tags": "والدان · طفل"
+  },
+  {
+    "number": 493,
+    "pdf_page": 145,
+    "printed_page": 143,
+    "tags": "سلة · جوع"
+  },
+  {
+    "number": 494,
+    "pdf_page": 145,
+    "printed_page": 143,
+    "tags": "حصاد وزراعة · شر"
+  },
+  {
+    "number": 495,
+    "pdf_page": 145,
+    "printed_page": 143,
+    "tags": "التدخل"
+  },
+  {
+    "number": 496,
+    "pdf_page": 145,
+    "printed_page": 143,
+    "tags": "منزل · خير · شر"
+  },
+  {
+    "number": 497,
+    "pdf_page": 146,
+    "printed_page": 144,
+    "tags": "السماد"
+  },
+  {
+    "number": 498,
+    "pdf_page": 146,
+    "printed_page": 144,
+    "tags": "رماد"
+  },
+  {
+    "number": 499,
+    "pdf_page": 146,
+    "printed_page": 144,
+    "tags": "البوم والخراب"
+  },
+  {
+    "number": 500,
+    "pdf_page": 146,
+    "printed_page": 144,
+    "tags": "أذن"
+  }
+]

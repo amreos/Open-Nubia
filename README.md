@@ -1,0 +1,77 @@
+<img src="logo.png" alt="Sankh" width="96">
+
+# Open Nubia · Sankh
+
+A nonprofit, open-source Nubian dictionary and learning app for Android and the browser. Compare Nobiin, Kenzi, Dongolawi and nine additional Nubian collections. Search by Arabic or English meaning, a transcribed form, or a number. Check a word against its source, or practise five questions at a time.
+
+**سانخ** مشروع غير ربحي لتعلّم اللغات النوبية والمساهمة في حفظها. جرّب البحث عن «ماء» أو «يد»، وافتح بطاقة الكلمة لمقارنة الصيغ والتعرّف على مصدر كل صيغة. نرحّب بمراجعات أهل النوبة من كل المناطق.
+
+## What is in version 0.1.0
+
+The offline dictionary contains **138 distinct concepts and 826 attestations** from 21 word and numeral lists. An attestation is a form in one source. Several sources may record the same form. Coverage varies and the Arabic glosses and mappings await community review. This is a starter dictionary. The counts below overlap across tracks.
+
+| Collection | Code | Meanings | Attestations |
+| --- | --- | ---: | ---: |
+| Nobiin · الفاديجا والمحس | fia | 71 | 109 |
+| Kenzi · الكنزية | xnz | 36 | 57 |
+| Dongolawi · الدنقلاوية | dgl | 138 | 189 |
+| Midob · الميدوب | mei | 75 | 85 |
+| Dilling · الدلنج | dil | 61 | 65 |
+| Ghulfan / Uncunwee · الغلفان | ghl | 77 | 79 |
+| Kadaru · الكادرو | kdu | 60 | 62 |
+| Karko · الكاركو | kko | 40 | 40 |
+| Wali (Sudan) · الوالي | wll | 38 | 38 |
+| Dair · الدائر | drb | 16 | 16 |
+| Birgid / Birked · البرقد | brk | 31 | 31 |
+| Old Nubian · النوبية القديمة | onw | 32 | 55 |
+
+Birgid and Old Nubian are presented as historical documentation. The last row uses modern research transcription. ASJP characters such as 5, E and N are phonetic codes. Do not treat them as ordinary spelling or use a generic text-to-speech engine to teach them. The spelling and notation can differ across sources. See the [ASJP project](https://asjp.clld.org/).
+
+- The 12 interface languages are Arabic, English, French, German, Spanish, Italian, Portuguese, Turkish, Russian, Hindi, Indonesian and Simplified Chinese. Glosses are in Arabic and English. The dedication, proverb tags and some bibliographic labels remain in Arabic.
+- Listen links to 16 Nobiin WAV sessions, 50 timed excerpts across five of them, and 14 external videos for Nobiin, Kenzi and Dongolawi. Clips may include questions, pauses and repeated pronunciations. They illustrate meanings and may differ from the exact headword. Streaming large WAV files may use significant mobile data.
+- The proverbs section links 500 Arabic topic entries to the original pages in Maher Habbob’s book. These are search tags. Read the original page to check each interpretation.
+- The optional research view opens a pinned 27 MB third-party index with 14,140 records from five references, including the 500 proverbs. It may contain duplication, OCR errors, generated content and mixed languages. KD can combine Kenzi with Dongolawi, and FM can combine Fadijja with Mahas. This material stays separate from the teaching dictionary.
+
+## Run offline
+
+With Python 3.9 or later, run `python3 build.py` and open `build/index.html` in a modern browser. The build uses the Python standard library. The single HTML file contains all local content, code and artwork. You can copy it between devices without a server. Run `python3 check.py` to validate this release.
+
+For a test APK on Ubuntu, install Python, zip, JDK 17 or 21, Android SDK Platform 36 and Build Tools 36.0.0. Run the following from the project directory.
+
+```bash
+export ANDROID_HOME="$HOME/Android/Sdk"
+bash build_android.sh
+```
+
+The script creates `build/Sankh_0.1.0_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. The store texts in `store-listing.json` are drafts.
+
+## Privacy and contributions
+
+Search and practice work without an account or central database. The language preference stays in local storage. This app includes no analytics or ads. Files are selected explicitly and read locally. When you request an external source, lesson, archive or corpus, that provider receives a normal network request, including your IP address. External services may change or disappear.
+
+Choose **ساهم / Contribute** and prepare a JSON suggestion. You decide whether to copy it into a GitHub issue. Nothing is submitted automatically. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Accepted edits ship with future releases.
+
+## Attribution and licensing
+
+- Code is available under [GPL-3.0-only](LICENSE). This is a nonprofit project. The code license permits commercial reuse on its terms.
+- The dictionary is provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [references.json](references.json) for the full list of compilers, source URLs and licenses, and [dictionary.json](dictionary.json) for per-form identifiers. Open Nubia added Arabic glosses, search aliases, categories and concept alignments, separated loan markers and retained source transcriptions.
+- [The ASJP Database](https://asjp.clld.org/) v21 (2025), edited by Søren Wichmann, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer and Qibin Ran. [Numeral Systems of the World’s Languages](https://github.com/numeralbank/numerals), Eugene Chan (ed.), curated 2019, [original snapshot](https://doi.org/10.5281/zenodo.3475912).
+- The separate Arabic topic and page index in [proverbs.json](proverbs.json) is an adaptation of Maher Habbob, [Nubian Proverbs (Fadijja/Mahas)](https://doi.org/10.53288/0346.1.00), Dotawo / punctum books, 2022, provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This condition applies to the index wherever bundled.
+- Original timing annotations and descriptive labels in [listening.json](listening.json) are available under CC BY-NC-SA 4.0. The [ALMA](https://africanlanguagematerials.org/african-languages-in-academia) recordings, third-party videos, PDFs and [research corpus](https://github.com/escalay/nubian) are linked only. No recording, book or external corpus is redistributed. Obtain permission from the respective owners before reuse.
+- The dedication is the project founder’s personal text. The new, AI-assisted icon draws on a hand gesture. The reference photograph is not distributed. The dedication and icon are separate from the code license.
+
+## إهداء
+
+<div dir="rtl">
+
+الي صديقي الذي عرفته ولم يعرفني<br>
+الي منير<br>
+احببت ان يتذكرك العالم باللغه التي اعرفها<br>
+لم استطع حضور عزائك لاني لم اجد من يعزيني ولان الحضور اقتصر علي الشخصيات المشهوره فقط<br>
+سامحني<br>
+هذا التطبيق اهداء مني لك ولكل اهالي النوبه الكرام<br>
+من مصري الي مصري<br>
+هذا المشروع غير ربحي مفتوح المصدر لضمان استمرار اللغه النوبيه احد مفاتيح فوز حرب اكتوبر<br>
+حتي نلتقي ايها الصديق العزيز
+
+</div>

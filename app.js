@@ -1,0 +1,962 @@
+// SPDX-License-Identifier: GPL-3.0-only
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($("payload").textContent),
+  S = D.sources,
+  M = Object.fromEntries(D.media.map((m) => [m.id, m]));
+const nile = ["fia", "xnz", "dgl"];
+const trackCount = Object.fromEntries(
+  Object.keys(D.labels).map((k) => [
+    k,
+    D.terms.filter((t) => t.forms.some((f) => f.language === k)).length,
+  ]),
+);
+const e = (x) =>
+  String(x ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const L = (url, s) =>
+    '<a href="' +
+    e(url) +
+    '" rel="noopener noreferrer" target="_blank">' +
+    e(s) +
+    " ↗</a>",
+  ar = (n) => (+n).toLocaleString(ui),
+  sec = (s) => Math.floor(s / 60) + ":" + ("0" + Math.floor(s % 60)).slice(-2),
+  bi = (x) => '<bdi dir="auto">' + e(x) + "</bdi>";
+const norm = (x) =>
+    String(x ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f\u064B-\u065F\u0670ـ˥˧˩ː]/g, "")
+      .replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))
+      .replace(/[إأآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/ɡ/g, "g")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim(),
+  match = (q, ...a) => !q || norm(a.join(" ")).includes(q);
+const opts = (map) =>
+    Object.entries(map)
+      .map(([k, v]) => '<option value="' + e(k) + '">' + e(v) + "</option>")
+      .join(""),
+  options = (id, caption, map) =>
+    ($(id).innerHTML =
+      '<option value="">' + e(caption) + "</option>" + opts(map));
+const uniq = (a) => [...new Set(a)],
+  badge = (s, t = false) =>
+    '<span class="pill ' + (t ? "teal" : "") + '">' + e(s) + "</span>";
+const localWav = {};
+let tab = 0,
+  max = 18,
+  full = null,
+  cache = "",
+  job = 0,
+  ui,
+  T,
+  langs;
+const title = (x, y) => "<h2>" + x + '</h2><p class="small">' + y + "</p>",
+  slink = (id) => L(S[id].url, S[id].title);
+const gloss = (x) => (ui === "ar" ? x.ar : x.en),
+  other = (x) => (ui === "ar" ? x.en : x.ar);
+const catLabel = (x) => T.topics[D.ui.ar.topics.indexOf(x)];
+const trackOptions = () =>
+  Object.fromEntries(
+    Object.keys(langs).map((k) => [k, langs[k] + " · " + ar(trackCount[k])]),
+  );
+function setUI(code) {
+  ui = Object.hasOwnProperty.call(D.ui, code) ? code : "en";
+  T = D.ui[ui];
+  langs = ui === "ar" ? D.languages : D.labels;
+  document.documentElement.lang = ui;
+  document.documentElement.dir = ui === "ar" ? "rtl" : "ltr";
+  $("q").dir = "auto";
+  $("ui").value = ui;
+  $("ded").textContent = T.letter;
+  $("tag").textContent = T.tag;
+  $("tracks").textContent =
+    nile.map((k) => langs[k]).join(" · ") +
+    (ui === "ar" ? " و" : "  +") +
+    ar(Object.keys(langs).length - 3) +
+    (ui === "ar" ? " مسارات أخرى" : "");
+  $("sources").textContent = T.tabs[4];
+  $("orig").textContent = T.original + " ↗";
+  for (let [key, label] of Object.entries({
+    nav: T.tag,
+    lang: T.all,
+    cat: T.topicsAll,
+    q: T.search,
+    clear: T.clear,
+    close: T.close,
+  }))
+    $(key).setAttribute("aria-label", label);
+  $("close").click();
+  go(tab);
+}
+$("ded").onclick = () => {
+  $("letter").hidden = !$("letter").hidden;
+  $("ded").setAttribute("aria-expanded", String(!$("letter").hidden));
+};
+$("ui").innerHTML = opts(
+  Object.fromEntries(Object.entries(D.ui).map(([k, v]) => [k, v.name])),
+);
+$("ui").onchange = () => {
+  setUI($("ui").value);
+  try {
+    localStorage.setItem("sankh-lang", ui);
+  } catch {}
+};
+function go(n) {
+  tab = n;
+  max = 18;
+  for (const id of ["extra", "intro", "list", "statline", "filters"])
+    $(id).hidden = id === "extra" ? n < 5 : n >= 5;
+  $("more").hidden = true;
+  $("extra").innerHTML = "";
+  $("list").innerHTML = "";
+  $("intro").innerHTML = "";
+  $("q").value = "";
+  $("q").placeholder =
+    T.search +
+    [
+      " · ماء / aman / 8",
+      " · mother / الأم",
+      " · نخيل / ٥٠٠",
+      " · Murray",
+      "",
+      "",
+      "",
+    ][n];
+  $("nav").innerHTML = [0, 5, 1, 2, 6, 3]
+    .map(
+      (i) =>
+        "<button " +
+        (n === i ? 'class="on" aria-current="page"' : "") +
+        ' onclick="go(' +
+        i +
+        ')">' +
+        T.tabs[i] +
+        "</button>",
+    )
+    .join("");
+  if (n === 5) {
+    practiceHome();
+    return;
+  }
+  if (n === 6) {
+    contribute();
+    return;
+  }
+  $("filters").hidden = n === 4;
+  $("lang").hidden = n >= 2;
+  $("cat").hidden = n === 2 || n === 4;
+  $("list").className = "grid" + ([1, 2, 3].includes(n) ? " slim" : "");
+  options(
+    "lang",
+    T.all,
+    n === 0
+      ? {
+          ...trackOptions(),
+          triple: T.triple + " · " + nile.map((k) => langs[k]).join(" / "),
+        }
+      : Object.fromEntries(nile.map((k) => [k, langs[k]])),
+  );
+  if (n === 0) {
+    options(
+      "cat",
+      T.topicsAll,
+      Object.fromEntries(D.ui.ar.topics.map((x) => [x, catLabel(x)])),
+    );
+    $("intro").innerHTML =
+      title(T.compare, "ASJP " + bi("5 · N · E") + " — " + T.asjp) +
+      '<p class="small">' +
+      T.pending +
+      "</p>";
+  }
+  if (n === 1) {
+    options("cat", T.all, { mark: T.clips, wav: T.sessions, video: T.lessons });
+    $("intro").innerHTML =
+      title(T.tabs[n] + " · " + ar(D.cues.length) + " " + T.clips, T.stream) +
+      '<details class="facts"><summary>' +
+      T.local +
+      ' · WAV</summary><input type="file" id="waves" multiple accept=".wav,audio/wav" class="file"><span id="wavstatus" role="status"></span></details>';
+    $("waves").onchange = chooseLocal;
+    wavMsg();
+  }
+  if (n === 2) {
+    $("intro").innerHTML =
+      title(T.tabs[n] + " · " + ar(D.proverbs.length), T.proverbs) +
+      '<p class="facts">' +
+      L(S.book.url, "Maher Habbob · 2022") +
+      " · " +
+      L(S.bookPDF.url, "PDF") +
+      " · " +
+      L(D.meta.bookLicense, "CC BY-NC-SA 4.0") +
+      "</p>";
+  }
+  if (n === 3) {
+    options("cat", T.all, D.books);
+    $("intro").innerHTML =
+      title(T.tabs[n] + " · " + ar(14140), T.research) +
+      '<div class="box"><div class="row between"><button class="primary" id="load" onclick="fetchCorpus()"></button>' +
+      L(S.ext.url, "escalay / nubian") +
+      '</div><div class="small" id="msg" role="status"></div><details><summary>' +
+      T.local +
+      "</summary>" +
+      L(D.meta.corpus, "unified_corpus.json") +
+      '<input class="file" type="file" id="file" accept=".json"></details></div>';
+    $("file").onchange = readLocal;
+    setState();
+  }
+  if (n === 4) {
+    $("intro").innerHTML =
+      title(T.tabs[n], T.pending) +
+      '<div class="facts">Open Nubia · ' +
+      L("https://www.gnu.org/licenses/gpl-3.0.html", "GPL-3.0") +
+      "<br>" +
+      T.rights +
+      '</div><p class="small" dir="ltr">' +
+      e(D.meta.asjp) +
+      "<br>" +
+      e(D.meta.chan) +
+      "<br>" +
+      e(D.meta.proverbs) +
+      "</p>";
+  }
+  render();
+}
+function refresh() {
+  max = 18;
+  render();
+}
+function playbtn(c) {
+  return (
+    '<button class="play" onclick="playMark(' +
+    c.id +
+    ')">▶ ' +
+    bi(gloss(c)) +
+    " · " +
+    bi(sec(c.start_s)) +
+    "</button>"
+  );
+}
+function word(t) {
+  const sel = $("lang").value;
+  const codes = Object.keys(langs).filter((k) =>
+    t.show.some((x) => x.language === k),
+  );
+  const chip = (code) =>
+    '<div class="chip"><small>' +
+    langs[code] +
+    "</small>" +
+    uniq(t.show.filter((x) => x.language === code).map((x) => x.form))
+      .map((form) => '<span class="lex">' + e(form) + "</span>")
+      .join("") +
+    "</div>";
+  const panels = (cc) =>
+    '<div class="forms" style="grid-template-columns:repeat(' +
+    Math.min(cc.length, 3) +
+    ',minmax(0,1fr))">' +
+    cc.map(chip).join("") +
+    "</div>";
+  let links = t.show
+    .map(
+      (f) =>
+        '<div class="slot">' +
+        langs[f.language] +
+        " · " +
+        bi(f.form) +
+        " " +
+        L(S[f.source].url, S[f.source].title) +
+        (f.loan ? " · " + T.loan : "") +
+        " " +
+        e(f.note) +
+        "</div>",
+    )
+    .join("");
+  let marks = D.cues.filter(
+    (c) => c.concept === t.id && (!sel || sel === "fia" || sel === "triple"),
+  );
+  return (
+    '<article><div class="row between"><h3>' +
+    bi(gloss(t)) +
+    " <small>" +
+    bi(other(t)) +
+    "</small></h3>" +
+    badge(catLabel(t.category)) +
+    "</div>" +
+    panels(codes.slice(0, 3)) +
+    (codes.length > 3
+      ? '<details class="other"><summary>+ ' +
+        ar(codes.length - 3) +
+        " · " +
+        T.all +
+        "</summary>" +
+        panels(codes.slice(3)) +
+        "</details>"
+      : "") +
+    (marks.length
+      ? '<div class="btns"><small>' +
+        langs.fia +
+        "</small>" +
+        marks.map(playbtn).join("") +
+        "</div>"
+      : "") +
+    "<details><summary>" +
+    T.forms +
+    " (" +
+    ar(t.show.length) +
+    ")</summary>" +
+    links +
+    "</details></article>"
+  );
+}
+function mark(c) {
+  let m = M[c.media];
+  return (
+    '<article><div class="row between">' +
+    badge(langs.fia + " · " + m.title, true) +
+    "<small>" +
+    bi(sec(c.start_s) + " – " + sec(c.end_s)) +
+    "</small></div><div>" +
+    playbtn(c) +
+    "</div><small>" +
+    bi(other(c)) +
+    " · " +
+    (c.example
+      ? L(S.pdf.url + "#page=" + c.page, "PDF #" + ar(c.example))
+      : e(m.credit)) +
+    "</small></article>"
+  );
+}
+function media(m) {
+  return (
+    "<article>" +
+    badge(langs[m.lang] + " · " + m.kind, true) +
+    "<h3>" +
+    bi(m.title) +
+    "</h3><small>" +
+    e(m.credit) +
+    "</small>" +
+    (m.duration
+      ? "<span>" +
+        bi(sec(m.duration)) +
+        " · <bdi>" +
+        Math.round(m.bytes / 1e6) +
+        ' MB</bdi></span><div class="row"><button class="play" onclick="stream(\'' +
+        m.id +
+        "',0,0,'')\">▶ WAV</button>" +
+        L(m.url, T.original) +
+        "</div>"
+      : L(m.url, "YouTube")) +
+    "</article>"
+  );
+}
+function proverb(p) {
+  return (
+    '<article><div class="row between">' +
+    badge("#" + ar(p.number)) +
+    "<small>" +
+    T.page +
+    " " +
+    ar(p.printed_page) +
+    '</small></div><h3 dir="rtl">' +
+    e(p.tags) +
+    "</h3>" +
+    L(
+      S.bookPDF.url + "#page=" + p.pdf_page,
+      "PDF · " + T.page + " " + ar(p.pdf_page),
+    ) +
+    "</article>"
+  );
+}
+function source(x) {
+  return (
+    "<article><b>" +
+    L(x.url, x.title) +
+    '</b><div class="small">' +
+    e(x.credit) +
+    "</div><div>" +
+    (x.rights.startsWith("https")
+      ? L(
+          x.rights,
+          x.rights === D.meta.license ? "CC BY 4.0" : "CC BY-NC-SA 4.0",
+        )
+      : badge(T.original)) +
+    "</div></article>"
+  );
+}
+const dialects = {
+  KD: "Kenzi / Dongolawi",
+  FM: "Fadijja / Mahas",
+  K: "Kenzi",
+  D: "Dongolawi",
+  M: "Mahas",
+};
+function showRecord(r) {
+  let rows = uniq(
+    r.forms
+      .filter(
+        (f) =>
+          dialects[f.dialect] &&
+          r.book !== "proverbs" &&
+          (f.romanization || f.script),
+      )
+      .map(
+        (f) =>
+          '<div class="slot">' +
+          e(dialects[f.dialect]) +
+          " · " +
+          bi(f.romanization || f.script) +
+          "</div>",
+      ),
+  );
+  return (
+    "<article>" +
+    badge(D.books[r.book]) +
+    '<div class="small" dir="ltr">' +
+    e(r.id) +
+    " · p. " +
+    e(r.page) +
+    "</div>" +
+    (r.book === "proverbs"
+      ? L(S.bookPDF.url + "#page=" + r.page, "PDF")
+      : "<div><b>" +
+        bi(r.ar) +
+        "</b> " +
+        bi(r.en) +
+        '</div><div class="scroll">' +
+        (rows.join("") || "—") +
+        "</div>") +
+    "</article>"
+  );
+}
+function setState() {
+  if (tab !== 3) return;
+  $("load").disabled = !!full || !!job;
+  $("load").textContent = full
+    ? "✓ " + ar(full.length)
+    : job
+      ? T.loading
+      : T.load + " · 27 MB";
+  $("msg").textContent = T[cache] || "";
+}
+
+async function loadJSON(get) {
+  let jid = ++job;
+  cache = "";
+  setState();
+  try {
+    let buf = await get();
+    if (buf.byteLength !== 26982305) throw Error("version");
+    if (!window.crypto?.subtle) throw Error("version");
+    {
+      const digest = Array.from(
+        new Uint8Array(await crypto.subtle.digest("SHA-256", buf)),
+      )
+        .map((x) => x.toString(16).padStart(2, "0"))
+        .join("");
+      if (digest !== D.meta.corpus_sha256) throw Error("version");
+    }
+    let a = JSON.parse(new TextDecoder().decode(buf)).entries;
+    if (!Array.isArray(a) || a.length !== 14140) throw Error("version");
+    let list = a.map((x) => {
+      let forms = x.forms || [],
+        en = (x.english || []).join(" • "),
+        ar = (x.arabic || []).join(" • "),
+        book = x.source;
+      return {
+        id: x.id,
+        book,
+        forms,
+        ar,
+        en,
+        page: x.sources[0].page,
+        search: norm(
+          [
+            x.id,
+            ar,
+            en,
+            x.headword,
+            ...forms.map((f) => f.romanization || f.script),
+          ].join(" "),
+        ),
+      };
+    });
+    if (job !== jid) return;
+    full = list;
+    cache = "";
+  } catch (error) {
+    cache = error.message === "version" ? "mismatch" : "error";
+  } finally {
+    if (job === jid) {
+      job = 0;
+      if (tab === 3) {
+        setState();
+        refresh();
+      }
+    }
+  }
+}
+async function fetchCorpus() {
+  return loadJSON(async () => {
+    let r = await fetch(D.meta.corpus, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout?.(50000),
+    });
+    if (!r.ok) throw Error("network");
+    return r.arrayBuffer();
+  });
+}
+function readLocal() {
+  let f = $("file").files[0];
+  if (f)
+    loadJSON(() => {
+      if (f.size !== 26982305) throw Error("version");
+      return f.arrayBuffer();
+    });
+}
+function render() {
+  if (tab > 4) return;
+  let q = norm($("q").value),
+    c = $("cat").value,
+    l = $("lang").value,
+    items = [],
+    draw,
+    empty = T.empty;
+  if (tab === 0) {
+    let order = [75, 72, 19, 21, 86, 11, 12, 40, 48, 3, 92, 100, 30, 74];
+    for (let t of D.terms) {
+      let ff = t.forms,
+        codes = uniq(ff.map((x) => x.language));
+      if (
+        (l === "triple" && !nile.every((k) => codes.includes(k))) ||
+        (l && l !== "triple" && !codes.includes(l)) ||
+        (c && t.category !== c)
+      )
+        continue;
+      const fwords = ff
+        .filter(
+          (x) =>
+            !l ||
+            (l === "triple" ? nile.includes(x.language) : x.language === l),
+        )
+        .map((x) => x.form);
+      if (q && /^\d+$/.test(q) && String(t.number) !== q) continue;
+      if (
+        !match(q, t.ar, t.aliases, t.en, t.number, ...fwords) &&
+        !(
+          q.startsWith("ال") &&
+          q.length > 2 &&
+          match(q.slice(2), t.ar, t.aliases)
+        )
+      )
+        continue;
+      items.push({
+        ...t,
+        show: ff.filter(
+          (x) =>
+            !l ||
+            (l === "triple" ? nile.includes(x.language) : x.language === l),
+        ),
+        rank:
+          (q && [t.ar, t.en, ...fwords].some((v) => norm(v) === q)
+            ? -1200
+            : 0) +
+          (c === "الأعداد"
+            ? t.number
+            : order.includes(t.id)
+              ? order.indexOf(t.id)
+              : t.id + 20),
+      });
+    }
+    items.sort((a, b) => a.rank - b.rank);
+    if (q && !c && (!l || l === "fia") && !/^\d+$/.test(q))
+      items.push(...D.cues.filter((x) => !x.concept && match(q, x.ar, x.en)));
+    draw = (x) => (x.media ? mark(x) : word(x));
+  }
+  if (tab === 1) {
+    if ((!l || l === "fia") && (!c || c === "mark"))
+      items.push(
+        ...D.cues.filter((x) =>
+          match(q, x.ar, x.en, M[x.media].title, x.example, langs.fia),
+        ),
+      );
+    if (c !== "mark")
+      items.push(
+        ...D.media.filter(
+          (x) =>
+            (!l || x.lang === l) &&
+            (!c ||
+              (c === "wav" && x.kind === "WAV") ||
+              (c === "video" && x.kind === "YouTube")) &&
+            match(q, x.title, x.credit, langs[x.lang], x.kind),
+        ),
+      );
+    draw = (x) => (x.media ? mark(x) : media(x));
+  }
+  if (tab === 2) {
+    items = D.proverbs.filter((x) =>
+      /^\d+$/.test(q)
+        ? String(x.number) === q
+        : match(q, x.tags) ||
+          (q.startsWith("ال") && q.length > 2 && match(q.slice(2), x.tags)),
+    );
+    draw = proverb;
+  }
+  if (tab === 3) {
+    if (full) {
+      items = full.filter((x) => (!c || x.book === c) && x.search.includes(q));
+      if (q)
+        items.sort(
+          (x, y) =>
+            Number(norm(y.en) === q || norm(y.ar) === q) -
+            Number(norm(x.en) === q || norm(x.ar) === q),
+        );
+      draw = showRecord;
+    } else {
+      const counts = {
+        sambaj: 1664,
+        satzinger: 241,
+        proverbs: 500,
+        murray: 3517,
+        armbruster: 8218,
+      };
+      items = Object.keys(D.books).filter(
+        (b) => (!c || b === c) && (!q || match(q, b, D.books[b])),
+      );
+      draw = (b) =>
+        "<article><h3>" +
+        e(D.books[b]) +
+        "</h3><b>" +
+        ar(counts[b]) +
+        "</b></article>";
+      empty = T.load;
+    }
+  }
+  if (tab === 4) {
+    items = Object.values(S);
+    draw = source;
+  }
+  $("statline").textContent = T.results + " · " + ar(items.length);
+  $("list").innerHTML = items.length
+    ? items.slice(0, max).map(draw).join("")
+    : '<div class="box">' + empty + "</div>";
+  $("more").hidden = items.length <= max;
+  $("more").textContent = T.more + " · " + ar(Math.max(0, items.length - max));
+}
+function wavMsg(msg = "") {
+  if ($("wavstatus"))
+    $("wavstatus").textContent =
+      "WAV · " + ar(Object.keys(localWav).length) + " / 16 " + msg;
+}
+async function chooseLocal() {
+  let files = Array.from($("waves").files),
+    bad = 0;
+  try {
+    for (let f of files) {
+      let m = D.media.find(
+        (m) =>
+          m.kind === "WAV" &&
+          m.url.endsWith("/" + f.name) &&
+          m.bytes === f.size,
+      );
+      if (!m) {
+        bad++;
+        continue;
+      }
+      wavMsg(T.loading + m.title);
+      if (window.crypto?.subtle) {
+        let sum = Array.from(
+          new Uint8Array(
+            await crypto.subtle.digest("SHA-256", await f.arrayBuffer()),
+          ),
+        )
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+        if (sum !== m.sha256) {
+          bad++;
+          continue;
+        }
+      }
+      if (localWav[m.id]) URL.revokeObjectURL(localWav[m.id]);
+      localWav[m.id] = URL.createObjectURL(f);
+    }
+    wavMsg(bad ? T.mismatch + " · " + ar(bad) : "✓");
+  } catch (err) {
+    wavMsg(T.error);
+  }
+}
+const player = $("audio");
+let until = 0,
+  session = 0;
+function playMark(id) {
+  let x = D.cues.find((t) => t.id === id);
+  stream(x.media, x.start_s, x.end_s, gloss(x));
+}
+function stream(id, start, end, label) {
+  let m = M[id],
+    token = ++session;
+  player.pause();
+  until = end;
+  $("dock").hidden = false;
+  $("orig").href = m.url + (start ? "#t=" + start : "");
+  $("playing").textContent = (label || m.title) + " · " + m.credit;
+  let flag =
+    (start ? sec(start) + " – " + sec(end) + "  |  " : "") +
+    m.title +
+    (localWav[id] ? " · " + T.local : " · WAV");
+  $("remark").textContent = T.loading + " " + flag;
+  player.onloadedmetadata = () => {
+    if (token !== session) return;
+    player.currentTime = start;
+    $("remark").textContent = flag;
+    player.play().catch(() => {
+      if (token === session)
+        $("remark").textContent = T.original + " · " + flag;
+    });
+  };
+  player.onerror = () => {
+    if (token === session)
+      $("remark").textContent = T.error + " · " + sec(start);
+  };
+  player.ontimeupdate = () => {
+    if (until && player.currentTime >= until) {
+      player.pause();
+      until = 0;
+      player.currentTime = start;
+    }
+  };
+  player.onplay = () => {
+    if (end && player.currentTime < end) until = end;
+  };
+  player.src = localWav[id] || m.url;
+  player.load();
+  if ($("dock").getBoundingClientRect().top > innerHeight)
+    $("dock").scrollIntoView({ block: "nearest" });
+}
+$("close").onclick = () => {
+  session++;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  $("dock").hidden = true;
+};
+$("lang").onchange = $("cat").onchange = $("q").oninput = refresh;
+$("more").onclick = () => {
+  max += 24;
+  render();
+};
+$("clear").onclick = () => {
+  $("q").value = "";
+  refresh();
+  $("q").focus();
+};
+
+function shuffle(items) {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function quizPool(code) {
+  // Avoid ambiguous forms, qualified senses and harder ASJP symbols in beginner quizzes.
+  const seen = new Map();
+  for (const t of D.terms)
+    for (const f of t.forms) {
+      if (f.language !== code) continue;
+      const k = norm(f.form);
+      if (!seen.has(k)) seen.set(k, new Set());
+      seen.get(k).add(t.id);
+    }
+  return D.terms
+    .map((t) => ({
+      t,
+      f: t.forms.find(
+        (f) =>
+          f.language === code &&
+          !f.note &&
+          /^[a-z]+$/.test(f.form) &&
+          seen.get(norm(f.form)).size === 1,
+      ),
+    }))
+    .filter((x) => x.f);
+}
+function practiceHome(code = "fia") {
+  $("extra").innerHTML =
+    '<div class="box">' +
+    title(T.tabs[5], T.choose + " · " + ar(5)) +
+    '<p class="small">ASJP · ' +
+    T.asjp +
+    '</p><div class="row" style="margin-top:16px"><select id="track" aria-label="' +
+    T.all +
+    '">' +
+    opts(langs) +
+    '</select><button id="start" class="primary">' +
+    T.start +
+    "</button></div></div>";
+  $("track").value = code;
+  $("start").onclick = () => practice($("track").value);
+}
+function practice(code) {
+  const pool = quizPool(code),
+    questions = shuffle(pool).slice(0, 5);
+  let i = 0,
+    score = 0;
+  const next = () => {
+    if (i === questions.length) {
+      $("extra").innerHTML =
+        '<div class="box">' +
+        title(T.score + " · " + ar(score) + " / " + ar(i), langs[code]) +
+        '<button class="primary" id="again">' +
+        T.again +
+        "</button></div>";
+      $("again").onclick = () => practiceHome(code);
+      return;
+    }
+    const { t, f } = questions[i];
+    const choices = shuffle([
+      t,
+      ...shuffle(pool.filter((x) => x.t.id !== t.id && gloss(x.t) !== gloss(t)))
+        .slice(0, 2)
+        .map((x) => x.t),
+    ]);
+    $("extra").innerHTML =
+      '<div class="box"><div class="row between">' +
+      badge(langs[code], true) +
+      "<span>" +
+      ar(i + 1) +
+      " / " +
+      ar(questions.length) +
+      "</span></div><h2>" +
+      T.choose +
+      '</h2><p class="lex">' +
+      e(f.form) +
+      "</p>" +
+      choices
+        .map(
+          (x) =>
+            '<button class="option" data-id="' +
+            x.id +
+            '">' +
+            bi(gloss(x)) +
+            " · " +
+            bi(other(x)) +
+            "</button>",
+        )
+        .join("") +
+      '<div id="feedback" role="status"></div><div class="row between"><button id="stop">' +
+      T.close +
+      '</button><button hidden id="next" class="primary">' +
+      T.next +
+      "</button></div></div>";
+    $("stop").onclick = () => practiceHome(code);
+    const buttons = [...document.querySelectorAll(".option")];
+    for (const b of buttons)
+      b.onclick = () => {
+        const yes = Number(b.dataset.id) === t.id;
+        score += Number(yes);
+        for (const opt of buttons) {
+          opt.disabled = true;
+          if (Number(opt.dataset.id) === t.id) opt.classList.add("right");
+        }
+        if (!yes) b.classList.add("wrong");
+        $("feedback").innerHTML =
+          (yes ? "✓ " + T.correct : T.answer + " · " + bi(gloss(t))) +
+          "<br><small>" +
+          slink(f.source) +
+          "</small>";
+        $("next").hidden = false;
+        $("next").onclick = () => {
+          i++;
+          next();
+        };
+      };
+  };
+  next();
+}
+function contribute() {
+  $("extra").innerHTML =
+    '<form id="proposal" class="box">' +
+    title(T.suggest, T.private) +
+    "<label>" +
+    T.all +
+    ' <select id="variety">' +
+    opts(langs) +
+    "</select></label>" +
+    ["word", "arabic", "english", "region"]
+      .map(
+        (k) =>
+          "<label>" +
+          T[k] +
+          '<input dir="auto" id="' +
+          k +
+          '" maxlength="160" ' +
+          (["word", "region"].includes(k) ? "required" : "") +
+          "></label>",
+      )
+      .join("") +
+    '<button class="primary" type="submit">' +
+    T.prepare +
+    '</button><div id="draft" hidden><textarea id="out" rows="9" dir="ltr" aria-label="JSON" readonly></textarea><button id="copy" type="button">' +
+    T.copy +
+    "</button></div></form>";
+  $("proposal").oninput = () => {
+    $("draft").hidden = true;
+    for (let k of ["word", "arabic", "region"]) $(k).setCustomValidity("");
+  };
+  $("proposal").onsubmit = (ev) => {
+    ev.preventDefault();
+    const val = (k) => $(k).value.trim();
+    const field = !val("word")
+      ? "word"
+      : !val("arabic") && !val("english")
+        ? "arabic"
+        : !val("region")
+          ? "region"
+          : "";
+    if (field) {
+      $(field).setCustomValidity(
+        field === "arabic" ? T.arabic + " / " + T.english : T[field],
+      );
+      $(field).reportValidity();
+      return;
+    }
+    $("out").value = JSON.stringify(
+      {
+        status: "unreviewed",
+        language: val("variety"),
+        form: val("word"),
+        ar: val("arabic"),
+        en: val("english"),
+        source_or_area: val("region"),
+      },
+      null,
+      2,
+    );
+    $("draft").hidden = false;
+    $("copy").textContent = T.copy;
+  };
+  $("copy").onclick = async () => {
+    $("out").focus();
+    $("out").select();
+    try {
+      await navigator.clipboard.writeText($("out").value);
+      $("copy").textContent = T.copied;
+    } catch {
+      if (document.execCommand("copy")) $("copy").textContent = T.copied;
+    }
+  };
+}
+let preferred = navigator.language.split("-")[0];
+try {
+  preferred = localStorage.getItem("sankh-lang") || preferred;
+} catch {}
+setUI(preferred);
