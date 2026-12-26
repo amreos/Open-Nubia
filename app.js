@@ -111,6 +111,8 @@ $("ui").onchange = () => {
   } catch {}
 };
 function go(n) {
+  endPractice();
+  if (n === 5) $("close").click();
   tab = n;
   max = 18;
   for (const id of ["extra", "intro", "list", "statline", "filters"])
@@ -181,6 +183,9 @@ function go(n) {
     options("cat", T.all, { mark: T.clips, wav: T.sessions, video: T.lessons });
     $("intro").innerHTML =
       title(T.tabs[n] + " · " + ar(D.cues.length) + " " + T.clips, T.stream) +
+      '<button class="primary" onclick="go(5)">▶ ' +
+      T.ear +
+      "</button>" +
       '<details class="facts"><summary>' +
       T.local +
       ' · WAV</summary><input type="file" id="waves" multiple accept=".wav,audio/wav" class="file"><span id="wavstatus" role="status"></span></details>';
@@ -671,7 +676,7 @@ async function chooseLocal() {
         continue;
       }
       wavMsg(T.loading + m.title);
-      if (window.crypto?.subtle) {
+      if (tab !== 5 && window.crypto?.subtle) {
         let sum = Array.from(
           new Uint8Array(
             await crypto.subtle.digest("SHA-256", await f.arrayBuffer()),
@@ -686,6 +691,7 @@ async function chooseLocal() {
       }
       if (localWav[m.id]) URL.revokeObjectURL(localWav[m.id]);
       localWav[m.id] = URL.createObjectURL(f);
+      localFiles.set(m.id, f);
     }
     wavMsg(bad ? T.mismatch + " · " + ar(bad) : "✓");
   } catch (err) {
@@ -789,22 +795,427 @@ function quizPool(code) {
     }))
     .filter((x) => x.f);
 }
+// Listening practice. Keep individual utterances separate from the archive's longer contexts.
+const localFiles = new Map();
+let disposeRound = () => {};
+function endPractice() {
+  disposeRound();
+  disposeRound = () => {};
+}
 function practiceHome(code = "fia") {
+  endPractice();
   $("extra").innerHTML =
-    '<div class="box">' +
-    title(T.tabs[5], T.choose + " · " + ar(5)) +
-    '<p class="small">ASJP · ' +
-    T.asjp +
-    '</p><div class="row" style="margin-top:16px"><select id="track" aria-label="' +
+    '<section class="box listenCard"><div class="row between">' +
+    badge(langs.fia, true) +
+    '<small dir="ltr">ALMA · Nobiin</small></div><h2>' +
+    T.ear +
+    "</h2>" +
+    '<p class="small" id="earInfo"></p><button class="primary full" id="startListening">▶ ' +
+    T.start +
+    "</button>" +
+    '<p class="small" id="streamNote">' +
+    (ui === "ar"
+      ? packaged
+        ? "هنحمّل صوت كل سؤال بس من أرشيف النوبين."
+        : "تشغيل النطق من الأرشيف بيحتاج إنترنت وممكن يستهلك بيانات كتير."
+      : T.stream) +
+    "</p>" +
+    '<details id="localPick"><summary>' +
+    T.local +
+    " · WAV</summary>" +
+    '<input class="file" id="waves" type="file" accept=".wav,audio/wav" multiple>' +
+    '<span id="wavstatus" role="status"></span></details>' +
+    '<label class="check" id="localChoice"><input id="filesOnly" type="checkbox">' +
+    T.filesOnly +
+    "</label></section>" +
+    '<section class="box">' +
+    title(T.textQuiz, T.choose + " · " + ar(5)) +
+    '<div class="row" style="margin:12px 0"><select id="track" aria-label="' +
     T.all +
     '">' +
     opts(langs) +
-    '</select><button id="start" class="primary">' +
+    '</select><button id="start">' +
     T.start +
-    "</button></div></div>";
+    '</button></div><p class="small">ASJP · ' +
+    T.asjp +
+    "</p></section>";
   $("track").value = code;
   $("start").onclick = () => practice($("track").value);
+  const refreshSource = () => {
+    const available = chosenAudio($("filesOnly").checked);
+    $("earInfo").textContent =
+      T.clips +
+      " · " +
+      ar(available.length) +
+      "   /   " +
+      T.choose +
+      " · " +
+      ar(Math.min(5, new Set(available.map(meaningKey)).size));
+    $("startListening").disabled = available.length === 0;
+    if (ui === "ar") {
+      const total = Math.min(5, new Set(available.map(meaningKey)).size);
+      $("earInfo").textContent =
+        available.length === 0
+          ? "اختار ملف WAV الأصلي من جهازك عشان تبدأ."
+          : ar(available.length) +
+            " مقطع صوتي · " +
+            (total === 1
+              ? "سؤال واحد"
+              : total === 2
+                ? "سؤالين"
+                : ar(total) + " أسئلة") +
+            " في الجولة";
+    }
+    if (!available.length) $("localPick").open = true;
+    $("streamNote").hidden = $("filesOnly").checked;
+  };
+  $("filesOnly").checked = localFiles.size > 0;
+  $("filesOnly").onchange = refreshSource;
+  $("waves").onchange = async () => {
+    const button = $("startListening");
+    button.disabled = true;
+    await chooseLocal();
+    if (button !== $("startListening")) return;
+    $("filesOnly").checked = true;
+    refreshSource();
+  };
+  $("startListening").onclick = () => {
+    const offline = $("filesOnly").checked;
+    const questions = uniqueMeanings(shuffle(chosenAudio(offline))).slice(0, 5);
+    if (questions.length) listeningRound(questions, offline);
+  };
+  wavMsg();
+  refreshSource();
 }
+const chosenAudio = (offline) =>
+  D.cues.filter((q) => q.clip && (!offline || localFiles.has(q.media)));
+// Alternatives and near-identical glosses should never compete as answers.
+const meaningKey = (q) =>
+  ({ 3: 2, 14: 15, 27: 26, 41: 40, 67: 2, 70: 2 })[q.id] || q.id;
+function uniqueMeanings(list) {
+  const keys = new Set();
+  return list.filter((q) => {
+    if (keys.has(meaningKey(q))) return false;
+    keys.add(meaningKey(q));
+    return true;
+  });
+}
+function answerLabel(q) {
+  // Only show the difference between alternate recordings after the question.
+  const base = { 3: 2, 27: 26, 41: 40 }[q.id];
+  return base ? D.cues.find((x) => x.id === base) : q;
+}
+function audioChoices(q) {
+  const group = (media) =>
+    ({
+      a0: 1,
+      a6: 1,
+      a1: 2,
+      a2: 2,
+      a3: 3,
+      a4: 4,
+      a5: 4,
+      a7: 5,
+      a8: 6,
+      a9: 7,
+      a10: 8,
+      a11: 9,
+      a12: 10,
+      a13: 10,
+      a14: 10,
+      a15: 10,
+    })[media];
+  const close = (x) => group(x.media) === group(q.media);
+  const alternatives = shuffle(
+    D.cues.filter((x) => meaningKey(x) !== meaningKey(q)),
+  );
+  const options = uniqueMeanings([
+    ...alternatives.filter(close),
+    ...alternatives.filter((x) => !close(x)),
+  ]);
+  return shuffle([q, ...options.slice(0, 2)]);
+}
+const packaged = location.origin === "https://appassets.androidplatform.net";
+// PCM inputs are 16-bit signed little endian. Only a single utterance is held in memory.
+async function clipURL(q, offline, signal) {
+  const m = M[q.media],
+    { channels, rate, offset } = m.pcm;
+  const [a, b] = q.clip.map(
+    (t) => offset + Math.round(t * rate) * channels * 2,
+  );
+  const file = localFiles.get(m.id);
+  let samples;
+  if (file) samples = await file.slice(a, b).arrayBuffer();
+  else if (offline) throw Error("offline");
+  else if (packaged) {
+    const reply = await fetch("./clip/" + q.id, {
+      cache: "no-store",
+      credentials: "omit",
+      signal,
+    });
+    if (!reply.ok) throw Error("remote");
+    samples = await reply.arrayBuffer();
+  } else return null; // Browser cross-origin audio uses a bounded media fragment.
+  if (samples.byteLength !== b - a || !window.crypto?.subtle)
+    throw Error("version");
+  const hash = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", samples)),
+    (v) => v.toString(16).padStart(2, "0"),
+  ).join("");
+  if (hash !== q.clip_sha256) throw Error("version");
+  const head = new DataView(new ArrayBuffer(44));
+  const ascii = (at, s) =>
+    [...s].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0)));
+  const u32 = (at, x) => head.setUint32(at, x, true),
+    u16 = (at, x) => head.setUint16(at, x, true);
+  ascii(0, "RIFF");
+  u32(4, 36 + samples.byteLength);
+  ascii(8, "WAVEfmt ");
+  u32(16, 16);
+  u16(20, 1);
+  u16(22, channels);
+  u32(24, rate);
+  u32(28, rate * channels * 2);
+  u16(32, channels * 2);
+  u16(34, 16);
+  ascii(36, "data");
+  u32(40, samples.byteLength);
+  return URL.createObjectURL(
+    new Blob([head.buffer, samples], { type: "audio/wav" }),
+  );
+}
+function listeningRound(questions, offline) {
+  let index = 0,
+    score = 0,
+    attempts = 0;
+  const missed = [];
+  function next() {
+    endPractice();
+    if (index === questions.length) {
+      $("extra").innerHTML =
+        '<section class="box">' +
+        title(
+          T.score +
+            " · " +
+            (attempts
+              ? '<bdi dir="ltr">' + ar(score) + " / " + ar(attempts) + "</bdi>"
+              : "—"),
+          langs.fia + " · " + T.skip + " " + ar(questions.length - attempts),
+        ) +
+        '<div class="row" style="margin-top:15px"><button id="again">' +
+        T.again +
+        "</button>" +
+        (missed.length
+          ? '<button class="primary" id="review">' +
+            T.review +
+            " · " +
+            ar(missed.length) +
+            "</button>"
+          : "") +
+        "</div></section>";
+      $("again").onclick = () => practiceHome();
+      if ($("review"))
+        $("review").onclick = () => listeningRound(shuffle(missed), offline);
+      return;
+    }
+    const q = questions[index],
+      m = M[q.media],
+      choices = audioChoices(q);
+    $("extra").innerHTML =
+      '<section class="box listenCard"><div class="row between">' +
+      badge(langs.fia, true) +
+      '<span dir="ltr">' +
+      ar(index + 1) +
+      " / " +
+      ar(questions.length) +
+      "</span></div><h2>" +
+      T.ear +
+      "</h2>" +
+      '<div class="row earControls"><button id="listen" class="primary">▶ ' +
+      T.replay +
+      '</button><button id="slow">' +
+      T.slow +
+      " · <bdi>0.75×</bdi></button></div>" +
+      '<progress id="duration" max="1" value="0" aria-label="' +
+      T.tabs[1] +
+      '"></progress>' +
+      '<span id="notice" class="small" role="status"></span>' +
+      choices
+        .map(
+          (x) =>
+            '<button disabled class="option" data-id="' +
+            x.id +
+            '">' +
+            bi(gloss(answerLabel(x))) +
+            " · " +
+            bi(other(answerLabel(x))) +
+            "</button>",
+        )
+        .join("") +
+      '<div id="feedback" role="status"></div><div class="row between"><button id="stop">' +
+      T.close +
+      '</button><button id="skip">' +
+      T.skip +
+      '</button><button class="primary" hidden id="next">' +
+      T.next +
+      '</button></div><div id="credit" class="small" dir="ltr">ALMA · ' +
+      e(q.credit || m.credit) +
+      "</div></section>";
+    const buttons = [...document.querySelectorAll("#extra .option")];
+    const element = new Audio();
+    element.preload = "none";
+    let live = true,
+      answered = false,
+      heard = false,
+      playCount = 0,
+      objectURL = null,
+      clock = 0,
+      timeout = 0;
+    const controller = new AbortController();
+    const cancelTimers = () => {
+      clearInterval(clock);
+      clearTimeout(timeout);
+    };
+    const pause = () => {
+      cancelTimers();
+      element.pause();
+    };
+    const detach = () => {
+      element.onended =
+        element.onpause =
+        element.onplaying =
+        element.onerror =
+        element.onloadedmetadata =
+          null;
+      pause();
+    };
+    const pauseHidden = () => {
+      if (document.hidden) element.pause();
+    };
+    document.addEventListener("visibilitychange", pauseHidden);
+    disposeRound = () => {
+      document.removeEventListener("visibilitychange", pauseHidden);
+      live = false;
+      playCount++;
+      controller.abort();
+      detach();
+      element.removeAttribute("src");
+      element.load();
+      if (objectURL) URL.revokeObjectURL(objectURL);
+    };
+    const toggle = (busy) => {
+      $("listen").disabled = $("slow").disabled = busy;
+    };
+    async function play(speed) {
+      const run = ++playCount;
+      const valid = () => live && run === playCount;
+      detach();
+      toggle(true);
+      $("notice").textContent = T.loading;
+      $("duration").value = 0;
+      let from = 0,
+        to = q.clip[1] - q.clip[0],
+        played = false;
+      function finish(success) {
+        if (!valid()) return;
+        playCount++;
+        detach();
+        toggle(false);
+        $("notice").textContent = success ? "" : T.audioError;
+        if (!success) return;
+        heard = true;
+        $("duration").value = 1;
+        if (!answered) buttons.forEach((b) => (b.disabled = false));
+      }
+      timeout = setTimeout(() => finish(false), 30000);
+      try {
+        if (!objectURL) {
+          const url = await clipURL(q, offline, controller.signal);
+          if (!valid()) {
+            if (url) URL.revokeObjectURL(url);
+            return;
+          }
+          objectURL = url;
+        }
+        if (!objectURL) [from, to] = q.clip;
+        element.onerror = () => finish(false);
+        element.onended = () => finish(played);
+        element.onpause = () => {
+          if (!valid() || !played) return;
+          finish(element.currentTime >= to - 0.075 || element.ended);
+        };
+        element.onplaying = () => {
+          if (!valid()) return;
+          played = true;
+          $("notice").textContent = heard ? "" : T.hearFirst;
+          clearInterval(clock);
+          clock = setInterval(() => {
+            if (!valid()) return;
+            $("duration").value = Math.max(
+              0,
+              (element.currentTime - from) / (to - from),
+            );
+            if (element.currentTime >= to) finish(true);
+          }, 15);
+        };
+        const begin = () => {
+          if (!valid()) return;
+          if (document.hidden) {
+            finish(false);
+            return;
+          }
+          element.currentTime = from;
+          element.playbackRate = speed;
+          element.play().catch(() => finish(false));
+        };
+        if (element.readyState >= 1 && element.src) begin();
+        else {
+          element.onloadedmetadata = begin;
+          element.src = objectURL || m.url + "#t=" + from + "," + to;
+          element.load();
+        }
+      } catch {
+        finish(false);
+      }
+    }
+    $("listen").onclick = () => play(1);
+    $("slow").onclick = () => play(0.75);
+    $("stop").onclick = () => practiceHome();
+    $("skip").onclick = $("next").onclick = () => {
+      index++;
+      next();
+    };
+    for (const b of buttons)
+      b.onclick = () => {
+        if (answered || !heard || !live) return;
+        answered = true;
+        attempts++;
+        const yes = Number(b.dataset.id) === q.id;
+        if (yes) score++;
+        else {
+          b.classList.add("wrong");
+          missed.push(q);
+        }
+        for (const btn of buttons) {
+          btn.disabled = true;
+          if (Number(btn.dataset.id) === q.id) btn.classList.add("right");
+        }
+        $("feedback").innerHTML =
+          (yes ? "✓ " + T.correct : T.answer) + " · " + bi(gloss(q));
+        $("skip").hidden = true;
+        $("next").hidden = false;
+        $("credit").innerHTML +=
+          " · " +
+          L(m.url + "#t=" + q.clip.join(","), T.original) +
+          (q.example
+            ? " · " + L(S.pdf.url + "#page=" + q.page, "PDF #" + q.example)
+            : "");
+      };
+    play(1);
+  }
+  next();
+}
+
 function practice(code) {
   const pool = quizPool(code),
     questions = shuffle(pool).slice(0, 5);

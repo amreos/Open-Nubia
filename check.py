@@ -14,8 +14,9 @@ def main():
                     kdu=60, kko=40, wll=38, drb=16, brk=31, onw=32)
     for code, count in expected.items():
         assert len({f['concept'] for f in forms if f['language'] == code}) == count
-    assert len(db['cues']) == 50
-    assert len({c['media'] for c in db['cues']}) == 5
+    assert len(db['cues']) == 72
+    assert len({c['media'] for c in db['cues']}) == 16
+    assert len({q['id'] for q in db['cues']}) == len(db['cues'])
     assert sum(m['kind'] == 'WAV' for m in db['media']) == 16
     assert sum(m['kind'] == 'YouTube' for m in db['media']) == 14
     assert [p['number'] for p in db['proverbs']] == list(range(1, 501))

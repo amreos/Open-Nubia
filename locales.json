@@ -67,7 +67,16 @@
     "copy": "انسخ",
     "copied": "تم النسخ",
     "close": "إغلاق",
-    "rights": "المراجع الخارجية لأصحابها. لا يشمل ترخيص الكود البيانات أو الصوتيات."
+    "rights": "المراجع الخارجية لأصحابها. لا يشمل ترخيص الكود البيانات أو الصوتيات.",
+    "ear": "اسمع واختار المعنى",
+    "textQuiz": "تدريب بالكلمات",
+    "replay": "إعادة النطق",
+    "slow": "ببطء",
+    "skip": "تخطّي",
+    "filesOnly": "من جهازي فقط",
+    "audioError": "المقطع مش متاح. جرّب تاني أو تخطّى السؤال.",
+    "review": "راجع أخطاءك",
+    "hearFirst": "الإجابة بعد سماع المقطع"
   },
   "en": {
     "name": "English",
@@ -137,7 +146,16 @@
     "copy": "Copy",
     "copied": "Copied",
     "close": "Close",
-    "rights": "External materials belong to their owners. Code licensing excludes data and audio."
+    "rights": "External materials belong to their owners. Code licensing excludes data and audio.",
+    "ear": "Listen and choose the meaning",
+    "textQuiz": "Word practice",
+    "replay": "Replay",
+    "slow": "Slow",
+    "skip": "Skip",
+    "filesOnly": "Local files only",
+    "audioError": "Audio unavailable. Retry or skip.",
+    "review": "Review mistakes",
+    "hearFirst": "Listen before answering"
   },
   "fr": {
     "name": "Français",
@@ -207,7 +225,16 @@
     "copy": "Copier",
     "copied": "Copié",
     "close": "Fermer",
-    "rights": "Les ressources externes appartiennent à leurs auteurs. La licence du code exclut données et enregistrements."
+    "rights": "Les ressources externes appartiennent à leurs auteurs. La licence du code exclut données et enregistrements.",
+    "ear": "Écoutez et choisissez le sens",
+    "textQuiz": "Exercice écrit",
+    "replay": "Réécouter",
+    "slow": "Lentement",
+    "skip": "Passer",
+    "filesOnly": "Fichiers locaux uniquement",
+    "audioError": "Audio indisponible. Réessayez ou passez.",
+    "review": "Revoir les erreurs",
+    "hearFirst": "Écoutez avant de répondre"
   },
   "de": {
     "name": "Deutsch",
@@ -277,7 +304,16 @@
     "copy": "Kopieren",
     "copied": "Kopiert",
     "close": "Schließen",
-    "rights": "Externe Inhalte gehören ihren Inhabern. Die Codelizenz gilt nicht für Daten oder Audio."
+    "rights": "Externe Inhalte gehören ihren Inhabern. Die Codelizenz gilt nicht für Daten oder Audio.",
+    "ear": "Hören und Bedeutung wählen",
+    "textQuiz": "Wortübung",
+    "replay": "Wiederholen",
+    "slow": "Langsam",
+    "skip": "Überspringen",
+    "filesOnly": "Nur lokale Dateien",
+    "audioError": "Audio fehlt. Erneut versuchen oder überspringen.",
+    "review": "Fehler wiederholen",
+    "hearFirst": "Erst anhören, dann antworten"
   },
   "es": {
     "name": "Español",
@@ -347,7 +383,16 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "close": "Cerrar",
-    "rights": "El material externo pertenece a sus titulares. La licencia del código excluye datos y audio."
+    "rights": "El material externo pertenece a sus titulares. La licencia del código excluye datos y audio.",
+    "ear": "Escucha y elige el significado",
+    "textQuiz": "Práctica de palabras",
+    "replay": "Repetir",
+    "slow": "Despacio",
+    "skip": "Saltar",
+    "filesOnly": "Solo archivos locales",
+    "audioError": "Audio no disponible. Reintenta o salta.",
+    "review": "Repasar errores",
+    "hearFirst": "Escucha antes de responder"
   },
   "it": {
     "name": "Italiano",
@@ -417,7 +462,16 @@
     "copy": "Copia",
     "copied": "Copiato",
     "close": "Chiudi",
-    "rights": "I contenuti esterni appartengono ai titolari. La licenza del codice esclude dati e audio."
+    "rights": "I contenuti esterni appartengono ai titolari. La licenza del codice esclude dati e audio.",
+    "ear": "Ascolta e scegli il significato",
+    "textQuiz": "Esercizi scritti",
+    "replay": "Riascolta",
+    "slow": "Lentamente",
+    "skip": "Salta",
+    "filesOnly": "Solo file locali",
+    "audioError": "Audio non disponibile. Riprova o salta.",
+    "review": "Rivedi gli errori",
+    "hearFirst": "Ascolta prima di rispondere"
   },
   "pt": {
     "name": "Português",
@@ -487,7 +541,16 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "close": "Fechar",
-    "rights": "Materiais externos pertencem aos titulares. A licença do código exclui dados e áudio."
+    "rights": "Materiais externos pertencem aos titulares. A licença do código exclui dados e áudio.",
+    "ear": "Ouça e escolha o significado",
+    "textQuiz": "Prática de palavras",
+    "replay": "Repetir",
+    "slow": "Devagar",
+    "skip": "Pular",
+    "filesOnly": "Apenas arquivos locais",
+    "audioError": "Áudio indisponível. Tente novamente ou pule.",
+    "review": "Rever erros",
+    "hearFirst": "Ouça antes de responder"
   },
   "tr": {
     "name": "Türkçe",
@@ -557,7 +620,16 @@
     "copy": "Kopyala",
     "copied": "Kopyalandı",
     "close": "Kapat",
-    "rights": "Harici içerikler sahiplerine aittir. Kod lisansı verileri ve sesleri kapsamaz."
+    "rights": "Harici içerikler sahiplerine aittir. Kod lisansı verileri ve sesleri kapsamaz.",
+    "ear": "Dinle ve anlamı seç",
+    "textQuiz": "Kelime alıştırması",
+    "replay": "Tekrar dinle",
+    "slow": "Yavaş",
+    "skip": "Atla",
+    "filesOnly": "Yalnızca yerel dosyalar",
+    "audioError": "Ses yok. Yeniden dene veya atla.",
+    "review": "Hataları gözden geçir",
+    "hearFirst": "Yanıtlamadan önce dinle"
   },
   "ru": {
     "name": "Русский",
@@ -627,7 +699,16 @@
     "copy": "Копировать",
     "copied": "Скопировано",
     "close": "Закрыть",
-    "rights": "Внешние материалы принадлежат владельцам. Лицензия кода не распространяется на данные и аудио."
+    "rights": "Внешние материалы принадлежат владельцам. Лицензия кода не распространяется на данные и аудио.",
+    "ear": "Послушайте и выберите значение",
+    "textQuiz": "Словарная тренировка",
+    "replay": "Повторить",
+    "slow": "Медленно",
+    "skip": "Пропустить",
+    "filesOnly": "Только локальные файлы",
+    "audioError": "Запись недоступна. Повторите или пропустите.",
+    "review": "Работа над ошибками",
+    "hearFirst": "Сначала прослушайте запись"
   },
   "hi": {
     "name": "हिन्दी",
@@ -697,7 +778,16 @@
     "copy": "कॉपी करें",
     "copied": "कॉपी हुआ",
     "close": "बंद करें",
-    "rights": "बाहरी सामग्री पर उसके स्वामियों का अधिकार है। कोड का लाइसेंस डेटा या ऑडियो पर लागू नहीं होता।"
+    "rights": "बाहरी सामग्री पर उसके स्वामियों का अधिकार है। कोड का लाइसेंस डेटा या ऑडियो पर लागू नहीं होता।",
+    "ear": "सुनें और अर्थ चुनें",
+    "textQuiz": "शब्द अभ्यास",
+    "replay": "फिर सुनें",
+    "slow": "धीरे",
+    "skip": "छोड़ें",
+    "filesOnly": "केवल स्थानीय फ़ाइलें",
+    "audioError": "ऑडियो उपलब्ध नहीं है। फिर कोशिश करें या छोड़ें।",
+    "review": "गलतियाँ दोहराएँ",
+    "hearFirst": "उत्तर देने से पहले सुनें"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -767,7 +857,16 @@
     "copy": "Salin",
     "copied": "Disalin",
     "close": "Tutup",
-    "rights": "Materi eksternal milik pemegang haknya. Lisensi kode tidak mencakup data dan audio."
+    "rights": "Materi eksternal milik pemegang haknya. Lisensi kode tidak mencakup data dan audio.",
+    "ear": "Dengarkan dan pilih artinya",
+    "textQuiz": "Latihan kata",
+    "replay": "Putar lagi",
+    "slow": "Perlahan",
+    "skip": "Lewati",
+    "filesOnly": "Hanya berkas lokal",
+    "audioError": "Audio tidak tersedia. Coba lagi atau lewati.",
+    "review": "Tinjau kesalahan",
+    "hearFirst": "Dengarkan sebelum menjawab"
   },
   "zh": {
     "name": "简体中文",
@@ -837,6 +936,15 @@
     "copy": "复制",
     "copied": "已复制",
     "close": "关闭",
-    "rights": "外部资料归其所有者所有。代码许可不适用于数据或音频。"
+    "rights": "外部资料归其所有者所有。代码许可不适用于数据或音频。",
+    "ear": "听录音，选择词义",
+    "textQuiz": "词汇练习",
+    "replay": "再听一次",
+    "slow": "慢速",
+    "skip": "跳过",
+    "filesOnly": "仅本地文件",
+    "audioError": "无法播放。请重试或跳过。",
+    "review": "复习错题",
+    "hearFirst": "先听录音再回答"
   }
 }

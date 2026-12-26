@@ -16,6 +16,7 @@ work=$(mktemp -d "$root/build/android.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work"/{classes,dex,assets,res/drawable-nodpi}
 cp build/index.html "$work/assets/index.html"
+cp build/clips.tsv "$work/assets/clips.tsv"
 cp logo.png "$work/res/drawable-nodpi/logo.png"
 "$bt/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
 "$bt/aapt2" link -o "$work/base.apk" -I "$platform" --manifest AndroidManifest.xml \
@@ -38,7 +39,7 @@ if [[ ! -f "$key" ]]; then
     -storepass android -keypass android -alias androiddebugkey -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Sankh Debug")
 fi
-out="$root/build/Sankh_0.1.0_Test.apk"
+out="$root/build/Sankh_0.2.0_Test.apk"
 "$bt/apksigner" sign --ks "$key" --ks-key-alias androiddebugkey --ks-pass pass:android \
   --key-pass pass:android --out "$out" "$work/aligned.apk"
 "$bt/apksigner" verify --verbose "$out"

@@ -676,3 +676,56 @@ nav {
     font-size: 12px;
   }
 }
+
+.listenCard {
+  border-top: 4px solid #dc9f48;
+  margin-bottom: 16px;
+}
+.listenCard h2 {
+  margin: 9px 0 6px;
+}
+.full {
+  width: 100%;
+  margin: 12px 0;
+}
+#localPick,
+#localChoice,
+#credit {
+  margin-top: 12px;
+}
+#credit {
+  border-top: 1px solid #eee5d4;
+  padding-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.earControls {
+  margin: 16px 0 8px;
+}
+.earControls button {
+  flex: 1 1 130px;
+}
+#duration {
+  width: 100%;
+  height: 10px;
+  display: block;
+  accent-color: #006c67;
+  margin: 13px 0 6px;
+}
+#notice {
+  min-height: 24px;
+  display: block;
+}
+#extra .option:disabled {
+  opacity: 0.72;
+}
+#extra .option.right,
+#extra .option.wrong {
+  opacity: 1;
+}
+#extra .option.right::before {
+  content: "✓  ";
+}
+#extra .option.wrong::before {
+  content: "×  ";
+}

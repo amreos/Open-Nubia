@@ -10,7 +10,12 @@
       "duration": 1072.95,
       "bytes": 189270158,
       "access": "link_only",
-      "sha256": "67f4103d8ec320fd0aaa6b87edf63a8c8f479d855f75a1ad70845260819bf4c1"
+      "sha256": "67f4103d8ec320fd0aaa6b87edf63a8c8f479d855f75a1ad70845260819bf4c1",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a1",
@@ -22,7 +27,12 @@
       "duration": 867.95,
       "bytes": 153106830,
       "access": "link_only",
-      "sha256": "f1fd124ebe23c64e6788f3706ed01d9c1429f2e3516d071464fbc7f8e0f980d7"
+      "sha256": "f1fd124ebe23c64e6788f3706ed01d9c1429f2e3516d071464fbc7f8e0f980d7",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a2",
@@ -34,7 +44,12 @@
       "duration": 732.37,
       "bytes": 64594988,
       "access": "link_only",
-      "sha256": "34e7bafe8c8d20755f12446dc9959506ef4a0c14a3a19f57aeafd67de62c78b3"
+      "sha256": "34e7bafe8c8d20755f12446dc9959506ef4a0c14a3a19f57aeafd67de62c78b3",
+      "pcm": {
+        "channels": 1,
+        "offset": 44,
+        "rate": 44100
+      }
     },
     {
       "id": "a3",
@@ -46,7 +61,12 @@
       "duration": 996.04,
       "bytes": 175703182,
       "access": "link_only",
-      "sha256": "d407e62577d92bf1faddb523a9f55104d491a525561cffa88fedb959b1a5f0bc"
+      "sha256": "d407e62577d92bf1faddb523a9f55104d491a525561cffa88fedb959b1a5f0bc",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a4",
@@ -58,7 +78,12 @@
       "duration": 1325.31,
       "bytes": 233785998,
       "access": "link_only",
-      "sha256": "3fbe9478c62e26037e48161b16a70ca2029821b9e868a22b46301e51546e037a"
+      "sha256": "3fbe9478c62e26037e48161b16a70ca2029821b9e868a22b46301e51546e037a",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a5",
@@ -70,7 +95,12 @@
       "duration": 893.75,
       "bytes": 78829100,
       "access": "link_only",
-      "sha256": "0572dd23c36c98f986471dd73341a8040dfd4e62f5947f8cca6ebb58471ad2fa"
+      "sha256": "0572dd23c36c98f986471dd73341a8040dfd4e62f5947f8cca6ebb58471ad2fa",
+      "pcm": {
+        "channels": 1,
+        "offset": 44,
+        "rate": 44100
+      }
     },
     {
       "id": "a6",
@@ -82,7 +112,12 @@
       "duration": 1007.64,
       "bytes": 177748878,
       "access": "link_only",
-      "sha256": "2692ba8fdd28f7d41258b4f48d5b7ab4d7bafbaf3fcad0e11160cb20b83e0698"
+      "sha256": "2692ba8fdd28f7d41258b4f48d5b7ab4d7bafbaf3fcad0e11160cb20b83e0698",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a7",
@@ -94,7 +129,12 @@
       "duration": 1271.74,
       "bytes": 224336014,
       "access": "link_only",
-      "sha256": "059dc9310ed8aa3017721908afcefc911ca51361b23b733cacd0b8305e8623c9"
+      "sha256": "059dc9310ed8aa3017721908afcefc911ca51361b23b733cacd0b8305e8623c9",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a8",
@@ -106,7 +146,12 @@
       "duration": 1558.16,
       "bytes": 274860942,
       "access": "link_only",
-      "sha256": "338bb0bd24415515b4465fa16a6c5520cdc6779513124f38ba688c3493deae57"
+      "sha256": "338bb0bd24415515b4465fa16a6c5520cdc6779513124f38ba688c3493deae57",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a9",
@@ -118,7 +163,12 @@
       "duration": 725.83,
       "bytes": 128037774,
       "access": "link_only",
-      "sha256": "95454150ee63aac8834b87aa63af34d72ae4142a394b1dc8c2cc1a359168858d"
+      "sha256": "95454150ee63aac8834b87aa63af34d72ae4142a394b1dc8c2cc1a359168858d",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a10",
@@ -130,7 +180,12 @@
       "duration": 897.7,
       "bytes": 79177004,
       "access": "link_only",
-      "sha256": "149fe8b92774890dc1e3ebd17e0472784c5ec268233f405db275222645afcdb8"
+      "sha256": "149fe8b92774890dc1e3ebd17e0472784c5ec268233f405db275222645afcdb8",
+      "pcm": {
+        "channels": 1,
+        "offset": 44,
+        "rate": 44100
+      }
     },
     {
       "id": "a11",
@@ -142,7 +197,12 @@
       "duration": 939.36,
       "bytes": 165703822,
       "access": "link_only",
-      "sha256": "101c3cc51924ccafa802f9a49b72cfae5e4468f6a878740a8fae05b8b06373e8"
+      "sha256": "101c3cc51924ccafa802f9a49b72cfae5e4468f6a878740a8fae05b8b06373e8",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a12",
@@ -154,7 +214,12 @@
       "duration": 120.73,
       "bytes": 21297806,
       "access": "link_only",
-      "sha256": "94d526fd1ec3a647d1a4ca2d26651b906b82103b425d1b386131a0dabf859cdc"
+      "sha256": "94d526fd1ec3a647d1a4ca2d26651b906b82103b425d1b386131a0dabf859cdc",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a13",
@@ -166,7 +231,12 @@
       "duration": 928.67,
       "bytes": 81910636,
       "access": "link_only",
-      "sha256": "91b719fbee27c9a9333a896b19f3b3cb8d7087a99288360be11138847a12e819"
+      "sha256": "91b719fbee27c9a9333a896b19f3b3cb8d7087a99288360be11138847a12e819",
+      "pcm": {
+        "channels": 1,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a14",
@@ -178,7 +248,12 @@
       "duration": 649.14,
       "bytes": 114508430,
       "access": "link_only",
-      "sha256": "9c9e32d98f104f49c068d5b4fee71ac1c8dbc94d34638a7606f65719a517fa68"
+      "sha256": "9c9e32d98f104f49c068d5b4fee71ac1c8dbc94d34638a7606f65719a517fa68",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "a15",
@@ -190,7 +265,12 @@
       "duration": 1208.84,
       "bytes": 213239438,
       "access": "link_only",
-      "sha256": "0a7ebd8d52bf5dff1f5d7853eabd30dcdeab8678454bd9350df6c72a59a0fd1d"
+      "sha256": "0a7ebd8d52bf5dff1f5d7853eabd30dcdeab8678454bd9350df6c72a59a0fd1d",
+      "pcm": {
+        "channels": 2,
+        "offset": 910,
+        "rate": 44100
+      }
     },
     {
       "id": "4eZ1j7X4hGc",
@@ -371,7 +451,12 @@
       "end_s": 34,
       "ar": "التحية لشخص واحد",
       "en": "greeting one person",
-      "concept": null
+      "concept": null,
+      "clip": [
+        29.35,
+        31.08
+      ],
+      "clip_sha256": "bdcb266f20fd570a4c0b6bf562696fe7ef4a8c92883219da96913233d6e04308"
     },
     {
       "id": 2,
@@ -382,7 +467,12 @@
       "end_s": 96,
       "ar": "تحية مجموعة",
       "en": "greeting a group",
-      "concept": null
+      "concept": null,
+      "clip": [
+        87.78,
+        89.67
+      ],
+      "clip_sha256": "9391d8d63dd79cdcecd084c4ad7169138b2913fc996e3731602222769601f3ca"
     },
     {
       "id": 3,
@@ -393,7 +483,13 @@
       "end_s": 165,
       "ar": "تحية المجموعة بصيغة متحدث آخر",
       "en": "second speaker greeting a group",
-      "concept": null
+      "concept": null,
+      "clip": [
+        161.87,
+        163.51
+      ],
+      "credit": "ALMA · Nobiin",
+      "clip_sha256": "3d5a324ca43e12548b169c5ce22baa88b2a6967a7ad2ef934538bbfe34f09222"
     },
     {
       "id": 4,
@@ -404,7 +500,12 @@
       "end_s": 366,
       "ar": "الأم",
       "en": "mother",
-      "concept": null
+      "concept": null,
+      "clip": [
+        359.92,
+        361.23
+      ],
+      "clip_sha256": "f91579bd83d206528f70a015e13ab06adf6710cb61e6c110a24373b77a9748b7"
     },
     {
       "id": 5,
@@ -415,7 +516,12 @@
       "end_s": 417,
       "ar": "الأب",
       "en": "father",
-      "concept": null
+      "concept": null,
+      "clip": [
+        407.8,
+        408.65
+      ],
+      "clip_sha256": "2c714e2dd56e826717974973308090be70698a4833cb6a7b3ab399eb83da935a"
     },
     {
       "id": 6,
@@ -426,7 +532,12 @@
       "end_s": 449,
       "ar": "الأخ",
       "en": "brother",
-      "concept": null
+      "concept": null,
+      "clip": [
+        437.92,
+        438.94
+      ],
+      "clip_sha256": "4713e6aa6c1e7ad3bb15073814832a265780749955d627dbb2131a0ce4a34c80"
     },
     {
       "id": 7,
@@ -437,7 +548,12 @@
       "end_s": 525,
       "ar": "الأخت",
       "en": "sister",
-      "concept": null
+      "concept": null,
+      "clip": [
+        517.34,
+        518.15
+      ],
+      "clip_sha256": "cf8f48cfc7ef926f91071eeb0a4219cec969257ff9f7f3dd905c822c043dbe94"
     },
     {
       "id": 8,
@@ -448,7 +564,12 @@
       "end_s": 576,
       "ar": "الابن",
       "en": "son",
-      "concept": null
+      "concept": null,
+      "clip": [
+        568.13,
+        569.39
+      ],
+      "clip_sha256": "e95d08a206a6e4ef44e13a0a00f23be35e87c6d1b49e8b60648f069698918106"
     },
     {
       "id": 9,
@@ -459,7 +580,12 @@
       "end_s": 599,
       "ar": "الابنة",
       "en": "daughter",
-      "concept": null
+      "concept": null,
+      "clip": [
+        587.47,
+        588.4
+      ],
+      "clip_sha256": "2c23c0684a6378bda41b78203b6b582971be8b76062c6a8ad0dbb43cc58365da"
     },
     {
       "id": 10,
@@ -470,7 +596,12 @@
       "end_s": 628,
       "ar": "الجدة",
       "en": "grandmother",
-      "concept": null
+      "concept": null,
+      "clip": [
+        622.72,
+        623.98
+      ],
+      "clip_sha256": "584b72ce6561f2c5d3c181fe08c410c2bb9c2e3400aec9586ed1c9acb4042de2"
     },
     {
       "id": 11,
@@ -481,7 +612,12 @@
       "end_s": 727,
       "ar": "الجد",
       "en": "grandfather",
-      "concept": null
+      "concept": null,
+      "clip": [
+        716.39,
+        717.27
+      ],
+      "clip_sha256": "453146cfe16a6f444d1a9a6560ff570c46f4f07e0b75a0e3f8595f58fbbdafc3"
     },
     {
       "id": 12,
@@ -492,7 +628,12 @@
       "end_s": 767,
       "ar": "الحفيد والحفيدة",
       "en": "grandchild",
-      "concept": null
+      "concept": null,
+      "clip": [
+        756,
+        757.22
+      ],
+      "clip_sha256": "07c399ea80a70505c6f847ddfdab66737e05ca16c727d2b1059c473eec2ee420"
     },
     {
       "id": 13,
@@ -503,7 +644,12 @@
       "end_s": 825,
       "ar": "العمة",
       "en": "paternal aunt",
-      "concept": null
+      "concept": null,
+      "clip": [
+        823.8,
+        825
+      ],
+      "clip_sha256": "4ce8e8d17e4cdd50e3a2570bb3b77a9ee90d2f65d3cba92d9a444e3b7e7f5c0d"
     },
     {
       "id": 14,
@@ -514,7 +660,12 @@
       "end_s": 877,
       "ar": "خالتي",
       "en": "my maternal aunt",
-      "concept": null
+      "concept": null,
+      "clip": [
+        872.75,
+        874.22
+      ],
+      "clip_sha256": "9d7c4018e8efe146e8e91159c566da91a4e4625be3c682e4c205271e3ad02e47"
     },
     {
       "id": 15,
@@ -525,7 +676,12 @@
       "end_s": 898,
       "ar": "الخالة",
       "en": "maternal aunt",
-      "concept": null
+      "concept": null,
+      "clip": [
+        893.96,
+        895.09
+      ],
+      "clip_sha256": "f6e57bcdd14d49306f33d83e9fa61d6bbbfe3f0388400be3fee2de80e1e8ca48"
     },
     {
       "id": 16,
@@ -536,7 +692,12 @@
       "end_s": 1011,
       "ar": "العم",
       "en": "paternal uncle",
-      "concept": null
+      "concept": null,
+      "clip": [
+        1002.68,
+        1004.25
+      ],
+      "clip_sha256": "0e147837bef0f3f77947f96ed791b55d0be39b67fb810471f0bb198e6f16b0e6"
     },
     {
       "id": 17,
@@ -547,7 +708,12 @@
       "end_s": 1063,
       "ar": "الخال",
       "en": "maternal uncle",
-      "concept": null
+      "concept": null,
+      "clip": [
+        1053.62,
+        1054.85
+      ],
+      "clip_sha256": "874af07778550e4430fc95e31b70818242f44f12cc3d002da735fa717777424b"
     },
     {
       "id": 18,
@@ -558,7 +724,12 @@
       "end_s": 25,
       "ar": "أحمر",
       "en": "red",
-      "concept": 87
+      "concept": 87,
+      "clip": [
+        17.69,
+        18.58
+      ],
+      "clip_sha256": "4de5c4e1f2e6e33e2069879a3c7e00212a3c2fc77a6ff93c6a34f4d347cdfc9a"
     },
     {
       "id": 19,
@@ -569,7 +740,12 @@
       "end_s": 52,
       "ar": "أخضر",
       "en": "green",
-      "concept": 88
+      "concept": 88,
+      "clip": [
+        43.23,
+        44.24
+      ],
+      "clip_sha256": "70bf7c52c54d7cacb92ebac17b6b21eb7b6a553ba829e4d8123c875335d222b1"
     },
     {
       "id": 20,
@@ -580,7 +756,12 @@
       "end_s": 106,
       "ar": "أبيض",
       "en": "white",
-      "concept": 90
+      "concept": 90,
+      "clip": [
+        102.62,
+        103.68
+      ],
+      "clip_sha256": "c76a925f1a00c68ec3d08a47aed5e8564010db47d1b4528bd3c4498a7c800a1b"
     },
     {
       "id": 21,
@@ -591,7 +772,12 @@
       "end_s": 119,
       "ar": "أسود",
       "en": "black",
-      "concept": 91
+      "concept": 91,
+      "clip": [
+        112.49,
+        113.62
+      ],
+      "clip_sha256": "5678319e7ed17e6c296d0483fdc5a3db23f088fa8a031f4a55139fac1efae8f5"
     },
     {
       "id": 22,
@@ -602,7 +788,12 @@
       "end_s": 59,
       "ar": "الحيوانات الأليفة",
       "en": "domestic animals",
-      "concept": null
+      "concept": null,
+      "clip": [
+        55.28,
+        56.36
+      ],
+      "clip_sha256": "ea69e95480bc6fa9fbb81b32ae556fe6d0a1ddb7ef7afaf476270bd6ddb98e13"
     },
     {
       "id": 23,
@@ -613,7 +804,12 @@
       "end_s": 74,
       "ar": "الحيوانات البرية",
       "en": "wild animals",
-      "concept": null
+      "concept": null,
+      "clip": [
+        67.57,
+        68.83
+      ],
+      "clip_sha256": "3a3394929b3d1ed44168fc4a043adbff5158f6bf29e77958b283ddc161da310f"
     },
     {
       "id": 24,
@@ -623,8 +819,13 @@
       "start_s": 172,
       "end_s": 188,
       "ar": "سمكة",
-      "en": "fish",
-      "concept": 19
+      "en": "fish (singular)",
+      "concept": 19,
+      "clip": [
+        175.68,
+        177.05
+      ],
+      "clip_sha256": "c2b61aa94af6801679414068c71d919c85a6098f91c88a6a8bf16d2f074fb470"
     },
     {
       "id": 25,
@@ -635,7 +836,12 @@
       "end_s": 208,
       "ar": "طائر",
       "en": "bird",
-      "concept": 20
+      "concept": 20,
+      "clip": [
+        205.11,
+        206.02
+      ],
+      "clip_sha256": "803cfcf49b4db99715878f6fe4ef97593728fbbaef14fd1aeb13d6b6b34cc604"
     },
     {
       "id": 26,
@@ -646,7 +852,12 @@
       "end_s": 333,
       "ar": "طيور",
       "en": "birds",
-      "concept": null
+      "concept": null,
+      "clip": [
+        327.75,
+        329.17
+      ],
+      "clip_sha256": "8f8b6aad1a01bf6cda2fd97a3492b5cc1e2f0c4806116336b6d3fb6c04314ae6"
     },
     {
       "id": 27,
@@ -657,7 +868,12 @@
       "end_s": 365,
       "ar": "طيور بصيغة محلية أخرى",
       "en": "birds (variant)",
-      "concept": null
+      "concept": null,
+      "clip": [
+        359.14,
+        360.27
+      ],
+      "clip_sha256": "76670b200a43839545b3ba8dfa96c608e3fd7a4888c14f574b38b1a7d99b8880"
     },
     {
       "id": 28,
@@ -668,7 +884,12 @@
       "end_s": 402,
       "ar": "كلب",
       "en": "dog",
-      "concept": 21
+      "concept": 21,
+      "clip": [
+        392.47,
+        393.71
+      ],
+      "clip_sha256": "4f35918becf0e8b512d60cb7c4795a0efd4eef5f5c3943603f61c098aa09b7a9"
     },
     {
       "id": 29,
@@ -679,7 +900,12 @@
       "end_s": 456,
       "ar": "قمل",
       "en": "lice",
-      "concept": 22
+      "concept": 22,
+      "clip": [
+        449.1,
+        450.01
+      ],
+      "clip_sha256": "779595aa8a71de412b784bd7e6b2fa58591c197e5163990c85b1780e36faffc2"
     },
     {
       "id": 30,
@@ -690,7 +916,12 @@
       "end_s": 511,
       "ar": "أسماك",
       "en": "fish (plural)",
-      "concept": null
+      "concept": null,
+      "clip": [
+        506.04,
+        507.31
+      ],
+      "clip_sha256": "4052bcfad960c817f97ed60d236c4b111420aeaa5caef6c2d0c6022953854364"
     },
     {
       "id": 31,
@@ -701,7 +932,12 @@
       "end_s": 32,
       "ar": "القمر",
       "en": "moon",
-      "concept": 73
+      "concept": 73,
+      "clip": [
+        27.17,
+        27.85
+      ],
+      "clip_sha256": "8a21c368adf700ac9e7375f97e0a0f6a26dbab2fdfa036434d97515d0f34ac2e"
     },
     {
       "id": 32,
@@ -712,7 +948,12 @@
       "end_s": 41,
       "ar": "البدر",
       "en": "full moon",
-      "concept": null
+      "concept": null,
+      "clip": [
+        34.29,
+        35.65
+      ],
+      "clip_sha256": "32db276b35152fa81db927ee8a2fc583372c277406db4d1cdab0fe7d3c48d9e9"
     },
     {
       "id": 33,
@@ -723,7 +964,12 @@
       "end_s": 201,
       "ar": "الشمس",
       "en": "sun",
-      "concept": 72
+      "concept": 72,
+      "clip": [
+        194.62,
+        195.39
+      ],
+      "clip_sha256": "67d820005f41c9d58646839268a97254a1a71d455a75fef05fcb229d0afb6663"
     },
     {
       "id": 34,
@@ -734,7 +980,12 @@
       "end_s": 252,
       "ar": "مشمس",
       "en": "sunny",
-      "concept": null
+      "concept": null,
+      "clip": [
+        247.1,
+        248.24
+      ],
+      "clip_sha256": "6bd297d193db28f37f56d3e1cca38bf7e6e788ff3d86e5d3c0c4649d1e3d92ea"
     },
     {
       "id": 35,
@@ -745,7 +996,12 @@
       "end_s": 348,
       "ar": "الجبل",
       "en": "mountain",
-      "concept": 86
+      "concept": 86,
+      "clip": [
+        344.67,
+        345.52
+      ],
+      "clip_sha256": "a445711cf4b179078e5f0b575190ffd0adcd520bb50f686cf79a85077806011b"
     },
     {
       "id": 36,
@@ -756,7 +1012,12 @@
       "end_s": 41,
       "ar": "واحد",
       "en": "one",
-      "concept": 11
+      "concept": 11,
+      "clip": [
+        39.17,
+        40.13
+      ],
+      "clip_sha256": "fa8d10e96ed4eee49bf346c20012988fb7901b9c215dc7581320f7e05292fd6c"
     },
     {
       "id": 37,
@@ -767,7 +1028,12 @@
       "end_s": 59,
       "ar": "اثنان",
       "en": "two",
-      "concept": 12
+      "concept": 12,
+      "clip": [
+        54.72,
+        55.78
+      ],
+      "clip_sha256": "36fd506dfb2235677c114887f62eab557405a86891ae6fe17bb76924f6e48aba"
     },
     {
       "id": 38,
@@ -778,7 +1044,12 @@
       "end_s": 105,
       "ar": "ثلاثة",
       "en": "three",
-      "concept": 103
+      "concept": 103,
+      "clip": [
+        100.22,
+        101.13
+      ],
+      "clip_sha256": "b6f5a1cc73849de18692a4f17fdf453711d46dcb9ce8c02716cbffb69f68c645"
     },
     {
       "id": 39,
@@ -789,7 +1060,12 @@
       "end_s": 130,
       "ar": "أربعة",
       "en": "four",
-      "concept": 104
+      "concept": 104,
+      "clip": [
+        126.18,
+        127.28
+      ],
+      "clip_sha256": "a65234245d6c356b283b60583b547749fe2ee5582c4f823b9f35a8f5a0219beb"
     },
     {
       "id": 40,
@@ -800,7 +1076,12 @@
       "end_s": 160,
       "ar": "خمسة",
       "en": "five",
-      "concept": 105
+      "concept": 105,
+      "clip": [
+        153.84,
+        155.11
+      ],
+      "clip_sha256": "ba98c1162e44987d1a6bd7ab43506df5f32203469cddc0b08b23148094b31455"
     },
     {
       "id": 41,
@@ -811,7 +1092,12 @@
       "end_s": 213,
       "ar": "خمسة بصيغة أقصر",
       "en": "five (variant)",
-      "concept": 105
+      "concept": 105,
+      "clip": [
+        206.64,
+        207.54
+      ],
+      "clip_sha256": "d256744bc3c080f3c7326dd2dc524f633dcc913186bccf52bf9340b483aa459d"
     },
     {
       "id": 42,
@@ -822,7 +1108,12 @@
       "end_s": 272,
       "ar": "ستة",
       "en": "six",
-      "concept": 106
+      "concept": 106,
+      "clip": [
+        266.92,
+        268.19
+      ],
+      "clip_sha256": "e20bf438be03984b609862acc4c3f1840f6747a0a33571140a4c6b20c832df8f"
     },
     {
       "id": 43,
@@ -833,7 +1124,12 @@
       "end_s": 292,
       "ar": "سبعة",
       "en": "seven",
-      "concept": 107
+      "concept": 107,
+      "clip": [
+        286.88,
+        288.31
+      ],
+      "clip_sha256": "123d1d3304757074ed6be36fe46364b0b217062dd5cf5397e50c222b3ee4e74a"
     },
     {
       "id": 44,
@@ -844,7 +1140,12 @@
       "end_s": 327,
       "ar": "ثمانية",
       "en": "eight",
-      "concept": 108
+      "concept": 108,
+      "clip": [
+        320.21,
+        321.39
+      ],
+      "clip_sha256": "1bf6940782d0cce906c3784c93a30759722b126e0c45014d1562349ad533dcc9"
     },
     {
       "id": 45,
@@ -855,7 +1156,12 @@
       "end_s": 415,
       "ar": "تسعة",
       "en": "nine",
-      "concept": 109
+      "concept": 109,
+      "clip": [
+        409.12,
+        410.61
+      ],
+      "clip_sha256": "027d5daedc2eeb7a72794605bd43dd2e68c156817666b0867e2ae1f0f7092f4e"
     },
     {
       "id": 46,
@@ -866,7 +1172,12 @@
       "end_s": 436,
       "ar": "عشرة",
       "en": "ten",
-      "concept": 110
+      "concept": 110,
+      "clip": [
+        428.56,
+        429.56
+      ],
+      "clip_sha256": "02052c5a730e5dcdf1a7471c0e0e198a755d1d1d459fb9f223b7d4c1a04e1808"
     },
     {
       "id": 47,
@@ -877,7 +1188,12 @@
       "end_s": 470,
       "ar": "ستة عشر",
       "en": "sixteen",
-      "concept": 116
+      "concept": 116,
+      "clip": [
+        461.7,
+        463.69
+      ],
+      "clip_sha256": "04ba53184b2479f3a7818999eeb33e97810ee831c642bb33723df6745d73aa3e"
     },
     {
       "id": 48,
@@ -888,7 +1204,12 @@
       "end_s": 506,
       "ar": "عشرون",
       "en": "twenty",
-      "concept": 120
+      "concept": 120,
+      "clip": [
+        501.64,
+        502.66
+      ],
+      "clip_sha256": "25d11d34eed140344372d2009b95754e52488d2f13f1d6c6954b9929e9fc7a2b"
     },
     {
       "id": 49,
@@ -899,7 +1220,12 @@
       "end_s": 579,
       "ar": "اثنان وعشرون",
       "en": "twenty-two",
-      "concept": 122
+      "concept": 122,
+      "clip": [
+        576.49,
+        577.97
+      ],
+      "clip_sha256": "568fc61d5f4467a0e400acadf4925e7607a9deaa1ad53f803f850e80c7391b24"
     },
     {
       "id": 50,
@@ -910,7 +1236,364 @@
       "end_s": 614,
       "ar": "ثلاثون",
       "en": "thirty",
-      "concept": 130
+      "concept": 130,
+      "clip": [
+        607.24,
+        608.75
+      ],
+      "clip_sha256": "43bbd0fd940b3b1a0d0c5069ab2ce7e8525e158c1fea2f716b36f529d6252eef"
+    },
+    {
+      "id": 51,
+      "media": "a2",
+      "example": 36,
+      "page": 2,
+      "start_s": 24,
+      "end_s": 28,
+      "ar": "طويل القامة",
+      "en": "tall",
+      "concept": null,
+      "clip": [
+        25.55,
+        26.64
+      ],
+      "clip_sha256": "70978bfb9b1fbb6ba57ec750fc9f9224a125f138a08d77a800f0e70c786bf342"
+    },
+    {
+      "id": 52,
+      "media": "a2",
+      "example": 37,
+      "page": 2,
+      "start_s": 35,
+      "end_s": 39,
+      "ar": "قصير القامة",
+      "en": "short in stature",
+      "concept": null,
+      "clip": [
+        36.56,
+        37.72
+      ],
+      "clip_sha256": "e3cad98de770e6a3d0997ae3cb2831aeaae2e82c96e1ef8ebeab18adf5e088ce"
+    },
+    {
+      "id": 53,
+      "media": "a3",
+      "example": 55,
+      "page": 3,
+      "start_s": 15,
+      "end_s": 19,
+      "ar": "الرأس",
+      "en": "head",
+      "concept": 38,
+      "clip": [
+        16.53,
+        17.39
+      ],
+      "clip_sha256": "d57b3838ea2937e1dca896046813efb2bf430b645ae3515091b426ad033fd9ea"
+    },
+    {
+      "id": 54,
+      "media": "a3",
+      "example": 56,
+      "page": 3,
+      "start_s": 32,
+      "end_s": 36,
+      "ar": "الشعر",
+      "en": "hair",
+      "concept": 37,
+      "clip": [
+        33.09,
+        34.56
+      ],
+      "clip_sha256": "c1e44c9f49dffbee462618f23844f15174bd01c453cb01f48fc23a92a8e90a32"
+    },
+    {
+      "id": 55,
+      "media": "a3",
+      "example": 57,
+      "page": 3,
+      "start_s": 100,
+      "end_s": 104,
+      "ar": "الوجه",
+      "en": "face",
+      "concept": null,
+      "clip": [
+        101.6,
+        102.68
+      ],
+      "clip_sha256": "916032245a8e413b4265aaebb34777acf34fbfdca3c28fe133f6f29be1aca241"
+    },
+    {
+      "id": 56,
+      "media": "a5",
+      "example": 104,
+      "page": 4,
+      "start_s": 13,
+      "end_s": 18,
+      "ar": "حشرة",
+      "en": "insect",
+      "concept": null,
+      "clip": [
+        14.85,
+        16.05
+      ],
+      "clip_sha256": "9ea227080af7f5e1ca3b7ded0db1b9f8324f7b9f4b466ea9337d61729d3b82e1"
+    },
+    {
+      "id": 57,
+      "media": "a5",
+      "example": 105,
+      "page": 5,
+      "start_s": 54,
+      "end_s": 59,
+      "ar": "نملة",
+      "en": "ant",
+      "concept": null,
+      "clip": [
+        55.44,
+        57.3
+      ],
+      "clip_sha256": "1ade7df2b2906e01cc29a02bd315d8dd8ac1ebffd148d36d21d2a4b89fb65a25"
+    },
+    {
+      "id": 58,
+      "media": "a6",
+      "example": 120,
+      "page": 5,
+      "start_s": 16,
+      "end_s": 20,
+      "ar": "امرأة",
+      "en": "woman",
+      "concept": 16,
+      "clip": [
+        17.02,
+        18.1
+      ],
+      "clip_sha256": "967ff55dea5f1f393851e1ddead82dc6b0af530e6089d73046dbfd50a7c129c4"
+    },
+    {
+      "id": 59,
+      "media": "a8",
+      "example": 151,
+      "page": 6,
+      "start_s": 20,
+      "end_s": 24,
+      "ar": "بيت",
+      "en": "house",
+      "concept": null,
+      "clip": [
+        21.2,
+        22.25
+      ],
+      "clip_sha256": "47b79af00e82f0e84d16938cc754367e1a50dcc96e7e1b80c74cd38be8eb0384"
+    },
+    {
+      "id": 60,
+      "media": "a8",
+      "example": 152,
+      "page": 6,
+      "start_s": 33,
+      "end_s": 37,
+      "ar": "بيتان",
+      "en": "two houses",
+      "concept": null,
+      "clip": [
+        34.44,
+        35.92
+      ],
+      "clip_sha256": "ba403c3bbc142fdf6a6bd3f7b0a80a185c050c57274ba552099167eb2d536a08"
+    },
+    {
+      "id": 61,
+      "media": "a8",
+      "example": 153,
+      "page": 6,
+      "start_s": 54,
+      "end_s": 58,
+      "ar": "بيوت",
+      "en": "houses",
+      "concept": null,
+      "clip": [
+        55.53,
+        56.83
+      ],
+      "clip_sha256": "01711e9f1d4828bd99aac0386d90ab93a2cf816a1f2bf94c0c7638512b4c918a"
+    },
+    {
+      "id": 62,
+      "media": "a10",
+      "example": 186,
+      "page": 8,
+      "start_s": 37,
+      "end_s": 42,
+      "ar": "اليوم",
+      "en": "today",
+      "concept": null,
+      "clip": [
+        38.86,
+        40.09
+      ],
+      "clip_sha256": "52c55a2346f46d52d0d8237146d1ca4e42b679eaf316c01387104e1f3d3435f6"
+    },
+    {
+      "id": 63,
+      "media": "a10",
+      "example": 187,
+      "page": 8,
+      "start_s": 47,
+      "end_s": 51,
+      "ar": "غدًا",
+      "en": "tomorrow",
+      "concept": null,
+      "clip": [
+        48.23,
+        49.4
+      ],
+      "clip_sha256": "3c27bdf44ef90f61feb379d3879f05a3c74e008a80d4596088e9fb99a8a8efca"
+    },
+    {
+      "id": 64,
+      "media": "a10",
+      "example": 188,
+      "page": 8,
+      "start_s": 67,
+      "end_s": 71,
+      "ar": "أمس",
+      "en": "yesterday",
+      "concept": null,
+      "clip": [
+        68.6,
+        69.9
+      ],
+      "clip_sha256": "a0988758eacfc01011020c56ef18b98de020e4409b37fb1aa3f7a407f84f0276"
+    },
+    {
+      "id": 65,
+      "media": "a11",
+      "example": 197,
+      "page": 8,
+      "start_s": 18,
+      "end_s": 22,
+      "ar": "ملح",
+      "en": "salt",
+      "concept": null,
+      "clip": [
+        19.68,
+        20.67
+      ],
+      "clip_sha256": "44c430ef55eb9b7c2cd2488130410b32b76f39a3205b7eafa5cd1f30b23b7b7e"
+    },
+    {
+      "id": 66,
+      "media": "a11",
+      "example": 198,
+      "page": 8,
+      "start_s": 30,
+      "end_s": 35,
+      "ar": "مالح جدًا",
+      "en": "very salty",
+      "concept": null,
+      "clip": [
+        31.99,
+        33.45
+      ],
+      "clip_sha256": "4a480dd475afb5b21f4614b35e5885e0d5e3e8d9dff97f6d5b5051a51b1ffc6a"
+    },
+    {
+      "id": 67,
+      "media": "a12",
+      "example": 217,
+      "page": 9,
+      "start_s": 12,
+      "end_s": 17,
+      "ar": "أهلًا بالجميع",
+      "en": "hello, everyone",
+      "concept": null,
+      "clip": [
+        13.71,
+        15.86
+      ],
+      "clip_sha256": "716c832abc46e37355fc88d58e7983d88c902ae9941da1ece29a66a1bfe8a4bc"
+    },
+    {
+      "id": 68,
+      "media": "a12",
+      "example": 220,
+      "page": 9,
+      "start_s": 21,
+      "end_s": 26,
+      "ar": "أنا من أوشوماتو",
+      "en": "I come from Oshomato",
+      "concept": null,
+      "clip": [
+        22.84,
+        24.52
+      ],
+      "clip_sha256": "cb8d7c591af651fc22b6d75f65616a892ce744cdb65f070d823d13b1608f4369"
+    },
+    {
+      "id": 69,
+      "media": "a12",
+      "example": 221,
+      "page": 9,
+      "start_s": 24,
+      "end_s": 29,
+      "ar": "أوشوماتو في منطقة سكوت",
+      "en": "Oshomato is in the Sukod region",
+      "concept": null,
+      "clip": [
+        25.54,
+        27.58
+      ],
+      "clip_sha256": "7661d6eb9c02908ad9174ae4da6d9f4c6a68c399b3ac107323e0442e13d3c2e1"
+    },
+    {
+      "id": 70,
+      "media": "a13",
+      "example": 217,
+      "page": 9,
+      "start_s": 41,
+      "end_s": 46,
+      "ar": "أهلًا بالجميع",
+      "en": "hello, everyone",
+      "concept": null,
+      "clip": [
+        42.35,
+        44.82
+      ],
+      "clip_sha256": "8801703e585364d442844d3e86ddbef9de0a9190cfe3c81c458d5ee908f4101c"
+    },
+    {
+      "id": 71,
+      "media": "a14",
+      "example": 252,
+      "page": 12,
+      "start_s": 62,
+      "end_s": 69,
+      "ar": "شبكة الصيد لا تصدّ الريح",
+      "en": "A fishing net cannot stop the wind",
+      "concept": null,
+      "clip": [
+        63.98,
+        67.1
+      ],
+      "clip_sha256": "010f5d449161f535dc7a4e30f0cdf7f8dd1fa0b99ebe2f30d8e589d5bb8ccbfc"
+    },
+    {
+      "id": 72,
+      "media": "a15",
+      "example": 257,
+      "page": 12,
+      "start_s": 47,
+      "end_s": 57,
+      "ar": "من يسير في الطريق المستقيم لا يصيبه الشوك",
+      "en": "Thorns spare those who take the straight path",
+      "concept": null,
+      "clip": [
+        48.36,
+        55.14
+      ],
+      "clip_sha256": "9e19c16a1f787525cdcf296f3ca48a78449fc01363e14d5ad41ef9979d5797b5"
     }
   ]
 }

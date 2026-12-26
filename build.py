@@ -39,6 +39,22 @@ def payload():
     return db
 
 
+def clip_table(db):
+    # Only the locations and byte offsets are bundled, never the voice data.
+    sources = {m['id']: m for m in db['media'] if m['kind'] == 'WAV'}
+    for q in db['cues']:
+        m = sources[q['media']]
+        fmt = m['pcm']
+        start, end = q['clip']
+        assert q['start_s'] <= start < end <= q['end_s']
+        assert 0.35 <= end-start <= 8 and len(q['clip_sha256']) == 64
+        assert fmt['channels'] in (1, 2) and fmt['rate'] == 44100
+        assert m['url'].startswith('https://alma.nyc3.cdn.digitaloceanspaces.com/assets/uploads/')
+        a, b = [fmt['offset'] + round(t * fmt['rate']) * fmt['channels'] * 2 for t in (start, end)]
+        assert 0 < a < b <= m['bytes']
+        yield f"{q['id']}\t{a}\t{b-1}\t{m['bytes']}\t{m['url']}\n"
+
+
 def build():
     db = payload()
     page = read('template.html')
@@ -54,6 +70,7 @@ def build():
         assert marker in page, marker
         page = page.replace(marker, value)
     (ROOT/'build').mkdir(exist_ok=True)
+    (ROOT/'build/clips.tsv').write_text(''.join(clip_table(db)), encoding='utf-8')
     (ROOT/'build/index.html').write_text(page, encoding='utf-8')
     print("Sankh", len(db['terms']), "concepts,", sum(len(t['forms']) for t in db['terms']), "attestations")
 
