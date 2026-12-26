@@ -21,6 +21,9 @@ def data(name):
 def payload():
     db = {**data("dictionary"), **data("listening"), **data("references"),
           "proverbs": data("proverbs"), "ui": data("locales")}
+    db["packLabels"] = data("pack-labels")
+    assert db["packLabels"].keys() == db["ui"].keys()
+    assert all(v.keys() == db["packLabels"]["en"].keys() and all(v.values()) for v in db["packLabels"].values())
     assert len(db["ui"]) == 12
     for loc in db["ui"].values():
         assert set(loc) == set(db["ui"]["en"]) and all(loc.values())
@@ -104,7 +107,7 @@ def build(audio=None, assets=None):
         "__LOGO__": "data:image/png;base64," + logo,
         "<!--STYLE-->": "<style>" + css + "</style>",
         "<!--DEDICATION-->": html.escape(read("DEDICATION.txt").strip()),
-        "<!--SCRIPTS-->": speech + "<script>" + read("app.js") + "\n" + read("journey.js") + "</script>",
+        "<!--SCRIPTS-->": speech + "<script>" + read("app.js") + "\n" + read("updates.js") + "\n" + read("journey.js") + "</script>",
         "__DATA__": json.dumps(db, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     }
     for marker, value in blocks.items():

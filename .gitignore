@@ -14,3 +14,5 @@ private-nobiin/
 .env
 __pycache__/
 .DS_Store
+
+Sankh_*_Private.json

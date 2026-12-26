@@ -6,7 +6,11 @@ A nonprofit, open-source Nubian dictionary and learning app for Android and the 
 
 **سانخ** مشروع غير ربحي لتعلّم اللغات النوبية والمساهمة في حفظها. جرّب البحث عن «ماء» أو «يد»، وافتح بطاقة الكلمة لمقارنة الصيغ والتعرّف على مصدر كل صيغة. نرحّب بمراجعات أهل النوبة من كل المناطق.
 
-## What is in version 0.3.1
+## What is in version 0.4.0
+
+من القائمة اختار **تحديث الكلمات والصوتيات**. افحص التحديثات من المشروع أو استورد ملفًا موثوقًا من جهاز تاني. كل حزمة ليها إصدار مستقل، والتقدّم والمحفوظات على جهازك.
+
+**Menu → Word and audio updates** supports independent static snapshots for the dictionary and audio. Check manually or enable a daily index check at launch. Choose what to install. Import trusted JSON files offline, revert one version or restore bundled content. The initial [words pack](sankh-words.json) expands search aliases. The public audio channel is empty until cleared recordings are available. See the [content guide](CONTENT.md) for pack preparation, privacy, limits and distribution.
 
 ![Arabic screens showing the Nobiin teacher, first vocabulary card and journey](preview.png)
 
@@ -46,7 +50,7 @@ Without a speech pack, the Android player asks the source for just the required 
 
 ## Optional offline audio
 
-Version 0.3.1 supports a separate local pack of 72 short pronunciation examples plus their 72 longer contexts. When built with this pack, lessons, the teacher, dictionary examples, listening questions and context playback use the local MP3 files without network fallback. Full archive sessions, external videos and source links are separate. No voice files are included in this repository, and the code license does not grant rights to any recordings.
+Since version 0.3.1, the app supports a separate local pack of 72 short pronunciation examples plus their 72 longer contexts. When built with this pack, lessons, the teacher, dictionary examples, listening questions and context playback use the local MP3 files without network fallback. Full archive sessions, external videos and source links are separate. No voice files are included in this repository, and the code license does not grant rights to any recordings.
 
 Use only audio you are entitled to use. Keep the pack and any private builds outside the public source tree. The build never downloads recordings. To build with a local pack, set the path to the directory containing its MP3 files and index.
 
@@ -56,7 +60,7 @@ python3 build.py --audio "$SANKH_AUDIO_DIR"
 SANKH_PREVIEW=1 bash build_android.sh
 ```
 
-The results are `build/offline.html` and `build/Sankh_0.3.1_Offline.apk`. The HTML contains inline audio. Android loads individual files from the APK when tapped. The pack directory contains `voice-001.mp3` through `voice-072.mp3`, `context-001.mp3` through `context-072.mp3` and `index.json`. The index lists one row per cue with its integer `id`, `from`, `to`, `context_from`, `context_to`, `pcm_sha256` of the original short excerpt, and `voice_sha256` and `context_sha256` of the two encoded files. Times are in seconds. Incomplete packs and hash mismatches fail the build.
+The results are `build/offline.html` and `build/Sankh_0.4.0_Offline.apk`. The HTML contains inline audio. Android loads individual files from the APK when tapped. The pack directory contains `voice-001.mp3` through `voice-072.mp3`, `context-001.mp3` through `context-072.mp3` and `index.json`. The index lists one row per cue with its integer `id`, `from`, `to`, `context_from`, `context_to`, `pcm_sha256` of the original short excerpt, and `voice_sha256` and `context_sha256` of the two encoded files. Times are in seconds. Incomplete packs and hash mismatches fail the build.
 
 ## Run offline
 
@@ -71,13 +75,13 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 bash build_android.sh
 ```
 
-The script creates `build/Sankh_0.3.1_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. To install a parallel preview with a different signing key, run `SANKH_PREVIEW=1 bash build_android.sh` for a separate package ending in `.preview`. The store texts in `store-listing.json` are drafts.
+The script creates `build/Sankh_0.4.0_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. To install a parallel preview with a different signing key, run `SANKH_PREVIEW=1 bash build_android.sh` for a separate package ending in `.preview`. The store texts in `store-listing.json` are drafts.
 
 ## Privacy and contributions
 
 Search and practice work without an account or central database. Preferences, saved word IDs, stars, errors and lesson progress stay in local storage. Clearing app data removes them. This app includes no analytics or ads. Files are selected explicitly and read locally. When you request an external source, lesson, archive or corpus, that provider receives a normal network request, including your IP address. External services may change or disappear.
 
-Choose **ساهم / Contribute** and prepare a JSON suggestion. You decide whether to copy it into a GitHub issue. Nothing is submitted automatically. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Accepted edits ship with future releases.
+Choose **ساهم / Contribute** and prepare a JSON suggestion. You decide whether to copy it into a GitHub issue. Nothing is submitted automatically. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Reviewed changes can ship as separate data packs. Checking for new content contacts GitHub only on request or at launch if opted in. See [CONTENT.md](CONTENT.md).
 
 ## Attribution and licensing
 

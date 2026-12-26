@@ -12,6 +12,7 @@ def test(page):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda req: requests.append(req.url) if req.url.startswith("http") else None)
     page.goto((Path(__file__).resolve().parent/'build/index.html').as_uri())
+    page.wait_for_selector("#begin")
     js = page.evaluate
     click = page.click
     assert js('ui==="ar" && tab===7 && document.dir==="rtl"')
@@ -61,6 +62,7 @@ def test(page):
         }''')
         assert js('document.querySelectorAll(".won").length===3')
     page.reload()
+    page.wait_for_selector('#begin')
     assert js('journey.done.length===8 && journey.stars===24 && journey.saved.length===1')
     click('#bookmarks')
     click('#extra article .pin')
@@ -96,9 +98,11 @@ def test(page):
     click('#menu')
     page.select_option('#ui', 'en')
     page.reload()
+    page.wait_for_selector('#begin')
     assert js('document.dir==="ltr" && ui==="en" && journey.stars>=72')
     js('localStorage.clear()')
     page.reload()
+    page.wait_for_selector('#begin')
     js('document.fonts.ready')
     for width in (320, 390, 1024):
         page.set_viewport_size({"width":width, "height":824})
@@ -106,7 +110,7 @@ def test(page):
           const errors=[];
           for(const code of Object.keys(D.ui)){
             go(7);setUI(code);
-            for(const n of [7,0,8,5,1,2,3,4,6,9,10,11,12,13]){
+            for(const n of [7,0,8,5,1,2,3,4,6,9,10,11,12,13,14]){
               go(n);
               if(document.documentElement.scrollWidth>innerWidth+1 || document.body.innerText.includes("undefined"))
                 errors.push([code,n,document.documentElement.scrollWidth]);
@@ -117,7 +121,7 @@ def test(page):
         assert not failures, (width, failures)
     assert not requests, requests
     assert not errors, errors
-    print("8 lessons, 12 matching boards, save/resume/review, 504 layout checks passed offline")
+    print("8 lessons, 12 matching boards, save/resume/review, 540 layout checks passed offline")
 
 
 if __name__ == "__main__":

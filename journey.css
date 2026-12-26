@@ -963,3 +963,87 @@ article .inline {
     system-ui,
     sans-serif;
 }
+
+/* Local content updates */
+.packs {
+  max-width: 625px;
+  margin-inline: auto;
+}
+.packActions,
+.formAudio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.packActions label {
+  flex-basis: 100%;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.packActions button {
+  white-space: normal;
+  flex: 1 1 122px;
+}
+.packRow .packActions {
+  margin-top: 14px;
+}
+.packRow p,
+.packReview p {
+  margin: 8px 0;
+}
+.packRow button.primary {
+  width: 100%;
+  margin-top: 12px;
+}
+.packReview {
+  background: var(--mint);
+  border-color: var(--jade);
+}
+.packReview details {
+  margin-bottom: 14px;
+}
+.packReview code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.formAudio {
+  margin-top: 6px;
+}
+#packState {
+  color: #076655;
+  font-weight: bold;
+  text-align: center;
+}
+.newPacks {
+  position: relative;
+}
+.newPacks::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ed9619;
+  box-shadow: 0 0 0 2px white;
+}
+.packs .box + .box {
+  margin-top: 15px;
+}
+.packs #packState {
+  margin-block: 14px;
+}
+.packs .packActions .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chip .sample {
+  max-width: 100%;
+  padding: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

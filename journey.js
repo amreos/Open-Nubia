@@ -123,7 +123,7 @@ try {
         k === "done"
           ? Number.isInteger(v) && v >= 0 && v < lessons.length
           : k === "saved"
-            ? terms.has(v)
+            ? Number.isSafeInteger(v) && v > 0
             : typeof v === "string" && /^(audio|[a-z]{3}):[0-9]+$/.test(v),
       );
   for (const k of ["stars", "index", "step", "teacher"])
@@ -199,20 +199,27 @@ function chromeUI(n) {
   $("ui").setAttribute("aria-label", T.chooseLang);
   headButton("dismiss", T.close, glyph("close"));
   $("ded").innerHTML = glyph("heart") + e(T.letter);
-  $("about").textContent = "Sankh 0.3.1 · Open Nubia";
-  $("links").innerHTML = [1, 2, 3, 6, 4]
-    .map(
-      (id, i) =>
-        '<button onclick="go(' +
-        id +
-        ')">' +
-        glyph(["headset", "book", "search", "write", "info"][i]) +
-        e(T.tabs[id]) +
-        glyph("arrow") +
-        "</button>",
-    )
-    .join("");
-  const active = [7, 10, 11, 12].includes(n)
+  $("about").textContent = "Sankh 0.4.0 · Open Nubia";
+  $("links").innerHTML =
+    '<button id="packsLink" onclick="go(14)">' +
+    glyph("reset") +
+    e(D.packLabels[ui].title) +
+    glyph("arrow") +
+    "</button>" +
+    [1, 2, 3, 6, 4]
+      .map(
+        (id, i) =>
+          '<button onclick="go(' +
+          id +
+          ')">' +
+          glyph(["headset", "book", "search", "write", "info"][i]) +
+          e(T.tabs[id]) +
+          glyph("arrow") +
+          "</button>",
+      )
+      .join("");
+  updates.notify();
+  const active = [7, 10, 11, 12, 14].includes(n)
     ? 7
     : [1, 8].includes(n)
       ? 8
@@ -240,7 +247,7 @@ function chromeUI(n) {
         "</span></button>",
     )
     .join("");
-  $("trail").innerHTML = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13].includes(n)
+  $("trail").innerHTML = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 14].includes(n)
     ? '<button class="backlink" onclick="backPage()">' +
       glyph("back") +
       e(T.back) +
@@ -456,10 +463,11 @@ function homePage() {
     "</div></div>";
 }
 function savedPage() {
+  const visible = journey.saved.filter((id) => terms.has(id));
   $("extra").innerHTML =
-    section(T.saved, ar(journey.saved.length)) +
-    (journey.saved.length
-      ? journey.saved
+    section(T.saved, ar(visible.length)) +
+    (visible.length
+      ? visible
           .map((id) => word({ ...vocab(id), show: vocab(id).forms }))
           .join("")
       : '<div class="box center">' +
@@ -520,7 +528,7 @@ async function playSample(button, id, speed) {
   haltSample();
   if (same) return;
   $("close").click();
-  const cue = D.cues.find((q) => q.id === id),
+  const cue = id < 0 ? { id } : D.cues.find((q) => q.id === id),
     media = M[cue.media];
   const audio = new Audio(),
     ctrl = new AbortController();
@@ -564,7 +572,12 @@ async function playSample(button, id, speed) {
       return;
     }
     blob = url;
-    const [from, to] = url ? [0, cue.clip[1] - cue.clip[0]] : cue.clip;
+    const complete = id < 0 || updates.hasCue(cue);
+    const [from, to] = complete
+      ? [0, Infinity]
+      : url
+        ? [0, cue.clip[1] - cue.clip[0]]
+        : cue.clip;
     audio.onended = stop;
     audio.onerror = fail;
     audio.onloadedmetadata = () => {
@@ -578,7 +591,7 @@ async function playSample(button, id, speed) {
           button.innerHTML = glyph("pause") + e(T.close);
           audio.onpause = stop;
           check = setInterval(() => {
-            if (!D.speech && audio.currentTime >= to) stop();
+            if (!complete && audio.currentTime >= to) stop();
           }, 15);
         })
         .catch(fail);
@@ -699,7 +712,7 @@ function lessonPage(i) {
     const id = list[j],
       t = vocab(id),
       f = formOf(id),
-      c = spoken(id);
+      c = updates.hasForm(f) ? { id: -f.id } : spoken(id);
     const testing = state.quiz;
     const current = testing ? j + 3 : j;
     journey.step = current;
@@ -1031,4 +1044,8 @@ let preferred = navigator.language.split("-")[0];
 try {
   preferred = localStorage.getItem("sankh-lang") || preferred;
 } catch {}
-setUI(preferred);
+// Restore packs before drawing learner content, even in airplane mode.
+updates.restore().finally(() => {
+  setUI(preferred);
+  updates.daily();
+});

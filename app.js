@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const $ = (id) => document.getElementById(id);
 const D = JSON.parse($("payload").textContent),
-  S = D.sources,
   M = Object.fromEntries(D.media.map((m) => [m.id, m]));
+let S = D.sources;
 const nile = ["fia", "xnz", "dgl"];
 const trackCount = Object.fromEntries(
   Object.keys(D.labels).map((k) => [
@@ -135,6 +135,7 @@ function go(n, param) {
   if (n === 11) return savedPage();
   if (n === 12) return statsPage();
   if (n === 13) return reviewWords();
+  if (n === 14) return updates.renderPacks();
   if (n === 5) {
     practiceHome(param);
     return;
@@ -253,7 +254,14 @@ function word(t) {
     langs[code] +
     "</small>" +
     uniq(t.show.filter((x) => x.language === code).map((x) => x.form))
-      .map((form) => '<span class="lex">' + e(form) + "</span>")
+      .map((form) => {
+        const f = t.show.find(
+          (x) => x.language === code && x.form === form && updates.hasForm(x),
+        );
+        return f
+          ? sampleBtn({ id: -f.id }, false, form)
+          : '<span class="lex">' + e(form) + "</span>";
+      })
       .join("") +
     "</div>";
   const panels = (cc) =>
@@ -274,6 +282,7 @@ function word(t) {
         (f.loan ? " · " + T.loan : "") +
         " " +
         e(f.note) +
+        updates.formButton(f) +
         "</div>",
     )
     .join("");
@@ -716,7 +725,7 @@ async function stream(id, start, end, label, cue) {
   let m = M[id],
     token = ++session;
   player.pause();
-  const bundled = cue && D.speech;
+  const bundled = cue && updates.hasCue(cue);
   releaseContext();
   player.onloadedmetadata =
     player.ontimeupdate =
@@ -804,17 +813,17 @@ function shuffle(items) {
   }
   return out;
 }
-function quizPool(code) {
+function quizPool(code, list = D.terms) {
   // Avoid ambiguous forms, qualified senses and harder ASJP symbols in beginner quizzes.
   const seen = new Map();
-  for (const t of D.terms)
+  for (const t of list)
     for (const f of t.forms) {
       if (f.language !== code) continue;
       const k = norm(f.form);
       if (!seen.has(k)) seen.set(k, new Set());
       seen.get(k).add(t.id);
     }
-  return D.terms
+  return list
     .map((t) => ({
       t,
       f: t.forms.find(
@@ -931,7 +940,7 @@ function practiceHome(code = "fia") {
 }
 const chosenAudio = (offline) =>
   D.cues.filter(
-    (q) => q.clip && (D.speech || !offline || localFiles.has(q.media)),
+    (q) => q.clip && (updates.hasCue(q) || !offline || localFiles.has(q.media)),
   );
 // Alternatives and near-identical glosses should never compete as answers.
 const meaningKey = (q) =>
@@ -982,6 +991,8 @@ function audioChoices(q) {
 const packaged = location.origin === "https://appassets.androidplatform.net";
 // The optional local pack is complete or the build fails. Never fall back to the network.
 async function builtInSpeech(q, kind, signal) {
+  const downloaded = updates.clip(q.id, kind);
+  if (downloaded) return downloaded;
   const tag = kind + "-" + String(q.id).padStart(3, "0");
   let bytes;
   if (D.speech === "assets" && packaged) {
@@ -1001,7 +1012,7 @@ async function builtInSpeech(q, kind, signal) {
 }
 // PCM inputs are 16-bit signed little endian. Only a single utterance is held in memory.
 async function clipURL(q, offline, signal) {
-  if (D.speech) return builtInSpeech(q, "voice", signal);
+  if (q.id < 0 || updates.hasCue(q)) return builtInSpeech(q, "voice", signal);
   const m = M[q.media],
     { channels, rate, offset } = m.pcm;
   const [a, b] = q.clip.map(
@@ -1220,7 +1231,7 @@ function listeningRound(questions, offline) {
               0,
               (element.currentTime - from) / (to - from),
             );
-            if (!D.speech && element.currentTime >= to) finish(true);
+            if (!updates.hasCue(q) && element.currentTime >= to) finish(true);
           }, 15);
         };
         const begin = () => {
@@ -1229,7 +1240,7 @@ function listeningRound(questions, offline) {
             finish(false);
             return;
           }
-          if (D.speech && Number.isFinite(element.duration))
+          if (updates.hasCue(q) && Number.isFinite(element.duration))
             to = element.duration;
           element.currentTime = from;
           element.playbackRate = speed;

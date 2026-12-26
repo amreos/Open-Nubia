@@ -11,3 +11,7 @@
 3. Discuss recordings before uploading. Obtain explicit permission to record, identify, publish and license the voice. Include only the attribution the speaker approved. A public video alone is insufficient authorization to rehost its audio.
 4. Keep proposals out of the released dictionary until checked. For a new variety or disputed form, seek a speaker familiar with it. Preserve alternate forms and regional distinctions. Record the source in references.json and the locator on the form.
 5. Run `python3 check.py`, update the expected coverage when data changes, then run `python3 build.py`. Check the Arabic and English layouts, dictionary results and a quiz. Keep test keys and generated packages out of source control.
+
+## Independent content releases
+
+See [CONTENT.md](CONTENT.md) to publish reviewed changes as separate, versioned word or audio packs. Do not include private study packs, raw consent forms or contact information in a commit.
