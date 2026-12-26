@@ -6,6 +6,11 @@ local.properties
 *.keystore
 *.pem
 *.wav
+*.mp3
+*.zip
+offline.html
+nobiin/
+private-nobiin/
 .env
 __pycache__/
 .DS_Store

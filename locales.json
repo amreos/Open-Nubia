@@ -122,7 +122,9 @@
       "الناس من حولنا",
       "أفعال يومية",
       "أجزاء الجسم"
-    ]
+    ],
+    "offline": "الصوت مدمج · يعمل بدون إنترنت",
+    "offlineNote": "النطق والأمثلة بصوتها الكامل جوّه التطبيق. لو هتفتح جلسة الأرشيف كاملة أو فيديو هتحتاج إنترنت، أو تختار ملف الجلسة من جهازك."
   },
   "en": {
     "name": "English",
@@ -247,7 +249,9 @@
       "People around us",
       "Everyday verbs",
       "Body parts"
-    ]
+    ],
+    "offline": "Audio included · Works offline",
+    "offlineNote": "Pronunciation and context clips work offline. Full sessions and videos use the web unless you open local session files."
   },
   "fr": {
     "name": "Français",
@@ -372,7 +376,9 @@
       "Notre entourage",
       "Verbes du quotidien",
       "Parties du corps"
-    ]
+    ],
+    "offline": "Audio inclus · Hors ligne",
+    "offlineNote": "Prononciation et extraits en contexte disponibles hors ligne. Les vidéos et séances complètes en ligne nécessitent une connexion."
   },
   "de": {
     "name": "Deutsch",
@@ -497,7 +503,9 @@
       "Die Menschen",
       "Alltagsverben",
       "Körperteile"
-    ]
+    ],
+    "offline": "Audio integriert · Offline verfügbar",
+    "offlineNote": "Aussprache und Hörbeispiele funktionieren offline. Für Online-Videos und vollständige Sitzungen im Archiv ist Internet nötig."
   },
   "es": {
     "name": "Español",
@@ -622,7 +630,9 @@
       "Nuestra gente",
       "Verbos cotidianos",
       "Partes del cuerpo"
-    ]
+    ],
+    "offline": "Audio incluido · Sin conexión",
+    "offlineNote": "La pronunciación y los ejemplos funcionan sin conexión. Las sesiones completas en línea y los vídeos requieren internet."
   },
   "it": {
     "name": "Italiano",
@@ -747,7 +757,9 @@
       "Le persone",
       "Verbi quotidiani",
       "Parti del corpo"
-    ]
+    ],
+    "offline": "Audio incluso · Disponibile offline",
+    "offlineNote": "Pronuncia ed esempi funzionano offline. Per video e sessioni complete online serve internet."
   },
   "pt": {
     "name": "Português",
@@ -872,7 +884,9 @@
       "As pessoas",
       "Verbos do dia a dia",
       "Partes do corpo"
-    ]
+    ],
+    "offline": "Áudio incluído · Funciona offline",
+    "offlineNote": "A pronúncia e os exemplos funcionam offline. As sessões completas online e os vídeos precisam de internet."
   },
   "tr": {
     "name": "Türkçe",
@@ -997,7 +1011,9 @@
       "İnsanlar",
       "Günlük fiiller",
       "Vücut bölümleri"
-    ]
+    ],
+    "offline": "Sesler dahil · Çevrimdışı",
+    "offlineNote": "Telaffuz ve örnekler çevrimdışı çalışır. Arşivdeki tam oturumlar ve videolar için internet gerekir."
   },
   "ru": {
     "name": "Русский",
@@ -1122,7 +1138,9 @@
       "Люди вокруг",
       "Глаголы на каждый день",
       "Части тела"
-    ]
+    ],
+    "offline": "Звук встроен · Доступно офлайн",
+    "offlineNote": "Произношение и примеры работают без сети. Для полных записей в архиве и видео нужен интернет."
   },
   "hi": {
     "name": "हिन्दी",
@@ -1247,7 +1265,9 @@
       "हमारे लोग",
       "रोज़मर्रा की क्रियाएँ",
       "शरीर के अंग"
-    ]
+    ],
+    "offline": "ऑडियो शामिल है · ऑफ़लाइन उपलब्ध",
+    "offlineNote": "उच्चारण और उदाहरण ऑफ़लाइन चलते हैं। ऑनलाइन सत्रों और वीडियो के लिए इंटरनेट चाहिए।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1372,7 +1392,9 @@
       "Orang sekitar",
       "Kata kerja sehari-hari",
       "Bagian tubuh"
-    ]
+    ],
+    "offline": "Audio disertakan · Bisa diputar luring",
+    "offlineNote": "Pelafalan dan contoh dapat diputar luring. Video dan sesi lengkap di arsip memerlukan internet."
   },
   "zh": {
     "name": "简体中文",
@@ -1497,6 +1519,8 @@
       "身边的人",
       "日常动词",
       "身体部位"
-    ]
+    ],
+    "offline": "内置音频 · 可离线播放",
+    "offlineNote": "发音和语境片段可离线播放。在线视频和完整的档案录音需要联网。"
   }
 }

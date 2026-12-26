@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Build the offline, single-file web app using only Python's standard library."""
 from pathlib import Path
+import argparse
 import base64
+import hashlib
 import html
 import json
 
@@ -41,7 +43,7 @@ def payload():
 
 
 def clip_table(db):
-    # Only the locations and byte offsets are bundled, never the voice data.
+    # Timed remote ranges are only used when there is no built-in audio pack.
     sources = {m['id']: m for m in db['media'] if m['kind'] == 'WAV'}
     for q in db['cues']:
         m = sources[q['media']]
@@ -56,8 +58,39 @@ def clip_table(db):
         yield f"{q['id']}\t{a}\t{b-1}\t{m['bytes']}\t{m['url']}\n"
 
 
-def build():
+def speech_pack(db, folder, assets):
+    """Optional externally supplied speech. Never fetch audio in a build."""
+    rows = json.loads((folder/'index.json').read_text(encoding='utf-8'))
+    cues = {q['id']: q for q in db['cues']}
+    if len(rows) != len(cues) or {r['id'] for r in rows} != set(cues):
+        raise ValueError('The pack must cover every cue exactly once')
+    db['speech'] = 'assets' if assets else 'inline'
+    if assets:
+        (assets/'nobiin').mkdir(parents=True, exist_ok=True)
+    embedded = []
+    for row in rows:
+        cue = cues[row['id']]
+        if row['pcm_sha256'] != cue['clip_sha256'] or (
+                row['from'], row['to'], row['context_from'], row['context_to']) != (
+                *cue['clip'], cue['start_s'], cue['end_s']):
+            raise ValueError(f"Audio index mismatch for cue {cue['id']}")
+        for kind in ('voice', 'context'):
+            tag = f"{kind}-{cue['id']:03d}"
+            raw = (folder/(tag+'.mp3')).read_bytes()
+            if not (1024 < len(raw) <= 1_500_000) or (
+                    hashlib.sha256(raw).hexdigest() != row[kind+'_sha256']):
+                raise ValueError(f'Invalid file for {tag}')
+            if assets:
+                (assets/'nobiin'/(tag+'.mp3')).write_bytes(raw)
+            else:
+                content = base64.b64encode(raw).decode('ascii')
+                embedded.append(f'<script type="audio/mpeg" id="{tag}">{content}</script>')
+    return '\n'.join(embedded)
+
+
+def build(audio=None, assets=None):
     db = payload()
+    speech = speech_pack(db, audio, assets) if audio else ''
     page = read('template.html')
     logo = base64.b64encode((ROOT/'logo.png').read_bytes()).decode()
     css = read("style.css") + "\n" + read("journey.css")
@@ -71,17 +104,25 @@ def build():
         "__LOGO__": "data:image/png;base64," + logo,
         "<!--STYLE-->": "<style>" + css + "</style>",
         "<!--DEDICATION-->": html.escape(read("DEDICATION.txt").strip()),
-        "<!--SCRIPTS-->": "<script>" + read("app.js") + "\n" + read("journey.js") + "</script>",
+        "<!--SCRIPTS-->": speech + "<script>" + read("app.js") + "\n" + read("journey.js") + "</script>",
         "__DATA__": json.dumps(db, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     }
     for marker, value in blocks.items():
         assert marker in page, marker
         page = page.replace(marker, value)
-    (ROOT/'build').mkdir(exist_ok=True)
-    (ROOT/'build/clips.tsv').write_text(''.join(clip_table(db)), encoding='utf-8')
-    (ROOT/'build/index.html').write_text(page, encoding='utf-8')
+    dest = assets or ROOT/'build'
+    dest.mkdir(parents=True, exist_ok=True)
+    if not audio:
+        (dest/'clips.tsv').write_text(''.join(clip_table(db)), encoding='utf-8')
+    filename = 'offline.html' if audio and not assets else 'index.html'
+    (dest/filename).write_text(page, encoding='utf-8')
+    print('Audio:', db.get('speech', 'external'))
     print("Sankh", len(db['terms']), "concepts,", sum(len(t['forms']) for t in db['terms']), "attestations")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--audio', type=Path, help='Local MP3 directory and verified index.json')
+    parser.add_argument('--assets', type=Path, help='Write a fresh Android assets directory')
+    args = parser.parse_args()
+    build(args.audio, args.assets)

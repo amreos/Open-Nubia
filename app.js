@@ -172,7 +172,10 @@ function go(n, param) {
   if (n === 1) {
     options("cat", T.all, { mark: T.clips, wav: T.sessions, video: T.lessons });
     $("intro").innerHTML =
-      title(T.tabs[n] + " · " + ar(D.cues.length) + " " + T.clips, T.stream) +
+      title(
+        T.tabs[n] + " · " + ar(D.cues.length) + " " + T.clips,
+        D.speech ? T.offlineNote : T.stream,
+      ) +
       '<button class="primary" onclick="go(5)">▶ ' +
       T.ear +
       "</button>" +
@@ -323,7 +326,7 @@ function mark(c) {
     badge(langs.fia + " · " + m.title, true) +
     "<small>" +
     bi(sec(c.start_s) + " – " + sec(c.end_s)) +
-    "</small></div><div>" +
+    '</small></div><div class="row">' +
     sampleBtn(c) +
     playbtn(c) +
     "</div><small>" +
@@ -699,24 +702,53 @@ async function chooseLocal() {
 const player = $("audio");
 let until = 0,
   session = 0;
+let contextURL = null;
+function releaseContext() {
+  if (contextURL) URL.revokeObjectURL(contextURL);
+  contextURL = null;
+}
 function playMark(id) {
   let x = D.cues.find((t) => t.id === id);
-  stream(x.media, x.start_s, x.end_s, gloss(x));
+  stream(x.media, x.start_s, x.end_s, gloss(x), x);
 }
-function stream(id, start, end, label) {
+async function stream(id, start, end, label, cue) {
   haltSample();
   let m = M[id],
     token = ++session;
   player.pause();
-  until = end;
+  const bundled = cue && D.speech;
+  releaseContext();
+  player.onloadedmetadata =
+    player.ontimeupdate =
+    player.onerror =
+    player.onplay =
+      null;
+  player.removeAttribute("src");
+  player.load();
+  until = bundled ? 0 : end;
   $("dock").hidden = false;
   $("orig").href = m.url + (start ? "#t=" + start : "");
-  $("playing").textContent = (label || m.title) + " · " + m.credit;
+  $("playing").textContent =
+    (label || m.title) + " · " + (cue?.credit || m.credit);
   let flag =
     (start ? sec(start) + " – " + sec(end) + "  |  " : "") +
     m.title +
-    (localWav[id] ? " · " + T.local : " · WAV");
+    (bundled ? " · " + T.offline : localWav[id] ? " · " + T.local : " · WAV");
   $("remark").textContent = T.loading + " " + flag;
+  if (bundled) {
+    try {
+      const url = await builtInSpeech(cue, "context");
+      if (token !== session) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      contextURL = url;
+      start = end = 0;
+    } catch {
+      if (token === session) $("remark").textContent = T.audioError;
+      return;
+    }
+  }
   player.onloadedmetadata = () => {
     if (token !== session) return;
     player.currentTime = start;
@@ -740,13 +772,14 @@ function stream(id, start, end, label) {
   player.onplay = () => {
     if (end && player.currentTime < end) until = end;
   };
-  player.src = localWav[id] || m.url;
+  player.src = contextURL || localWav[id] || m.url;
   player.load();
   if ($("dock").getBoundingClientRect().top > innerHeight)
     $("dock").scrollIntoView({ block: "nearest" });
 }
 $("close").onclick = () => {
   session++;
+  releaseContext();
   player.pause();
   player.removeAttribute("src");
   player.load();
@@ -817,11 +850,13 @@ function practiceHome(code = "fia") {
     T.start +
     "</button>" +
     '<p class="small" id="streamNote">' +
-    (ui === "ar"
-      ? packaged
-        ? "هنحمّل صوت كل سؤال بس من أرشيف النوبين."
-        : "تشغيل النطق من الأرشيف بيحتاج إنترنت وممكن يستهلك بيانات كتير."
-      : T.stream) +
+    (D.speech
+      ? "✓  " + e(T.offline)
+      : ui === "ar"
+        ? packaged
+          ? "هنحمّل صوت كل سؤال بس من أرشيف النوبين."
+          : "تشغيل النطق من الأرشيف بيحتاج إنترنت وممكن يستهلك بيانات كتير."
+        : T.stream) +
     "</p>" +
     '<details id="localPick"><summary>' +
     T.local +
@@ -870,9 +905,10 @@ function practiceHome(code = "fia") {
             " في الجولة";
     }
     if (!available.length) $("localPick").open = true;
-    $("streamNote").hidden = $("filesOnly").checked;
+    $("streamNote").hidden = !D.speech && $("filesOnly").checked;
+    $("localPick").hidden = $("localChoice").hidden = !!D.speech;
   };
-  $("filesOnly").checked = restrictAudio;
+  $("filesOnly").checked = !!D.speech || restrictAudio;
   $("filesOnly").onchange = () => {
     restrictAudio = $("filesOnly").checked;
     refreshSource();
@@ -882,7 +918,7 @@ function practiceHome(code = "fia") {
     button.disabled = true;
     await chooseLocal();
     if (button !== $("startListening")) return;
-    $("filesOnly").checked = restrictAudio;
+    $("filesOnly").checked = !!D.speech || restrictAudio;
     refreshSource();
   };
   $("startListening").onclick = () => {
@@ -894,7 +930,9 @@ function practiceHome(code = "fia") {
   refreshSource();
 }
 const chosenAudio = (offline) =>
-  D.cues.filter((q) => q.clip && (!offline || localFiles.has(q.media)));
+  D.cues.filter(
+    (q) => q.clip && (D.speech || !offline || localFiles.has(q.media)),
+  );
 // Alternatives and near-identical glosses should never compete as answers.
 const meaningKey = (q) =>
   ({ 3: 2, 14: 15, 27: 26, 41: 40, 67: 2, 70: 2 })[q.id] || q.id;
@@ -942,8 +980,28 @@ function audioChoices(q) {
   return shuffle([q, ...options.slice(0, 2)]);
 }
 const packaged = location.origin === "https://appassets.androidplatform.net";
+// The optional local pack is complete or the build fails. Never fall back to the network.
+async function builtInSpeech(q, kind, signal) {
+  const tag = kind + "-" + String(q.id).padStart(3, "0");
+  let bytes;
+  if (D.speech === "assets" && packaged) {
+    const response = await fetch("./nobiin/" + tag + ".mp3", {
+      credentials: "omit",
+      signal,
+    });
+    if (!response.ok) throw Error("missing asset");
+    bytes = await response.arrayBuffer();
+  } else if (D.speech === "inline") {
+    const binary = atob($(tag).textContent);
+    bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  } else throw Error("missing pack");
+  if (!bytes.byteLength) throw Error("empty asset");
+  return URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+}
 // PCM inputs are 16-bit signed little endian. Only a single utterance is held in memory.
 async function clipURL(q, offline, signal) {
+  if (D.speech) return builtInSpeech(q, "voice", signal);
   const m = M[q.media],
     { channels, rate, offset } = m.pcm;
   const [a, b] = q.clip.map(
@@ -1162,7 +1220,7 @@ function listeningRound(questions, offline) {
               0,
               (element.currentTime - from) / (to - from),
             );
-            if (element.currentTime >= to) finish(true);
+            if (!D.speech && element.currentTime >= to) finish(true);
           }, 15);
         };
         const begin = () => {
@@ -1171,6 +1229,8 @@ function listeningRound(questions, offline) {
             finish(false);
             return;
           }
+          if (D.speech && Number.isFinite(element.duration))
+            to = element.duration;
           element.currentTime = from;
           element.playbackRate = speed;
           element.play().catch(() => finish(false));

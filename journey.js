@@ -199,7 +199,7 @@ function chromeUI(n) {
   $("ui").setAttribute("aria-label", T.chooseLang);
   headButton("dismiss", T.close, glyph("close"));
   $("ded").innerHTML = glyph("heart") + e(T.letter);
-  $("about").textContent = "Sankh 0.3.0 · Open Nubia";
+  $("about").textContent = "Sankh 0.3.1 · Open Nubia";
   $("links").innerHTML = [1, 2, 3, 6, 4]
     .map(
       (id, i) =>
@@ -578,7 +578,7 @@ async function playSample(button, id, speed) {
           button.innerHTML = glyph("pause") + e(T.close);
           audio.onpause = stop;
           check = setInterval(() => {
-            if (audio.currentTime >= to) stop();
+            if (!D.speech && audio.currentTime >= to) stop();
           }, 15);
         })
         .catch(fail);
@@ -648,7 +648,7 @@ function teacherPage(pos = journey.teacher) {
     action("go(8," + (pos + 1) + ")", T.next) +
     "</div></div>" +
     '<p class="small netnote">' +
-    e(T.stream) +
+    e(D.speech ? T.offlineNote : T.stream) +
     "</p>" +
     rowItem("go(5)", "headset", T.ear, T.test, "", 0) +
     rowItem(

@@ -11,12 +11,17 @@ if [[ ! -f "$platform" || ! -x "$bt/aapt2" ]]; then
   echo 'Install Android SDK platform 36 and build-tools 36.0.0 and set ANDROID_HOME.' >&2
   exit 1
 fi
-python3 build.py
+mkdir -p "$root/build"
 work=$(mktemp -d "$root/build/android.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work"/{classes,dex,assets,res/drawable-nodpi}
-cp build/index.html "$work/assets/index.html"
-cp build/clips.tsv "$work/assets/clips.tsv"
+audio_args=()
+flavor=Test
+if [[ -n "${SANKH_AUDIO_DIR:-}" ]]; then
+  audio_args=(--audio "$SANKH_AUDIO_DIR")
+  flavor=Offline
+fi
+python3 build.py --assets "$work/assets" "${audio_args[@]}"
 cp logo.png "$work/res/drawable-nodpi/logo.png"
 "$bt/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
 cp AndroidManifest.xml "$work/AndroidManifest.xml"
@@ -45,7 +50,7 @@ if [[ ! -f "$key" ]]; then
     -storepass android -keypass android -alias androiddebugkey -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Sankh Debug")
 fi
-out="$root/build/Sankh_0.3.0_Test.apk"
+out="$root/build/Sankh_0.3.1_$flavor.apk"
 "$bt/apksigner" sign --ks "$key" --ks-key-alias androiddebugkey --ks-pass pass:android \
   --key-pass pass:android --out "$out" "$work/aligned.apk"
 "$bt/apksigner" verify --verbose "$out"

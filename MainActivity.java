@@ -18,6 +18,7 @@ import java.util.ArrayList;
 public final class MainActivity extends Activity {
     private static final String PAGE = "https://appassets.androidplatform.net/sankh/index.html";
     private static final String CLIP_PATH = "https://appassets.androidplatform.net/sankh/clip/";
+    private static final String SPEECH_PATH = "https://appassets.androidplatform.net/sankh/nobiin/";
     private static final int PICK_FILE = 101;
     private ValueCallback<Uri[]> pending;
     private WebView browser;
@@ -46,6 +47,17 @@ public final class MainActivity extends Activity {
         browser.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest req) {
                 String address = req.getUrl().toString();
+                if (address.startsWith(SPEECH_PATH)) {
+                    String name = address.substring(SPEECH_PATH.length());
+                    try {
+                        if (!name.matches("(voice|context)-[0-9]{3}[.]mp3")) throw new IOException();
+                        return new WebResourceResponse("audio/mpeg", null, getAssets().open("nobiin/" + name));
+                    } catch (IOException missing) {
+                        // Do not make a remote request if a packaged recording is missing.
+                        return new WebResourceResponse("text/plain", "UTF-8", 404, "Unavailable", null,
+                                new ByteArrayInputStream(new byte[0]));
+                    }
+                }
                 if (address.startsWith(CLIP_PATH)) {
                     try {
                         byte[] data = loadClip(address.substring(CLIP_PATH.length()));
