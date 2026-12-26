@@ -19,7 +19,13 @@ cp build/index.html "$work/assets/index.html"
 cp build/clips.tsv "$work/assets/clips.tsv"
 cp logo.png "$work/res/drawable-nodpi/logo.png"
 "$bt/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
-"$bt/aapt2" link -o "$work/base.apk" -I "$platform" --manifest AndroidManifest.xml \
+cp AndroidManifest.xml "$work/AndroidManifest.xml"
+variant=()
+if [[ "${SANKH_PREVIEW:-0}" == 1 ]]; then
+  sed -i 's/android:label="Sankh"/android:label="Sankh Preview"/' "$work/AndroidManifest.xml"
+  variant=(--rename-manifest-package com.atumss.sankh.nubian.dictionary.preview)
+fi
+"$bt/aapt2" link "${variant[@]}" -o "$work/base.apk" -I "$platform" --manifest "$work/AndroidManifest.xml" \
   -A "$work/assets" "$work/resources.zip"
 if command -v javac >/dev/null 2>&1; then
   compiler=(javac)
@@ -39,7 +45,7 @@ if [[ ! -f "$key" ]]; then
     -storepass android -keypass android -alias androiddebugkey -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Sankh Debug")
 fi
-out="$root/build/Sankh_0.2.0_Test.apk"
+out="$root/build/Sankh_0.3.0_Test.apk"
 "$bt/apksigner" sign --ks "$key" --ks-key-alias androiddebugkey --ks-pass pass:android \
   --key-pass pass:android --out "$out" "$work/aligned.apk"
 "$bt/apksigner" verify --verbose "$out"

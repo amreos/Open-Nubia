@@ -24,7 +24,7 @@ const L = (url, s) =>
     '" rel="noopener noreferrer" target="_blank">' +
     e(s) +
     " ↗</a>",
-  ar = (n) => (+n).toLocaleString(ui),
+  ar = (n) => (+n).toLocaleString(ui === "ar" ? "ar-EG-u-nu-arab" : ui),
   sec = (s) => Math.floor(s / 60) + ":" + ("0" + Math.floor(s % 60)).slice(-2),
   bi = (x) => '<bdi dir="auto">' + e(x) + "</bdi>";
 const norm = (x) =>
@@ -51,7 +51,7 @@ const uniq = (a) => [...new Set(a)],
   badge = (s, t = false) =>
     '<span class="pill ' + (t ? "teal" : "") + '">' + e(s) + "</span>";
 const localWav = {};
-let tab = 0,
+let tab = 7,
   max = 18,
   full = null,
   cache = "",
@@ -76,14 +76,6 @@ function setUI(code) {
   document.documentElement.dir = ui === "ar" ? "rtl" : "ltr";
   $("q").dir = "auto";
   $("ui").value = ui;
-  $("ded").textContent = T.letter;
-  $("tag").textContent = T.tag;
-  $("tracks").textContent =
-    nile.map((k) => langs[k]).join(" · ") +
-    (ui === "ar" ? " و" : "  +") +
-    ar(Object.keys(langs).length - 3) +
-    (ui === "ar" ? " مسارات أخرى" : "");
-  $("sources").textContent = T.tabs[4];
   $("orig").textContent = T.original + " ↗";
   for (let [key, label] of Object.entries({
     nav: T.tag,
@@ -97,10 +89,6 @@ function setUI(code) {
   $("close").click();
   go(tab);
 }
-$("ded").onclick = () => {
-  $("letter").hidden = !$("letter").hidden;
-  $("ded").setAttribute("aria-expanded", String(!$("letter").hidden));
-};
 $("ui").innerHTML = opts(
   Object.fromEntries(Object.entries(D.ui).map(([k, v]) => [k, v.name])),
 );
@@ -110,9 +98,15 @@ $("ui").onchange = () => {
     localStorage.setItem("sankh-lang", ui);
   } catch {}
 };
-function go(n) {
+let originTab = null;
+function go(n, param) {
+  originTab = null;
   endPractice();
-  if (n === 5) $("close").click();
+  haltSample();
+  closeMenu();
+  $("close").click();
+  if (n === 10 && param === undefined) param = journey.index;
+  window.scrollTo(0, 0);
   tab = n;
   max = 18;
   for (const id of ["extra", "intro", "list", "statline", "filters"])
@@ -133,20 +127,16 @@ function go(n) {
       "",
       "",
     ][n];
-  $("nav").innerHTML = [0, 5, 1, 2, 6, 3]
-    .map(
-      (i) =>
-        "<button " +
-        (n === i ? 'class="on" aria-current="page"' : "") +
-        ' onclick="go(' +
-        i +
-        ')">' +
-        T.tabs[i] +
-        "</button>",
-    )
-    .join("");
+  chromeUI(n);
+  if (n === 7) return homePage();
+  if (n === 8) return teacherPage(param);
+  if (n === 9) return matchPage(param);
+  if (n === 10) return lessonPage(param);
+  if (n === 11) return savedPage();
+  if (n === 12) return statsPage();
+  if (n === 13) return reviewWords();
   if (n === 5) {
-    practiceHome();
+    practiceHome(param);
     return;
   }
   if (n === 6) {
@@ -236,6 +226,7 @@ function go(n) {
 }
 function refresh() {
   max = 18;
+  haltSample();
   render();
 }
 function playbtn(c) {
@@ -250,7 +241,7 @@ function playbtn(c) {
   );
 }
 function word(t) {
-  const sel = $("lang").value;
+  const sel = tab === 0 ? $("lang").value : "";
   const codes = Object.keys(langs).filter((k) =>
     t.show.some((x) => x.language === k),
   );
@@ -292,7 +283,10 @@ function word(t) {
     " <small>" +
     bi(other(t)) +
     "</small></h3>" +
+    '<div class="inline">' +
     badge(catLabel(t.category)) +
+    pin(t.id) +
+    "</div>" +
     "</div>" +
     panels(codes.slice(0, 3)) +
     (codes.length > 3
@@ -308,7 +302,9 @@ function word(t) {
       ? '<div class="btns"><small>' +
         langs.fia +
         "</small>" +
-        marks.map(playbtn).join("") +
+        marks
+          .map((q) => sampleBtn(q, false, marks.length > 1 ? gloss(q) : null))
+          .join("") +
         "</div>"
       : "") +
     "<details><summary>" +
@@ -328,6 +324,7 @@ function mark(c) {
     "<small>" +
     bi(sec(c.start_s) + " – " + sec(c.end_s)) +
     "</small></div><div>" +
+    sampleBtn(c) +
     playbtn(c) +
     "</div><small>" +
     bi(other(c)) +
@@ -692,6 +689,7 @@ async function chooseLocal() {
       if (localWav[m.id]) URL.revokeObjectURL(localWav[m.id]);
       localWav[m.id] = URL.createObjectURL(f);
       localFiles.set(m.id, f);
+      restrictAudio = true;
     }
     wavMsg(bad ? T.mismatch + " · " + ar(bad) : "✓");
   } catch (err) {
@@ -706,6 +704,7 @@ function playMark(id) {
   stream(x.media, x.start_s, x.end_s, gloss(x));
 }
 function stream(id, start, end, label) {
+  haltSample();
   let m = M[id],
     token = ++session;
   player.pause();
@@ -797,6 +796,7 @@ function quizPool(code) {
 }
 // Listening practice. Keep individual utterances separate from the archive's longer contexts.
 const localFiles = new Map();
+let restrictAudio = false;
 let disposeRound = () => {};
 function endPractice() {
   disposeRound();
@@ -804,7 +804,10 @@ function endPractice() {
 }
 function practiceHome(code = "fia") {
   endPractice();
+  haltSample();
+  window.scrollTo(0, 0);
   $("extra").innerHTML =
+    gameLinks() +
     '<section class="box listenCard"><div class="row between">' +
     badge(langs.fia, true) +
     '<small dir="ltr">ALMA · Nobiin</small></div><h2>' +
@@ -869,14 +872,17 @@ function practiceHome(code = "fia") {
     if (!available.length) $("localPick").open = true;
     $("streamNote").hidden = $("filesOnly").checked;
   };
-  $("filesOnly").checked = localFiles.size > 0;
-  $("filesOnly").onchange = refreshSource;
+  $("filesOnly").checked = restrictAudio;
+  $("filesOnly").onchange = () => {
+    restrictAudio = $("filesOnly").checked;
+    refreshSource();
+  };
   $("waves").onchange = async () => {
     const button = $("startListening");
     button.disabled = true;
     await chooseLocal();
     if (button !== $("startListening")) return;
-    $("filesOnly").checked = true;
+    $("filesOnly").checked = restrictAudio;
     refreshSource();
   };
   $("startListening").onclick = () => {
@@ -985,6 +991,7 @@ async function clipURL(q, offline, signal) {
   );
 }
 function listeningRound(questions, offline) {
+  window.scrollTo(0, 0);
   let index = 0,
     score = 0,
     attempts = 0;
@@ -1013,7 +1020,7 @@ function listeningRound(questions, offline) {
             "</button>"
           : "") +
         "</div></section>";
-      $("again").onclick = () => practiceHome();
+      $("again").onclick = () => (tab === 13 ? reviewWords() : practiceHome());
       if ($("review"))
         $("review").onclick = () => listeningRound(shuffle(missed), offline);
       return;
@@ -1180,7 +1187,11 @@ function listeningRound(questions, offline) {
     }
     $("listen").onclick = () => play(1);
     $("slow").onclick = () => play(0.75);
-    $("stop").onclick = () => practiceHome();
+    $("stop").onclick = () => {
+      endPractice();
+      if (tab === 13) reviewWords();
+      else practiceHome();
+    };
     $("skip").onclick = $("next").onclick = () => {
       index++;
       next();
@@ -1191,6 +1202,7 @@ function listeningRound(questions, offline) {
         answered = true;
         attempts++;
         const yes = Number(b.dataset.id) === q.id;
+        recordAnswer("audio", q.id, yes);
         if (yes) score++;
         else {
           b.classList.add("wrong");
@@ -1217,6 +1229,7 @@ function listeningRound(questions, offline) {
 }
 
 function practice(code) {
+  window.scrollTo(0, 0);
   const pool = quizPool(code),
     questions = shuffle(pool).slice(0, 5);
   let i = 0,
@@ -1273,6 +1286,7 @@ function practice(code) {
     for (const b of buttons)
       b.onclick = () => {
         const yes = Number(b.dataset.id) === t.id;
+        recordAnswer(code, t.id, yes);
         score += Number(yes);
         for (const opt of buttons) {
           opt.disabled = true;
@@ -1366,8 +1380,3 @@ function contribute() {
     }
   };
 }
-let preferred = navigator.language.split("-")[0];
-try {
-  preferred = localStorage.getItem("sankh-lang") || preferred;
-} catch {}
-setUI(preferred);

@@ -92,6 +92,13 @@ public final class MainActivity extends Activity {
             }
         });
         browser.loadUrl(PAGE);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override public void onBackInvoked() { navigateBack(); }
+                    });
+        }
     }
 
     // A page can only request a numeric cue from the packaged, fixed archive index.
@@ -152,8 +159,18 @@ public final class MainActivity extends Activity {
         pending = null;
     }
 
+    private void navigateBack() {
+        browser.evaluateJavascript("window.sankhBack && window.sankhBack()", new ValueCallback<String>() {
+            @Override public void onReceiveValue(String handled) {
+                if (!"true".equals(handled)) finish();
+            }
+        });
+    }
+
+    @Override public void onBackPressed() { navigateBack(); }
+
     @Override protected void onPause() {
-        if (browser != null) browser.evaluateJavascript("document.getElementById('audio')?.pause()", null);
+        if (browser != null) browser.evaluateJavascript("document.getElementById('audio')?.pause(); window.haltSample?.()", null);
         super.onPause();
     }
 

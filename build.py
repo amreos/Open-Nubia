@@ -23,6 +23,7 @@ def payload():
     for loc in db["ui"].values():
         assert set(loc) == set(db["ui"]["en"]) and all(loc.values())
         assert len(loc["topics"]) == 10 and len(loc["tabs"]) == 7
+        assert len(loc["chapters"]) == 8
     ids = {t['id'] for t in db['terms']}
     assert len(ids) == len(db['terms'])
     for term in db["terms"]:
@@ -59,11 +60,18 @@ def build():
     db = payload()
     page = read('template.html')
     logo = base64.b64encode((ROOT/'logo.png').read_bytes()).decode()
+    css = read("style.css") + "\n" + read("journey.css")
+    for asset in ("river.webp", "NotoKufiArabic-Bold.woff2", "NotoSansArabic-Regular.woff2",
+                  "NotoSansArabic-Bold.woff2", "NotoSans-Regular.woff2"):
+        mime = "image/webp" if asset.endswith(".webp") else "font/woff2"
+        encoded = base64.b64encode((ROOT/asset).read_bytes()).decode()
+        assert asset in css
+        css = css.replace(asset, "data:" + mime + ";base64," + encoded)
     blocks = {
         "__LOGO__": "data:image/png;base64," + logo,
-        "<!--STYLE-->": "<style>" + read('style.css') + "</style>",
+        "<!--STYLE-->": "<style>" + css + "</style>",
         "<!--DEDICATION-->": html.escape(read("DEDICATION.txt").strip()),
-        "<!--SCRIPTS-->": "<script>" + read("app.js") + "</script>",
+        "<!--SCRIPTS-->": "<script>" + read("app.js") + "\n" + read("journey.js") + "</script>",
         "__DATA__": json.dumps(db, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     }
     for marker, value in blocks.items():

@@ -6,7 +6,11 @@ A nonprofit, open-source Nubian dictionary and learning app for Android and the 
 
 **سانخ** مشروع غير ربحي لتعلّم اللغات النوبية والمساهمة في حفظها. جرّب البحث عن «ماء» أو «يد»، وافتح بطاقة الكلمة لمقارنة الصيغ والتعرّف على مصدر كل صيغة. نرحّب بمراجعات أهل النوبة من كل المناطق.
 
-## What is in version 0.2.0
+## What is in version 0.3.0
+
+![Arabic screens showing the Nobiin teacher, first vocabulary card and journey](preview.png)
+
+The **Journey** screen starts an eight-lesson Nobiin course. Preview three words per lesson, then recall their meanings. The Teacher screen offers 72 pronunciation examples at normal or slow speed. Play a matching game in any of 12 collections, or take the existing listening and written quizzes. Revisit saved words and missed questions from the header. The menu contains the language selector, the dedication and the research tools.
 
 The offline dictionary contains **138 distinct concepts and 826 attestations** from 21 word and numeral lists. An attestation is a form in one source. Several sources may record the same form. Coverage varies and the Arabic glosses and mappings await community review. This is a starter dictionary. The counts below overlap across tracks.
 
@@ -34,15 +38,17 @@ Birgid and Old Nubian are presented as historical documentation. The last row us
 
 ## Listening practice
 
-Choose **Practice → Listen and choose the meaning**. The audio quiz uses real Nobiin speech only. It plays a short utterance, then unlocks three meanings. Replay normally or at 0.75× speed. A skipped question is excluded from the score. Retry missed items at the end. All twelve collections retain the separate written quiz.
+Choose **Play → Listen and choose the meaning**. The audio quiz uses real Nobiin speech only. It plays a short utterance, then unlocks three meanings. Replay normally or at 0.75× speed. A skipped question is excluded from the score. Retry missed items at the end. All twelve collections retain the separate written quiz.
 
 The timings were checked by ear against the archive and transcript. They are working annotations, pending speaker review. They cover 72 selections, not every word in every recording. No audio file is bundled, published or sent to a project server.
 
-On Android, the player asks the source for just the required byte range, verifies it against the cue fingerprint and constructs a WAV in memory. Replay uses that in-memory sample. The standalone web edition seeks within the original recording and may transfer extra data. For offline training choose original WAV files you are allowed to use. Selecting local files switches practice to local-only by default. Keep that checkbox selected to prevent network fallback. Full sessions and longer examples remain available under Listen.
+On Android, the player asks the source for just the required byte range, verifies it against the cue fingerprint and constructs a WAV in memory. Replay uses that in-memory sample. The standalone web edition seeks within the original recording and may transfer extra data. For offline training choose original WAV files you are allowed to use. Selecting local files switches short examples and quizzes to local-only by default for the session. Keep that checkbox selected to prevent network fallback for these clips. Full sessions and longer examples remain available under Listen.
 
 ## Run offline
 
 With Python 3.9 or later, run `python3 build.py` and open `build/index.html` in a modern browser. The build uses the Python standard library. The single HTML file contains all local content, code and artwork. You can copy it between devices without a server. Run `python3 check.py` to validate this release.
+
+For optional browser tests, install Playwright for Python and its Chromium browser, then run `python3 test_ui.py`. Set `CHROMIUM_PATH` if using an existing browser. The suite covers the lesson sequence, resuming progress, matching, the dedication and offline layouts in each interface language.
 
 For a test APK on Ubuntu, install Python, zip, JDK 17 or 21, Android SDK Platform 36 and Build Tools 36.0.0. Run the following from the project directory.
 
@@ -51,11 +57,11 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 bash build_android.sh
 ```
 
-The script creates `build/Sankh_0.2.0_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. The store texts in `store-listing.json` are drafts.
+The script creates `build/Sankh_0.3.0_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. To install a parallel preview with a different signing key, run `SANKH_PREVIEW=1 bash build_android.sh` for a separate package ending in `.preview`. The store texts in `store-listing.json` are drafts.
 
 ## Privacy and contributions
 
-Search and practice work without an account or central database. The language preference stays in local storage. This app includes no analytics or ads. Files are selected explicitly and read locally. When you request an external source, lesson, archive or corpus, that provider receives a normal network request, including your IP address. External services may change or disappear.
+Search and practice work without an account or central database. Preferences, saved word IDs, stars, errors and lesson progress stay in local storage. Clearing app data removes them. This app includes no analytics or ads. Files are selected explicitly and read locally. When you request an external source, lesson, archive or corpus, that provider receives a normal network request, including your IP address. External services may change or disappear.
 
 Choose **ساهم / Contribute** and prepare a JSON suggestion. You decide whether to copy it into a GitHub issue. Nothing is submitted automatically. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Accepted edits ship with future releases.
 
@@ -66,7 +72,7 @@ Choose **ساهم / Contribute** and prepare a JSON suggestion. You decide wheth
 - [The ASJP Database](https://asjp.clld.org/) v21 (2025), edited by Søren Wichmann, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer and Qibin Ran. [Numeral Systems of the World’s Languages](https://github.com/numeralbank/numerals), Eugene Chan (ed.), curated 2019, [original snapshot](https://doi.org/10.5281/zenodo.3475912).
 - The separate Arabic topic and page index in [proverbs.json](proverbs.json) is an adaptation of Maher Habbob, [Nubian Proverbs (Fadijja/Mahas)](https://doi.org/10.53288/0346.1.00), Dotawo / punctum books, 2022, provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This condition applies to the index wherever bundled.
 - Original timing annotations and descriptive labels in [listening.json](listening.json) are available under CC BY-NC-SA 4.0. The [ALMA](https://africanlanguagematerials.org/african-languages-in-academia) recordings, third-party videos, PDFs and [research corpus](https://github.com/escalay/nubian) are linked only. No recording, book or external corpus is redistributed. Obtain permission from the respective owners before reuse.
-- The dedication is the project founder’s personal text. The new, AI-assisted icon draws on a hand gesture. The reference photograph is not distributed. The dedication and icon are separate from the code license.
+- The included Noto fonts are covered by the SIL Open Font License in FONT-LICENSE.txt. The river illustration was AI-generated for the project. The dedication is the project founder’s personal text. The new, AI-assisted icon draws on a hand gesture. The reference photograph is not distributed. The dedication and icon are separate from the code license.
 
 ## إهداء
 
