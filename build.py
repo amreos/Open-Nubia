@@ -21,6 +21,7 @@ def data(name):
 def payload():
     db = {**data("dictionary"), **data("listening"), **data("references"),
           "proverbs": data("proverbs"), "ui": data("locales")}
+    db["privacy"] = read("PRIVACY.md").strip()
     db["packLabels"] = data("pack-labels")
     assert db["packLabels"].keys() == db["ui"].keys()
     assert all(v.keys() == db["packLabels"]["en"].keys() and all(v.values()) for v in db["packLabels"].values())

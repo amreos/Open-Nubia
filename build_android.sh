@@ -50,7 +50,7 @@ if [[ ! -f "$key" ]]; then
     -storepass android -keypass android -alias androiddebugkey -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Sankh Debug")
 fi
-out="$root/build/Sankh_0.4.0_$flavor.apk"
+out="$root/build/Sankh_0.4.1_$flavor.apk"
 "$bt/apksigner" sign --ks "$key" --ks-key-alias androiddebugkey --ks-pass pass:android \
   --key-pass pass:android --out "$out" "$work/aligned.apk"
 "$bt/apksigner" verify --verbose "$out"

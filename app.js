@@ -136,6 +136,7 @@ function go(n, param) {
   if (n === 12) return statsPage();
   if (n === 13) return reviewWords();
   if (n === 14) return updates.renderPacks();
+  if (n === 15) return privacyPage();
   if (n === 5) {
     practiceHome(param);
     return;

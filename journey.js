@@ -199,11 +199,16 @@ function chromeUI(n) {
   $("ui").setAttribute("aria-label", T.chooseLang);
   headButton("dismiss", T.close, glyph("close"));
   $("ded").innerHTML = glyph("heart") + e(T.letter);
-  $("about").textContent = "Sankh 0.4.0 · Open Nubia";
+  $("about").textContent = "Sankh 0.4.1 · Open Nubia";
   $("links").innerHTML =
     '<button id="packsLink" onclick="go(14)">' +
     glyph("reset") +
     e(D.packLabels[ui].title) +
+    glyph("arrow") +
+    "</button>" +
+    '<button id="privacyLink" onclick="go(15)">' +
+    glyph("info") +
+    e(D.packLabels[ui].privacy) +
     glyph("arrow") +
     "</button>" +
     [1, 2, 3, 6, 4]
@@ -219,7 +224,7 @@ function chromeUI(n) {
       )
       .join("");
   updates.notify();
-  const active = [7, 10, 11, 12, 14].includes(n)
+  const active = [7, 10, 11, 12, 14, 15].includes(n)
     ? 7
     : [1, 8].includes(n)
       ? 8
@@ -247,7 +252,7 @@ function chromeUI(n) {
         "</span></button>",
     )
     .join("");
-  $("trail").innerHTML = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 14].includes(n)
+  $("trail").innerHTML = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 14, 15].includes(n)
     ? '<button class="backlink" onclick="backPage()">' +
       glyph("back") +
       e(T.back) +
@@ -255,6 +260,35 @@ function chromeUI(n) {
     : "";
   $("extra").className = n === 7 ? "landing" : "";
   document.body.dataset.page = n;
+}
+function privacyPage() {
+  const [intro, bilingual] = D.privacy.split("\n## سياسة الخصوصية\n");
+  const [arabic, english] = bilingual.split("\n## Privacy policy\n");
+  const paragraphs = (copy) =>
+    copy
+      .trim()
+      .split(/\n+/)
+      .map((line) =>
+        line.startsWith("### ")
+          ? "<h3>" + e(line.slice(4)) + "</h3>"
+          : '<p dir="auto">' + e(line) + "</p>",
+      )
+      .join("");
+  const blocks = [
+    '<article class="box" lang="ar" dir="rtl"><h2>سياسة الخصوصية</h2>' +
+      paragraphs(arabic) +
+      "</article>",
+    '<article class="box" lang="en" dir="ltr"><h2>Privacy policy</h2>' +
+      paragraphs(english) +
+      "</article>",
+  ];
+  if (ui !== "ar") blocks.reverse();
+  $("extra").innerHTML =
+    '<div class="packs" id="privacyPolicy"><div class="small">' +
+    paragraphs(intro.split("\n").slice(1).join("\n")) +
+    "</div>" +
+    blocks.join("") +
+    "</div>";
 }
 function closeMenu() {
   if ($("drawer").open) $("drawer").close();

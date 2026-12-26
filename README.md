@@ -6,7 +6,9 @@ A nonprofit, open-source Nubian dictionary and learning app for Android and the 
 
 **سانخ** مشروع غير ربحي لتعلّم اللغات النوبية والمساهمة في حفظها. جرّب البحث عن «ماء» أو «يد»، وافتح بطاقة الكلمة لمقارنة الصيغ والتعرّف على مصدر كل صيغة. نرحّب بمراجعات أهل النوبة من كل المناطق.
 
-## What is in version 0.4.0
+## What is in version 0.4.1
+
+Read the [privacy policy in Arabic and English](PRIVACY.md) online or use **Menu → Privacy policy** in the app. A local copy is available without internet access.
 
 من القائمة اختار **تحديث الكلمات والصوتيات**. افحص التحديثات من المشروع أو استورد ملفًا موثوقًا من جهاز تاني. كل حزمة ليها إصدار مستقل، والتقدّم والمحفوظات على جهازك.
 
@@ -60,7 +62,7 @@ python3 build.py --audio "$SANKH_AUDIO_DIR"
 SANKH_PREVIEW=1 bash build_android.sh
 ```
 
-The results are `build/offline.html` and `build/Sankh_0.4.0_Offline.apk`. The HTML contains inline audio. Android loads individual files from the APK when tapped. The pack directory contains `voice-001.mp3` through `voice-072.mp3`, `context-001.mp3` through `context-072.mp3` and `index.json`. The index lists one row per cue with its integer `id`, `from`, `to`, `context_from`, `context_to`, `pcm_sha256` of the original short excerpt, and `voice_sha256` and `context_sha256` of the two encoded files. Times are in seconds. Incomplete packs and hash mismatches fail the build.
+The results are `build/offline.html` and `build/Sankh_0.4.1_Offline.apk`. The HTML contains inline audio. Android loads individual files from the APK when tapped. The pack directory contains `voice-001.mp3` through `voice-072.mp3`, `context-001.mp3` through `context-072.mp3` and `index.json`. The index lists one row per cue with its integer `id`, `from`, `to`, `context_from`, `context_to`, `pcm_sha256` of the original short excerpt, and `voice_sha256` and `context_sha256` of the two encoded files. Times are in seconds. Incomplete packs and hash mismatches fail the build.
 
 ## Run offline
 
@@ -75,7 +77,7 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 bash build_android.sh
 ```
 
-The script creates `build/Sankh_0.4.0_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. To install a parallel preview with a different signing key, run `SANKH_PREVIEW=1 bash build_android.sh` for a separate package ending in `.preview`. The store texts in `store-listing.json` are drafts.
+The script creates `build/Sankh_0.4.1_Test.apk` for Android 7 or newer with a current Android System WebView. Its package ID is `com.atumss.sankh.nubian.dictionary`. The test key goes under `~/.local/share/Sankh/debug`. Never use it for store releases. To install a parallel preview with a different signing key, run `SANKH_PREVIEW=1 bash build_android.sh` for a separate package ending in `.preview`. The store texts in `store-listing.json` are drafts.
 
 ## Privacy and contributions
 

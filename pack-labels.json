@@ -22,7 +22,8 @@
     "network": "تعذّر الاتصال. تقدر تستخدم ملف من جهازك.",
     "needsWords": "حدّث القاموس الأول عشان الكلمات تطابق التسجيلات.",
     "old": "الحزمة دي بنفس الإصدار أو أقدم.",
-    "hint": "كل حزمة مستقلة. تقدر تستورد ملف JSON من جهاز تاني من غير إنترنت. الفحص بيطلب فهرس صغير من GitHub، والتنزيل باختيارك. تقدّمك ومحفوظاتك بيفضلوا على جهازك."
+    "hint": "كل حزمة مستقلة. تقدر تستورد ملف JSON من جهاز تاني من غير إنترنت. الفحص بيطلب فهرس صغير من GitHub، والتنزيل باختيارك. تقدّمك ومحفوظاتك بيفضلوا على جهازك.",
+    "privacy": "سياسة الخصوصية"
   },
   "en": {
     "title": "Word and audio updates",
@@ -47,7 +48,8 @@
     "network": "Connection failed. You can import a local file.",
     "needsWords": "Update the dictionary first to match these recordings.",
     "old": "This pack is the same version or older.",
-    "hint": "Import separate JSON packs offline from another device. Checking gets a small index from GitHub. You choose what to download. Progress and saved words stay on your device."
+    "hint": "Import separate JSON packs offline from another device. Checking gets a small index from GitHub. You choose what to download. Progress and saved words stay on your device.",
+    "privacy": "Privacy policy"
   },
   "fr": {
     "title": "Mises à jour des mots et de l’audio",
@@ -72,7 +74,8 @@
     "network": "Connexion impossible. Importez un fichier local.",
     "needsWords": "Mettez d’abord le dictionnaire à jour.",
     "old": "Version identique ou plus ancienne.",
-    "hint": "Importez chaque fichier JSON hors ligne. La vérification consulte un petit index sur GitHub. Vous choisissez les téléchargements. Votre progression reste sur cet appareil."
+    "hint": "Importez chaque fichier JSON hors ligne. La vérification consulte un petit index sur GitHub. Vous choisissez les téléchargements. Votre progression reste sur cet appareil.",
+    "privacy": "Politique de confidentialité"
   },
   "de": {
     "title": "Wörter und Audio aktualisieren",
@@ -97,7 +100,8 @@
     "network": "Keine Verbindung. Lokale Datei importieren.",
     "needsWords": "Zuerst das Wörterbuch aktualisieren.",
     "old": "Gleiche oder ältere Version.",
-    "hint": "Jedes JSON-Paket lässt sich einzeln offline importieren. Die Prüfung ruft einen kleinen Index von GitHub ab. Du wählst die Downloads. Dein Fortschritt bleibt auf dem Gerät."
+    "hint": "Jedes JSON-Paket lässt sich einzeln offline importieren. Die Prüfung ruft einen kleinen Index von GitHub ab. Du wählst die Downloads. Dein Fortschritt bleibt auf dem Gerät.",
+    "privacy": "Datenschutzerklärung"
   },
   "es": {
     "title": "Actualizar palabras y audio",
@@ -122,7 +126,8 @@
     "network": "Sin conexión. Puedes importar un archivo local.",
     "needsWords": "Actualiza primero el diccionario.",
     "old": "Versión igual o anterior.",
-    "hint": "Importa archivos JSON por separado sin conexión. La comprobación lee un pequeño índice de GitHub. Tú eliges las descargas. El progreso se guarda en tu dispositivo."
+    "hint": "Importa archivos JSON por separado sin conexión. La comprobación lee un pequeño índice de GitHub. Tú eliges las descargas. El progreso se guarda en tu dispositivo.",
+    "privacy": "Política de privacidad"
   },
   "it": {
     "title": "Aggiorna parole e audio",
@@ -147,7 +152,8 @@
     "network": "Connessione non riuscita. Importa un file locale.",
     "needsWords": "Aggiorna prima il dizionario.",
     "old": "Versione uguale o precedente.",
-    "hint": "Importa i pacchetti JSON separatamente anche offline. Il controllo legge un piccolo indice su GitHub. Scegli tu cosa scaricare. I progressi restano sul dispositivo."
+    "hint": "Importa i pacchetti JSON separatamente anche offline. Il controllo legge un piccolo indice su GitHub. Scegli tu cosa scaricare. I progressi restano sul dispositivo.",
+    "privacy": "Informativa sulla privacy"
   },
   "pt": {
     "title": "Atualizar palavras e áudio",
@@ -172,7 +178,8 @@
     "network": "Falha na conexão. Importe um arquivo local.",
     "needsWords": "Atualize o dicionário primeiro.",
     "old": "Versão igual ou anterior.",
-    "hint": "Importe os pacotes JSON separadamente, mesmo offline. A verificação lê um pequeno índice no GitHub. Você escolhe o que baixar. Seu progresso fica no dispositivo."
+    "hint": "Importe os pacotes JSON separadamente, mesmo offline. A verificação lê um pequeno índice no GitHub. Você escolhe o que baixar. Seu progresso fica no dispositivo.",
+    "privacy": "Política de privacidade"
   },
   "tr": {
     "title": "Sözcük ve ses güncellemeleri",
@@ -197,7 +204,8 @@
     "network": "Bağlantı kurulamadı. Yerel dosya kullanabilirsin.",
     "needsWords": "Önce sözlüğü güncelle.",
     "old": "Aynı veya daha eski sürüm.",
-    "hint": "JSON paketlerini çevrimdışı olarak ayrı ayrı içe aktar. Denetim GitHub’dan küçük bir dizin alır. İndirmeleri sen seçersin. İlerlemen cihazında kalır."
+    "hint": "JSON paketlerini çevrimdışı olarak ayrı ayrı içe aktar. Denetim GitHub’dan küçük bir dizin alır. İndirmeleri sen seçersin. İlerlemen cihazında kalır.",
+    "privacy": "Gizlilik politikası"
   },
   "ru": {
     "title": "Обновление слов и аудио",
@@ -222,7 +230,8 @@
     "network": "Нет связи. Можно импортировать файл.",
     "needsWords": "Сначала обновите словарь.",
     "old": "Такая же или более ранняя версия.",
-    "hint": "Пакеты JSON можно импортировать отдельно без интернета. Проверка загружает небольшой индекс с GitHub. Вы выбираете, что скачать. Прогресс хранится на устройстве."
+    "hint": "Пакеты JSON можно импортировать отдельно без интернета. Проверка загружает небольшой индекс с GitHub. Вы выбираете, что скачать. Прогресс хранится на устройстве.",
+    "privacy": "Политика конфиденциальности"
   },
   "hi": {
     "title": "शब्द और ऑडियो अपडेट",
@@ -247,7 +256,8 @@
     "network": "कनेक्शन नहीं हुआ। स्थानीय फ़ाइल आयात करें।",
     "needsWords": "पहले शब्दकोश अपडेट करें।",
     "old": "समान या पुराना संस्करण।",
-    "hint": "हर JSON पैक अलग से ऑफ़लाइन आयात करें। जाँच के लिए GitHub से एक छोटी सूची मिलती है। आप डाउनलोड चुनते हैं। प्रगति डिवाइस पर रहती है।"
+    "hint": "हर JSON पैक अलग से ऑफ़लाइन आयात करें। जाँच के लिए GitHub से एक छोटी सूची मिलती है। आप डाउनलोड चुनते हैं। प्रगति डिवाइस पर रहती है।",
+    "privacy": "निजता नीति"
   },
   "id": {
     "title": "Pembaruan kata dan audio",
@@ -272,7 +282,8 @@
     "network": "Koneksi gagal. Impor berkas lokal.",
     "needsWords": "Perbarui kamus dahulu.",
     "old": "Versi sama atau lebih lama.",
-    "hint": "Impor paket JSON satu per satu secara luring. Pemeriksaan mengambil indeks kecil dari GitHub. Anda memilih unduhan. Kemajuan tetap di perangkat."
+    "hint": "Impor paket JSON satu per satu secara luring. Pemeriksaan mengambil indeks kecil dari GitHub. Anda memilih unduhan. Kemajuan tetap di perangkat.",
+    "privacy": "Kebijakan privasi"
   },
   "zh": {
     "title": "词汇与音频更新",
@@ -297,6 +308,7 @@
     "network": "连接失败。可导入本地文件。",
     "needsWords": "请先更新词典以匹配录音。",
     "old": "版本相同或更旧。",
-    "hint": "各个 JSON 内容包均可从其他设备离线导入。检查时会从 GitHub 获取一个小型索引。由你选择下载内容。进度和收藏保留在本机。"
+    "hint": "各个 JSON 内容包均可从其他设备离线导入。检查时会从 GitHub 获取一个小型索引。由你选择下载内容。进度和收藏保留在本机。",
+    "privacy": "隐私政策"
   }
 }

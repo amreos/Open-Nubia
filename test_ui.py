@@ -17,6 +17,11 @@ def test(page):
     click = page.click
     assert js('ui==="ar" && tab===7 && document.dir==="rtl"')
     click('#menu')
+    click('#privacyLink')
+    assert page.locator('#privacyPolicy article').count() == 2
+    assert 'amreozw@gmail.com' in page.locator('#privacyPolicy').inner_text()
+    click('.backlink')
+    click('#menu')
     click('#ded')
     assert page.locator('#letter').text_content().strip() == read('DEDICATION.txt').strip()
     click('#dismiss')
@@ -110,7 +115,7 @@ def test(page):
           const errors=[];
           for(const code of Object.keys(D.ui)){
             go(7);setUI(code);
-            for(const n of [7,0,8,5,1,2,3,4,6,9,10,11,12,13,14]){
+            for(const n of [7,0,8,5,1,2,3,4,6,9,10,11,12,13,14,15]){
               go(n);
               if(document.documentElement.scrollWidth>innerWidth+1 || document.body.innerText.includes("undefined"))
                 errors.push([code,n,document.documentElement.scrollWidth]);
@@ -121,7 +126,7 @@ def test(page):
         assert not failures, (width, failures)
     assert not requests, requests
     assert not errors, errors
-    print("8 lessons, 12 matching boards, save/resume/review, 540 layout checks passed offline")
+    print("8 lessons, 12 matching boards, save/resume/review, 576 layout checks passed offline")
 
 
 if __name__ == "__main__":
