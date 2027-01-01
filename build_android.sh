@@ -37,7 +37,7 @@ if command -v javac >/dev/null 2>&1; then
 else
   compiler=(java -m jdk.compiler/com.sun.tools.javac.Main)
 fi
-"${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" \
+"${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform:$bt/core-lambda-stubs.jar" \
   -d "$work/classes" MainActivity.java
 mapfile -d '' -t classes < <(find "$work/classes" -name '*.class' -print0)
 "$bt/d8" --min-api 24 --lib "$platform" --output "$work/dex" "${classes[@]}"
@@ -50,7 +50,7 @@ if [[ ! -f "$key" ]]; then
     -storepass android -keypass android -alias androiddebugkey -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Sankh Debug")
 fi
-out="$root/build/Sankh_0.4.1_$flavor.apk"
+out="$root/build/Sankh_0.5.0_$flavor.apk"
 "$bt/apksigner" sign --ks "$key" --ks-key-alias androiddebugkey --ks-pass pass:android \
   --key-pass pass:android --out "$out" "$work/aligned.apk"
 "$bt/apksigner" verify --verbose "$out"

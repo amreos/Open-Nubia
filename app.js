@@ -73,7 +73,7 @@ function setUI(code) {
   T = D.ui[ui];
   langs = ui === "ar" ? D.languages : D.labels;
   document.documentElement.lang = ui;
-  document.documentElement.dir = ui === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = ["ar","he","ur","fa"].includes(ui) ? "rtl" : "ltr";
   $("q").dir = "auto";
   $("ui").value = ui;
   $("orig").textContent = T.original + " ↗";
@@ -100,6 +100,8 @@ $("ui").onchange = () => {
 };
 let originTab = null;
 function go(n, param) {
+  leaveStudio();
+  if (n === 6) n=21;
   originTab = null;
   endPractice();
   haltSample();
@@ -128,6 +130,7 @@ function go(n, param) {
       "",
     ][n];
   chromeUI(n);
+  if(n>=16) return newPage(n,param);
   if (n === 7) return homePage();
   if (n === 8) return teacherPage(param);
   if (n === 9) return matchPage(param);
@@ -139,10 +142,6 @@ function go(n, param) {
   if (n === 15) return privacyPage();
   if (n === 5) {
     practiceHome(param);
-    return;
-  }
-  if (n === 6) {
-    contribute();
     return;
   }
   $("filters").hidden = n === 4;
@@ -199,9 +198,11 @@ function go(n, param) {
       "</p>";
   }
   if (n === 3) {
+    $("lang").hidden=false;
+    options("lang", T.all, {M:langs.fia+" · Mahas", K:langs.xnz, D:langs.dgl});
     options("cat", T.all, D.books);
     $("intro").innerHTML =
-      title(T.tabs[n] + " · " + ar(14140), T.research) +
+      title(T.tabs[n] + " · " + ar(14140), T.research) + hint(m().selectTrack) +
       '<div class="box"><div class="row between"><button class="primary" id="load" onclick="fetchCorpus()"></button>' +
       L(S.ext.url, "escalay / nubian") +
       '</div><div class="small" id="msg" role="status"></div><details><summary>' +
@@ -279,7 +280,7 @@ function word(t) {
         " · " +
         bi(f.form) +
         " " +
-        L(S[f.source].url, S[f.source].title) +
+        L(S[f.source].url, S[f.source].title) + " · "+e(f.locator) +
         (f.loan ? " · " + T.loan : "") +
         " " +
         e(f.note) +
@@ -504,6 +505,7 @@ async function loadJSON(get) {
     });
     if (job !== jid) return;
     full = list;
+    indexResearch(list);
     cache = "";
   } catch (error) {
     cache = error.message === "version" ? "mismatch" : "error";
@@ -626,14 +628,21 @@ function render() {
   }
   if (tab === 3) {
     if (full) {
-      items = full.filter((x) => (!c || x.book === c) && x.search.includes(q));
+      items = (l ? researchIndex[l] : full).filter((x) => (!c || x.book === c) && x.search.includes(q));
       if (q)
         items.sort(
           (x, y) =>
             Number(norm(y.en) === q || norm(y.ar) === q) -
             Number(norm(x.en) === q || norm(x.ar) === q),
         );
-      draw = showRecord;
+      draw = l ? researchCard : showRecord;
+      $("msg").textContent = l ? m().heads : "";
+      if (l && items.length) {
+        const b=document.createElement("button");
+        b.type="button";b.className="wide";b.textContent=m().example;
+        b.onclick=()=>researchPractice(items);
+        $("msg").append(document.createElement("br"),b);
+      }
     } else {
       const counts = {
         sambaj: 1664,
@@ -1378,77 +1387,4 @@ function practice(code) {
       };
   };
   next();
-}
-function contribute() {
-  $("extra").innerHTML =
-    '<form id="proposal" class="box">' +
-    title(T.suggest, T.private) +
-    "<label>" +
-    T.all +
-    ' <select id="variety">' +
-    opts(langs) +
-    "</select></label>" +
-    ["word", "arabic", "english", "region"]
-      .map(
-        (k) =>
-          "<label>" +
-          T[k] +
-          '<input dir="auto" id="' +
-          k +
-          '" maxlength="160" ' +
-          (["word", "region"].includes(k) ? "required" : "") +
-          "></label>",
-      )
-      .join("") +
-    '<button class="primary" type="submit">' +
-    T.prepare +
-    '</button><div id="draft" hidden><textarea id="out" rows="9" dir="ltr" aria-label="JSON" readonly></textarea><button id="copy" type="button">' +
-    T.copy +
-    "</button></div></form>";
-  $("proposal").oninput = () => {
-    $("draft").hidden = true;
-    for (let k of ["word", "arabic", "region"]) $(k).setCustomValidity("");
-  };
-  $("proposal").onsubmit = (ev) => {
-    ev.preventDefault();
-    const val = (k) => $(k).value.trim();
-    const field = !val("word")
-      ? "word"
-      : !val("arabic") && !val("english")
-        ? "arabic"
-        : !val("region")
-          ? "region"
-          : "";
-    if (field) {
-      $(field).setCustomValidity(
-        field === "arabic" ? T.arabic + " / " + T.english : T[field],
-      );
-      $(field).reportValidity();
-      return;
-    }
-    $("out").value = JSON.stringify(
-      {
-        status: "unreviewed",
-        language: val("variety"),
-        form: val("word"),
-        ar: val("arabic"),
-        en: val("english"),
-        source_or_area: val("region"),
-      },
-      null,
-      2,
-    );
-    $("draft").hidden = false;
-    $("copy").textContent = T.copy;
-  };
-  $("copy").onclick = async () => {
-    $("out").focus();
-    $("out").select();
-    try {
-      await navigator.clipboard.writeText($("out").value);
-      $("copy").textContent = T.copied;
-    } catch {
-      if (document.execCommand("copy")) $("copy").textContent = T.copied;
-    }
-  };
 }

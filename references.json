@@ -195,6 +195,20 @@
       "credit": "Roland Werner · 1994",
       "url": "https://github.com/numeralbank/numerals",
       "rights": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "matt": {
+      "id": "matt",
+      "title": "Mattokki · 1–20",
+      "credit": "Marcus Jaeger · 2021 · Numeral Systems of the World’s Languages",
+      "url": "https://lingweb.eva.mpg.de/channumerals/Mattoki.htm",
+      "rights": "See source"
+    },
+    "sai": {
+      "id": "sai",
+      "title": "Nobiin · Sai",
+      "credit": "Helmut Satzinger · 2018 · Short Archaeological Wordlist in English, Sudani Arabic and Nobiin",
+      "url": "https://homepage.univie.ac.at/helmut.satzinger/Texte/Arabic-Nobiin.pdf",
+      "rights": "See source"
     }
   },
   "books": {

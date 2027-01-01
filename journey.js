@@ -154,6 +154,7 @@ function saveJourney() {
 }
 function recordAnswer(course, id, yes) {
   const token = course + ":" + id;
+  if(nile.includes(course)) planReview(course,id,yes);
   if (yes) journey.stars++;
   journey.errors = journey.errors.filter((x) => x !== token);
   if (!yes) journey.errors.push(token);
@@ -199,8 +200,8 @@ function chromeUI(n) {
   $("ui").setAttribute("aria-label", T.chooseLang);
   headButton("dismiss", T.close, glyph("close"));
   $("ded").innerHTML = glyph("heart") + e(T.letter);
-  $("about").textContent = "Sankh 0.4.1 · Open Nubia";
-  $("links").innerHTML =
+  $("about").textContent = "Sankh 0.5.0 · Open Nubia";
+  $("links").innerHTML = moreLinks() +
     '<button id="packsLink" onclick="go(14)">' +
     glyph("reset") +
     e(D.packLabels[ui].title) +
@@ -211,20 +212,20 @@ function chromeUI(n) {
     e(D.packLabels[ui].privacy) +
     glyph("arrow") +
     "</button>" +
-    [1, 2, 3, 6, 4]
+    [1, 2, 3, 4]
       .map(
         (id, i) =>
           '<button onclick="go(' +
           id +
           ')">' +
-          glyph(["headset", "book", "search", "write", "info"][i]) +
+          glyph(["headset", "book", "search", "info"][i]) +
           e(T.tabs[id]) +
           glyph("arrow") +
           "</button>",
       )
       .join("");
   updates.notify();
-  const active = [7, 10, 11, 12, 14, 15].includes(n)
+  const active = n>=16 || [7, 10, 11, 12, 14, 15].includes(n)
     ? 7
     : [1, 8].includes(n)
       ? 8
@@ -252,7 +253,7 @@ function chromeUI(n) {
         "</span></button>",
     )
     .join("");
-  $("trail").innerHTML = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 14, 15].includes(n)
+  $("trail").innerHTML = n>=16 || [1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 14, 15].includes(n)
     ? '<button class="backlink" onclick="backPage()">' +
       glyph("back") +
       e(T.back) +
@@ -455,6 +456,7 @@ function homePage() {
     e(done ? T.games : resume ? T.resume : T.startLesson) +
     glyph("forward") +
     "</button></div></section>" +
+    homePaths() +
     '<div class="columns"><div>' +
     section(T.explore, action("go(0)", T.every)) +
     '<button class="homeSearch" onclick="go(0);document.getElementById(\'q\').focus()">' +
@@ -1074,12 +1076,16 @@ function reviewWords() {
     };
   $("continueReview").onclick = reviewWords;
 }
-let preferred = navigator.language.split("-")[0];
+const deviceLocale = navigator.language || "en";
+let preferred = /^zh-(TW|Hant|HK|MO)/i.test(deviceLocale) ? "zh-TW" : deviceLocale.split("-")[0];
+preferred = ({nb:"no",nn:"no",iw:"he",tl:"fil",in:"id"})[preferred] || preferred;
 try {
   preferred = localStorage.getItem("sankh-lang") || preferred;
 } catch {}
 // Restore packs before drawing learner content, even in airplane mode.
 updates.restore().finally(() => {
   setUI(preferred);
+  const deepLink = /^#word-([0-9]+)$/.exec(location.hash);
+  if(deepLink && vocab(Number(deepLink[1]))) lookup(Number(deepLink[1]));
   updates.daily();
 });

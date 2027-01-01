@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+@font-face{font-family:Coptic;src:url(coptic.woff2) format("woff2");font-display:swap}
+.paths,.newpage,.folio{min-width:0;overflow-wrap:anywhere}
+.newpage{max-width:730px;margin:auto}
+.paths{margin:10px 0 20px}
+.paths .heading,.lineup{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.lineup{margin:9px 0 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.trio button{min-width:0;padding:11px 3px;font-size:.92rem;border-radius:16px;box-shadow:var(--shadow);line-height:1.5}
+.trio .symbol{display:block;margin:0 auto 4px;width:26px;height:26px;color:#08796c}
+.paths .trio button:nth-child(1){background:#d8f0e8;border-color:#bddfd7}
+.paths .trio button:nth-child(2){background:#ffebc6;border-color:#efdab5}
+.paths .trio button:nth-child(3){background:#e0e8fa;border-color:#d5dbef}
+.paths .trio button:nth-child(2) svg{color:#a95314}
+.paths .trio button:nth-child(3) svg{color:#415e88}
+.paths .lineup{gap:5px}
+.paths .lineup button{font-size:.85rem}
+.folio{background:white;border-radius:21px;padding:17px;border:1px solid var(--rim);box-shadow:var(--shadow);margin:12px 0}
+.folio h1,.folio h2{margin:8px 0}
+.folio p{margin:.55rem 0}
+.folio textarea,.folio input:not([type=checkbox]),.folio select{display:block;font:inherit;color:var(--ink);width:100%;padding:10px;border:1px solid #bed2cc;margin:5px 0 12px;border-radius:12px;min-width:0;max-width:100%;background:#fff}
+.folio textarea{resize:vertical}
+.folio label{display:block;margin:11px 0;font-size:.94rem}
+.folio .tick{display:flex;align-items:flex-start;gap:9px}
+.tick input{width:22px;height:22px;flex:none;accent-color:#08796c}
+.folio audio{width:100%;margin:10px 0;max-width:100%}
+.folio summary{padding:9px 0;font-weight:bold}
+.folio .wide,.newpage .wide{width:100%;min-height:50px;margin-top:9px}
+.pictures button{min-height:100px;background:#fff6de}
+.pictures button .symbol{width:55px;height:55px;max-width:90%}
+.newpage button.right{background:var(--mint);border:2px solid var(--jade);opacity:1;color:var(--ink)}
+.portrait{text-align:center;color:#146f62;background:var(--mint);border-radius:50%;width:80px;padding:15px;height:80px;margin:4px auto 15px}
+.portrait svg{width:50px;height:50px}
+.soundbox{background:#f1f7f5;padding:15px;border-radius:16px;margin-top:9px}
+.folio a{font-size:.89rem}
+.bigword{font-size:1.55rem;font-weight:700;color:#0b655b}
+.letters{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
+.letters button{font-family:Coptic,Noto,sans-serif;font-size:1.45rem;min-width:45px}
+#trace{display:block;max-width:100%;width:min(310px,32vh);aspect-ratio:1;margin:14px auto;background:linear-gradient(transparent 49.5%,#d0e0d5 50%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,#d0e0d5 50%,transparent 50.5%),#fffbec;border-radius:18px;touch-action:none;border:2px solid #e5d7b6}
+.riverMap{position:relative;background:linear-gradient(110deg,#f8e7c4,#ffeecd 45%,#f7dfac);height:315px;border-radius:22px;overflow:hidden;direction:ltr;margin:10px 0}
+.riverMap svg{width:100%;height:100%}
+.riverMap button{position:absolute;top:var(--y);left:var(--x);max-width:48%;font-size:.83rem;line-height:1.35;padding:9px;transform:translate(-50%,-50%);border-radius:15px}
+.riverMap button.primary{background:#0e484a;color:white}
+.folio .bubble{background:#e4f6ef;border-radius:17px 17px 17px 0;padding:13px;margin:9px 0;margin-inline-end:12%}
+.folio .bubble:nth-child(even){margin-inline:12% 0;background:#fff2d4;border-radius:17px 17px 0 17px}
+.folio .bubble bdi{display:block;font-size:1.14rem}
+.newpage .pill,.newpage .textlink,.paths .textlink{white-space:normal;max-width:100%;min-width:0}
+.newpage .lane,.paths button,.newpage button,.newpage .grow,.folio .lineup>*{max-width:100%;overflow-wrap:anywhere;white-space:normal;min-width:0}
+body .newpage .lane{margin-block:9px}
+[dir=rtl] .newpage .symbol.forward{transform:scaleX(-1)}
+@media(max-width:480px){.paths .lineup button .symbol{display:none}.folio{padding:14px}.paths .heading{gap:5px}.paths .lineup button{font-size:13px}.newpage .heading h2{font-size:18px}#ui{max-width:100%}}

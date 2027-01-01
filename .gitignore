@@ -16,3 +16,6 @@ __pycache__/
 .DS_Store
 
 Sankh_*_Private.json
+Sankh-*.json
+*.p12
+*.password

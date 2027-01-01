@@ -28,6 +28,10 @@ def wrap(kind, version, content):
 
 
 def words(db):
+    # The existing CC BY pack remains compatible with 0.4.x. Keep the separately
+    # attributed classroom supplement out of the shared v1 interchange format.
+    db = dict(db, terms=[dict(t, forms=[f for f in t['forms'] if f['source'] not in ('sai', 'matt')])
+                         for t in db['terms'] if not 2001 <= t['id'] <= 2020])
     sources = {f['source'] for t in db['terms'] for f in t['forms']}
     by_id = {str(t['id']): t for t in db['terms']}
     for key, aliases in json.loads((ROOT/'search-aliases.json').read_text('utf-8')).items():

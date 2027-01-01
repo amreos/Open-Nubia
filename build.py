@@ -21,14 +21,17 @@ def data(name):
 def payload():
     db = {**data("dictionary"), **data("listening"), **data("references"),
           "proverbs": data("proverbs"), "ui": data("locales")}
+    db["more"] = data("more-labels")
+    assert db["more"].keys() == db["ui"].keys()
+    assert all(v.keys() == db["more"]["en"].keys() and all(v.values()) for v in db["more"].values())
     db["privacy"] = read("PRIVACY.md").strip()
     db["packLabels"] = data("pack-labels")
     assert db["packLabels"].keys() == db["ui"].keys()
     assert all(v.keys() == db["packLabels"]["en"].keys() and all(v.values()) for v in db["packLabels"].values())
-    assert len(db["ui"]) == 12
+    assert len(db["ui"]) == 35
     for loc in db["ui"].values():
         assert set(loc) == set(db["ui"]["en"]) and all(loc.values())
-        assert len(loc["topics"]) == 10 and len(loc["tabs"]) == 7
+        assert len(loc["topics"]) == 13 and len(loc["tabs"]) == 7
         assert len(loc["chapters"]) == 8
     ids = {t['id'] for t in db['terms']}
     assert len(ids) == len(db['terms'])
@@ -37,7 +40,7 @@ def payload():
         for form in term["forms"]:
             assert form["concept"] == term["id"]
             assert form["language"] in db["languages"]
-            assert db['sources'][form['source']]['rights'] == db['meta']['license']
+            assert db['sources'][form['source']]['rights'] == db['meta']['license'] or form['source'] in ('sai','matt')
     audio = {m["id"]: m for m in db["media"] if m["kind"] == "WAV"}
     for c in db['cues']:
         assert c["concept"] is None or c["concept"] in ids
@@ -97,8 +100,8 @@ def build(audio=None, assets=None):
     speech = speech_pack(db, audio, assets) if audio else ''
     page = read('template.html')
     logo = base64.b64encode((ROOT/'logo.png').read_bytes()).decode()
-    css = read("style.css") + "\n" + read("journey.css")
-    for asset in ("river.webp", "NotoKufiArabic-Bold.woff2", "NotoSansArabic-Regular.woff2",
+    css = read("style.css") + "\n" + read("journey.css") + "\n" + read("more.css")
+    for asset in ("coptic.woff2", "river.webp", "NotoKufiArabic-Bold.woff2", "NotoSansArabic-Regular.woff2",
                   "NotoSansArabic-Bold.woff2", "NotoSans-Regular.woff2"):
         mime = "image/webp" if asset.endswith(".webp") else "font/woff2"
         encoded = base64.b64encode((ROOT/asset).read_bytes()).decode()
@@ -108,7 +111,7 @@ def build(audio=None, assets=None):
         "__LOGO__": "data:image/png;base64," + logo,
         "<!--STYLE-->": "<style>" + css + "</style>",
         "<!--DEDICATION-->": html.escape(read("DEDICATION.txt").strip()),
-        "<!--SCRIPTS-->": speech + "<script>" + read("app.js") + "\n" + read("updates.js") + "\n" + read("journey.js") + "</script>",
+        "<!--SCRIPTS-->": speech + "<script>" + read("app.js") + "\n" + read("updates.js") + "\n" + read("journey.js") + "\n" + read("more.js") + "\n" + read("studio.js") + "</script>",
         "__DATA__": json.dumps(db, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     }
     for marker, value in blocks.items():

@@ -126,7 +126,7 @@ def test(page):
         assert not failures, (width, failures)
     assert not requests, requests
     assert not errors, errors
-    print("8 lessons, 12 matching boards, save/resume/review, 576 layout checks passed offline")
+    print("8 lessons, 12 matching boards, save/resume/review, 1680 layout checks passed offline")
 
 
 if __name__ == "__main__":

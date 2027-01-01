@@ -5,11 +5,27 @@ const updates = (() => {
   const limit = { words: 6 * 1024 ** 2, audio: 24 * 1024 ** 2 };
   const root = "https://raw.githubusercontent.com/amreos/Open-Nubia/main/";
   const base = { terms: D.terms, sources: D.sources, speech: D.speech };
+  const supplement = (f) => ["matt", "sai"].includes(f.source);
+  const extras = base.terms.filter(t => t.forms.some(supplement));
+  const extrasOnly = t => t.forms.every(supplement);
+  const reservedForms = new Set(extras.flatMap(t => t.forms.filter(supplement).map(f=>f.id)));
+  function withExtras(rows) {
+    if (!rows) return base.terms;
+    const merged = new Map(rows.map(t=>[t.id,t]));
+    for(const t of extras) {
+      if (extrasOnly(t)) merged.set(t.id,t);
+      else {
+        const original=merged.get(t.id);
+        merged.set(t.id,{...original,forms:original.forms.concat(t.forms.filter(supplement))});
+      }
+    }
+    return Array.from(merged.values());
+  }
   const baseForms = new Map(
     base.terms.flatMap((t) => t.forms.map((f) => [f.id, f])),
   );
   const reserved = new Set(Object.keys(base.sources));
-  for (const f of baseForms.values()) reserved.delete(f.source);
+  for (const f of baseForms.values()) if (!supplement(f)) reserved.delete(f.source);
   const active = {},
     slots = {},
     offers = {};
@@ -61,7 +77,7 @@ const updates = (() => {
     for (const t of list) {
       requireValid(
         positive(t.id) &&
-          !ids.has(t.id) &&
+          !ids.has(t.id) && !(t.id>=2001 && t.id<=2020) &&
           text(t.ar) &&
           text(t.en) &&
           (t.aliases === "" || text(t.aliases, 1000)) &&
@@ -77,7 +93,7 @@ const updates = (() => {
         const old = baseForms.get(f.id);
         requireValid(
           positive(f.id) &&
-            !seen.has(f.id) &&
+            !seen.has(f.id) && !reservedForms.has(f.id) &&
             f.concept === t.id &&
             text(f.language, 3) &&
             own(D.languages, f.language) &&
@@ -95,8 +111,9 @@ const updates = (() => {
     }
     // Keep the shipped concepts and course anchors addressable, including saved IDs.
     for (const t of base.terms) {
+      if(extrasOnly(t)) continue;
       const entry = ids.get(t.id);
-      requireValid(entry && t.forms.every((f) => seen.has(f.id)));
+      requireValid(entry && t.forms.every((f) => supplement(f) || seen.has(f.id)));
       if (t.forms.some((f) => f.language === "fia" && !f.note))
         requireValid(entry.forms.some((f) => f.language === "fia" && !f.note));
     }
@@ -250,7 +267,7 @@ const updates = (() => {
     });
   }
   function activate() {
-    D.terms = active.words?.terms || base.terms;
+    D.terms = withExtras(active.words?.terms);
     D.sources = S = { ...base.sources, ...active.words?.sources };
     terms.clear();
     for (const t of D.terms) terms.set(t.id, t);

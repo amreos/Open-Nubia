@@ -931,6 +931,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20001,
+          "concept": 11,
+          "language": "xnz",
+          "form": "weer",
+          "source": "matt",
+          "locator": "1",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": [
@@ -1212,6 +1223,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-2-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20002,
+          "concept": 12,
+          "language": "xnz",
+          "form": "owwi",
+          "source": "matt",
+          "locator": "2",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -8144,6 +8166,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20003,
+          "concept": 103,
+          "language": "xnz",
+          "form": "toski",
+          "source": "matt",
+          "locator": "3",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": [
@@ -8235,6 +8268,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-4-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20004,
+          "concept": 104,
+          "language": "xnz",
+          "form": "kemis",
+          "source": "matt",
+          "locator": "4",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -8340,6 +8384,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20005,
+          "concept": 105,
+          "language": "xnz",
+          "form": "dij",
+          "source": "matt",
+          "locator": "5",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": [
@@ -8430,6 +8485,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-6-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20006,
+          "concept": 106,
+          "language": "xnz",
+          "form": "ɡorij",
+          "source": "matt",
+          "locator": "6",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -8525,6 +8591,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20007,
+          "concept": 107,
+          "language": "xnz",
+          "form": "kolod",
+          "source": "matt",
+          "locator": "7",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": [
@@ -8615,6 +8692,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-8-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20008,
+          "concept": 108,
+          "language": "xnz",
+          "form": "idu",
+          "source": "matt",
+          "locator": "8",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -8731,6 +8819,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20009,
+          "concept": 109,
+          "language": "xnz",
+          "form": "iskood",
+          "source": "matt",
+          "locator": "9",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": [
@@ -8823,6 +8922,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-10-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20010,
+          "concept": 110,
+          "language": "xnz",
+          "form": "dimin",
+          "source": "matt",
+          "locator": "10",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -8933,6 +9043,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20011,
+          "concept": 111,
+          "language": "xnz",
+          "form": "diminde weer",
+          "source": "matt",
+          "locator": "11",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": []
@@ -9019,6 +9140,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-12-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20012,
+          "concept": 112,
+          "language": "xnz",
+          "form": "diminde owwi",
+          "source": "matt",
+          "locator": "12",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -9118,6 +9250,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-13-2",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20013,
+          "concept": 113,
+          "language": "xnz",
+          "form": "diminde toski",
+          "source": "matt",
+          "locator": "13",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -9230,6 +9373,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20014,
+          "concept": 114,
+          "language": "xnz",
+          "form": "diminde kemis",
+          "source": "matt",
+          "locator": "14",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": []
@@ -9327,6 +9481,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-15-2",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20015,
+          "concept": 115,
+          "language": "xnz",
+          "form": "diminde dij",
+          "source": "matt",
+          "locator": "15",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -9428,6 +9593,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20016,
+          "concept": 116,
+          "language": "xnz",
+          "form": "diminde ɡorij",
+          "source": "matt",
+          "locator": "16",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": []
@@ -9525,6 +9701,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-17-2",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20017,
+          "concept": 117,
+          "language": "xnz",
+          "form": "diminde kolod",
+          "source": "matt",
+          "locator": "17",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -9626,6 +9813,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20018,
+          "concept": 118,
+          "language": "xnz",
+          "form": "diminde idu",
+          "source": "matt",
+          "locator": "18",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": []
@@ -9725,6 +9923,17 @@
           "system": "Numeralbank",
           "loan": 0,
           "note": ""
+        },
+        {
+          "id": 20019,
+          "concept": 119,
+          "language": "xnz",
+          "form": "diminde iskood",
+          "source": "matt",
+          "locator": "19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
         }
       ],
       "refs": []
@@ -9811,6 +10020,17 @@
           "source": "mido1240-1",
           "locator": "mido1240-1-20-1",
           "system": "Numeralbank",
+          "loan": 0,
+          "note": ""
+        },
+        {
+          "id": 20020,
+          "concept": 120,
+          "language": "xnz",
+          "form": "ari",
+          "source": "matt",
+          "locator": "20",
+          "system": "Latin",
           "loan": 0,
           "note": ""
         }
@@ -11334,6 +11554,446 @@
         }
       ],
       "refs": []
+    },
+    {
+      "id": 2001,
+      "ar": "باب",
+      "en": "door",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "بوابة",
+      "forms": [
+        {
+          "id": 20021,
+          "concept": 2001,
+          "language": "fia",
+          "form": "kobid",
+          "source": "sai",
+          "locator": "p. 15",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2002,
+      "ar": "نافذة",
+      "en": "window",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "شباك",
+      "forms": [
+        {
+          "id": 20022,
+          "concept": 2002,
+          "language": "fia",
+          "form": "wassi",
+          "source": "sai",
+          "locator": "p. 15",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2003,
+      "ar": "جزيرة",
+      "en": "island",
+      "number": null,
+      "category": "الطبيعة",
+      "aliases": "",
+      "forms": [
+        {
+          "id": 20023,
+          "concept": 2003,
+          "language": "fia",
+          "form": "áarti",
+          "source": "sai",
+          "locator": "p. 17",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2004,
+      "ar": "نهر النيل",
+      "en": "the Nile",
+      "number": null,
+      "category": "الطبيعة",
+      "aliases": "النيل",
+      "forms": [
+        {
+          "id": 20024,
+          "concept": 2004,
+          "language": "fia",
+          "form": "Níil",
+          "source": "sai",
+          "locator": "p. 17",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2005,
+      "ar": "سلة قش",
+      "en": "straw basket",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "سلة قفة",
+      "forms": [
+        {
+          "id": 20025,
+          "concept": 2005,
+          "language": "fia",
+          "form": "shibir",
+          "source": "sai",
+          "locator": "p. 11",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2006,
+      "ar": "مكنسة",
+      "en": "broom",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "مقشة",
+      "forms": [
+        {
+          "id": 20026,
+          "concept": 2006,
+          "language": "fia",
+          "form": "kossír",
+          "source": "sai",
+          "locator": "p. 11",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2007,
+      "ar": "حصيرة",
+      "en": "mat",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "",
+      "forms": [
+        {
+          "id": 20027,
+          "concept": 2007,
+          "language": "fia",
+          "form": "nibd",
+          "source": "sai",
+          "locator": "p. 11",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2008,
+      "ar": "دفتر",
+      "en": "notebook",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "كراسة",
+      "forms": [
+        {
+          "id": 20028,
+          "concept": 2008,
+          "language": "fia",
+          "form": "sóor",
+          "source": "sai",
+          "locator": "p. 11",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2009,
+      "ar": "طوبة",
+      "en": "brick",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "طوب",
+      "forms": [
+        {
+          "id": 20029,
+          "concept": 2009,
+          "language": "fia",
+          "form": "tuub",
+          "source": "sai",
+          "locator": "p. 10",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2010,
+      "ar": "معبد",
+      "en": "temple",
+      "number": null,
+      "category": "الحياة اليومية",
+      "aliases": "",
+      "forms": [
+        {
+          "id": 20030,
+          "concept": 2010,
+          "language": "fia",
+          "form": "birbée",
+          "source": "sai",
+          "locator": "p. 13",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "life"
+    },
+    {
+      "id": 2011,
+      "ar": "اليوم",
+      "en": "today",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "النهارده النهاردة",
+      "forms": [
+        {
+          "id": 20031,
+          "concept": 2011,
+          "language": "fia",
+          "form": "eli",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2012,
+      "ar": "غدًا",
+      "en": "tomorrow",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "بكرة بكره",
+      "forms": [
+        {
+          "id": 20032,
+          "concept": 2012,
+          "language": "fia",
+          "form": "wallo",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2013,
+      "ar": "أمس",
+      "en": "yesterday",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "امبارح إمبارح",
+      "forms": [
+        {
+          "id": 20033,
+          "concept": 2013,
+          "language": "fia",
+          "form": "wiil",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2014,
+      "ar": "نهار",
+      "en": "daytime",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "",
+      "forms": [
+        {
+          "id": 20034,
+          "concept": 2014,
+          "language": "fia",
+          "form": "ugrées",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2015,
+      "ar": "الآن",
+      "en": "now",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "دلوقتي",
+      "forms": [
+        {
+          "id": 20035,
+          "concept": 2015,
+          "language": "fia",
+          "form": "issáaka",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2016,
+      "ar": "هذا العام",
+      "en": "this year",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "السنة دي",
+      "forms": [
+        {
+          "id": 20036,
+          "concept": 2016,
+          "language": "fia",
+          "form": "engem",
+          "source": "sai",
+          "locator": "p. 19",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2017,
+      "ar": "الأحد",
+      "en": "Sunday",
+      "number": null,
+      "category": "الوقت",
+      "aliases": "",
+      "forms": [
+        {
+          "id": 20037,
+          "concept": 2017,
+          "language": "fia",
+          "form": "kilagée",
+          "source": "sai",
+          "locator": "p. 18",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "time"
+    },
+    {
+      "id": 2018,
+      "ar": "شكرًا",
+      "en": "thank you",
+      "number": null,
+      "category": "المجاملات",
+      "aliases": "شكرا متشكر",
+      "forms": [
+        {
+          "id": 20038,
+          "concept": 2018,
+          "language": "fia",
+          "form": "órosee",
+          "source": "sai",
+          "locator": "p. 9",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "social"
+    },
+    {
+      "id": 2019,
+      "ar": "مبروك",
+      "en": "congratulations",
+      "number": null,
+      "category": "المجاملات",
+      "aliases": "ألف مبروك",
+      "forms": [
+        {
+          "id": 20039,
+          "concept": 2019,
+          "language": "fia",
+          "form": "agréeskatti",
+          "source": "sai",
+          "locator": "p. 8",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "social"
+    },
+    {
+      "id": 2020,
+      "ar": "تفضّل",
+      "en": "help yourself",
+      "number": null,
+      "category": "المجاملات",
+      "aliases": "اتفضل",
+      "forms": [
+        {
+          "id": 20040,
+          "concept": 2020,
+          "language": "fia",
+          "form": "attakó",
+          "source": "sai",
+          "locator": "p. 9",
+          "system": "Latin",
+          "loan": 0,
+          "note": ""
+        }
+      ],
+      "group": "social"
     }
   ],
   "languages": {

@@ -2,7 +2,7 @@
 
 Sankh: Learn Nubian · Open Nubia · atumss
 Android · com.atumss.sankh.nubian.dictionary
-Effective 26 December 2026 · تسري من ٢٦ ديسمبر ٢٠٢٦
+Updated 1 January 2027 · آخر تحديث ١ يناير ٢٠٢٧
 
 ## سياسة الخصوصية
 
@@ -10,7 +10,9 @@ Effective 26 December 2026 · تسري من ٢٦ ديسمبر ٢٠٢٦
 
 ### ما يبقى على جهازك
 
-يحفظ التطبيق اللغة والمحفوظات وتقدم الدروس ونتائج التدريبات والأخطاء وإعدادات فحص التحديثات والحزم المستوردة على جهازك. البحث محلي. لا نرفع هذه البيانات إلى قاعدة بيانات مركزية. يقرأ التطبيق فقط الملفات التي تختارها باستخدام منتقي الملفات. قد تُحفظ نسخة من حزمة القاموس أو الصوت ونسختها السابقة محليًا. تُستخدم الملفات المرجعية وملفات الصوت التي تفتحها للتدريب داخل الجهاز. لا يطلب التطبيق الوصول إلى الميكروفون أو الكاميرا أو الموقع أو جهات الاتصال.
+يحفظ التطبيق اللغة والمحفوظات وتقدم الدروس ونتائج التدريبات والأخطاء وإعدادات فحص التحديثات والحزم المستوردة على جهازك. البحث محلي. لا نرفع هذه البيانات إلى قاعدة بيانات مركزية. يقرأ التطبيق فقط الملفات التي تختارها باستخدام منتقي الملفات. قد تُحفظ نسخة من حزمة القاموس أو الصوت ونسختها السابقة محليًا. تُستخدم الملفات المرجعية وملفات الصوت التي تفتحها للتدريب داخل الجهاز. لا يطلب التطبيق الوصول إلى الكاميرا أو الموقع أو جهات الاتصال.
+
+في إصدار ٠٫٥٫٠، يمكن للبالغين فقط اختيار تسجيل صوت متحدث بالغ بعد موافقته. نطلب إذن الميكروفون عند الضغط على التسجيل فقط. تقف عملية التسجيل بعد دقيقة كحد أقصى أو عند مغادرة الشاشة. يبقى الصوت والنص والمصدر وحالة المراجعة محليًا. يمكنك حذف المدخل من المجموعة المحلية. إذا صدّرت مساهمة بعد تأكيد حقك في مشاركتها، فملف التصدير غير مشفّر ويحتوي على التفاصيل والتسجيل. احفظه في مكان آمن. قد يرفع مزود التخزين الذي تختاره نسخة وفق إعداداته. لا نسترجع النسخ التي وزعتها. قراءة ترجمات القصص تستخدم أصوات الجهاز المحلية المتاحة.
 
 ### الاتصال بالخدمات الخارجية
 
@@ -20,7 +22,7 @@ Effective 26 December 2026 · تسري من ٢٦ ديسمبر ٢٠٢٦
 
 ### الأطفال والمساهمات
 
-التطبيق مخصص للمتعلمين من ٩ سنوات فأكبر، بما فيهم الأطفال مع أسرهم. لا توجد محادثات أو ملفات شخصية عامة أو ميزة نشر داخل التطبيق. اقتراحات الكلمات تُجهَّز محليًا ولا تُرسل تلقائيًا. عند اختيار النسخ، تنتقل المسودة إلى حافظة جهازك. إذا اخترت مشاركتها خارج التطبيق فقد تصبح علنية. نطلب من الأطفال الاستعانة بولي الأمر قبل فتح المواقع أو استيراد ملفات أو مشاركة اقتراح، وتجنب كتابة اسم أو عنوان أو معلومات اتصال شخصية.
+التطبيق مخصص للمتعلمين من ٩ سنوات فأكبر، بما فيهم الأطفال مع أسرهم. لا توجد محادثات أو ملفات شخصية عامة أو ميزة نشر داخل التطبيق. اقتراحات الكلمات تُجهَّز محليًا ولا تُرسل تلقائيًا. يُحظر تسجيل الأطفال أو معلوماتهم الخاصة. إذا اخترت مشاركتها خارج التطبيق فقد تصبح علنية. نطلب من الأطفال الاستعانة بولي الأمر قبل فتح المواقع أو استيراد ملفات أو مشاركة اقتراح، وتجنب كتابة اسم أو عنوان أو معلومات اتصال شخصية.
 
 ### الحذف والتواصل
 
@@ -34,7 +36,9 @@ Sankh: Learn Nubian is a free educational app from atumss for Open Nubia. You ca
 
 ### On your device
 
-Language preferences, saved words, lesson progress, quiz results, mistakes, update preferences and imported packs stay on your device. Searches run locally. We do not upload these records to a central database. The app reads only files you select through the file picker. It can keep the installed word and audio packs and a previous snapshot locally. Reference files and audio files you open for practice are read on the device. The app does not request access to your microphone, camera, location or contacts.
+Language preferences, saved words, lesson progress, quiz results, mistakes, update preferences and imported packs stay on your device. Searches run locally. We do not upload these records to a central database. The app reads only files you select through the file picker. It can keep the installed word and audio packs and a previous snapshot locally. Reference files and audio files you open for practice are read on the device. The app does not request access to your camera, location or contacts.
+
+From 0.5.0, adults can optionally record a consenting adult speaker. Microphone access is requested only on pressing Record. Recording stops after at most one minute or on leaving the screen. Audio, text, attribution and review status stay local. Delete individual entries in the collection. If you confirm sharing rights and export a contribution, the unencrypted file includes your entry and audio. Choose a safe location. Your selected storage provider may sync copies under your settings. We cannot revoke copies you distributed. Translated stories use available local device voices.
 
 ### Online features and other services
 
@@ -44,7 +48,7 @@ These connections use HTTPS. Providers receive ordinary connection information s
 
 ### Children and contributions
 
-Sankh is intended for learners aged nine and older, including children with their families. There is no chat, public profile or in-app posting. Word suggestions are prepared locally. Nothing is submitted automatically. Copying a suggestion places it on the device clipboard. Sharing it outside Sankh may make it public. Children should ask a parent or guardian before visiting websites, importing files or sharing a suggestion. Please leave out names, addresses and personal contact information.
+Sankh is intended for learners aged nine and older, including children with their families. There is no chat, public profile or in-app posting. Word suggestions are prepared locally. Nothing is submitted automatically. Do not record children or their personal information. Sharing it outside Sankh may make it public. Children should ask a parent or guardian before visiting websites, importing files or sharing a suggestion. Please leave out names, addresses and personal contact information.
 
 ### Retention, deletion and contact
 
